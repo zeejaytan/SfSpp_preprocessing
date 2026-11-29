@@ -118,7 +118,7 @@ def main():
     a = ap.parse_args()
     stems = tc.stems()
     tasks = [(s, arm, tr, m) for s in stems for arm, tr, m in ARMS]
-    rows, exacts, signs, errors = [], [], [], []
+    rows, exacts, signs, errors, mismatch = [], [], [], [], []
     with ProcessPoolExecutor(max_workers=a.jobs) as pool:
         fut = {pool.submit(one_stem_arm, *t): t for t in tasks}
         for n, f in enumerate(as_completed(fut), 1):
@@ -129,20 +129,22 @@ def main():
                 errors.append("%s %s: %s" % (t[0], t[1], exc))
                 continue
             rows.append(row)
+            if not t[2] and not exact:
+                mismatch.append(t[0])
             if not t[2]:
                 exacts.append(exact)
             signs.append((t[1], sb))
             if n % 50 == 0:
                 print("calibrated %d/%d" % (n, len(tasks)), flush=True)
-    rows.sort(key=lambda r: (stems.index(r["stem"]),
-                             [x[0] for x in ARMS].index(r["arm"])))
-    tc.write_tsv(a.out, CAL_HEADER, rows)
+    rows.sort(key=lambda r: ([x[0] for x in ARMS].index(r["arm"]),
+                             stems.index(r["stem"])))
+    tc.write_tsv(a.out, CAL_HEADER, [[r[k] for k in CAL_HEADER] for r in rows])
     summary = summarise(rows, exacts, signs)
-    tc.write_tsv(a.summary, SUM_HEADER, summary)
+    tc.write_tsv(a.summary, SUM_HEADER, [[r[k] for k in SUM_HEADER] for r in summary])
     with open(a.json, "w") as fh:
         json.dump(dict(stems=len(stems), rows=len(rows),
                        baseline_exact=sum(exacts), baseline_total=len(exacts),
-                       errors=errors, summary=summary), fh, indent=1)
+                       errors=errors, mismatch=mismatch, summary=summary), fh, indent=1)
     for s in summary:
         print(json.dumps(s, sort_keys=True), flush=True)
     print("errors=%d exact=%d/%d" % (len(errors), sum(exacts), len(exacts)),

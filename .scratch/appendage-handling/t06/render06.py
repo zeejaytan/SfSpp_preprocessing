@@ -117,6 +117,10 @@ def detail(outdir):
                     ax.scatter(pts[:, 0], pts[:, 1], pts[:, 2], s=s, c=col,
                                linewidths=0, alpha=0.7)
                 ax.set_title("%s 3D | rank0 %.2f -> %.2f deg" % (stem, ang["before"], ang["after"]), fontsize=9)
+                x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim(); z0, z1 = ax.get_zlim()
+                bx = x0 + 0.05 * (x1 - x0); by = y0 + 0.05 * (y1 - y0); bz = z0 + 0.05 * (z1 - z0)
+                ax.plot([bx, bx + 20.0], [by, by], [bz, bz], color="black", lw=2.2)
+                ax.text(bx + 10.0, by, bz + 0.03 * (z1 - z0), "20 mm", fontsize=7)
             else:
                 ax = fig.add_subplot(2, 3, 3 * i + j + 1)
                 k = 1 if view == "XY" else 2
