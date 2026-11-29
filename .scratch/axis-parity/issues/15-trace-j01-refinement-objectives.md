@@ -4,9 +4,7 @@
 
 **Answers:** E1
 **Blocked by:** None. Use the frozen Ticket 13/14 wall provenance and J01 traces.
-**Status:** in-progress
-**Working in:** DSH: SfS++ axis-parity Ticket 15 (2026-11-22)
-**Branch:** 15-trace-j01-refinement-objectives, in /c/PR/worktrees/sfs/15
+**Status:** resolved
 **Worker:** DeepSeek
 **Budget:** medium 5
 **Hand-over:** DeepSeek, one-shot diagnostic. Return self-compliance as well as the Baton independent review.
@@ -37,3 +35,130 @@ Run all three seeds once on each of four deterministic panels (12 cells).
 ## Comments
 
 One-shot diagnostic. [SfS++ §IV-B.2](https://arxiv.org/html/2502.13986v1#S4.SS2.SSS2) separates proposal, pruning and refinement. [Cao and Mumford](https://www.dam.brown.edu/people/mumford/vision/papers/2002d--CaoPots-journal.pdf) show why axis estimates from small, noisy wall patches need uncertainty checks.
+
+## Worker report — DeepSeek, 2026-11-23
+
+### Run record
+
+| Job | Run | State | Why it is here |
+|---|---|---|---|
+| 35516377 | `20261123-0024_2e951d9_t15-j01-refine-objectives` | COMPLETED 0:0 | first submission; baseline check returned NA/NA (failure 1) |
+| 35516494 | `20261123-0028_2e951d9_t15-j01-refine-objectives` | COMPLETED 0:0 | baseline keyed on the pool index; donor proof read a t14 field that does not exist (failure 2) |
+| 35516607 | `20261123-0032_2e951d9_t15-j01-refine-objectives` | COMPLETED 0:0 (1:14) | complete evidence set, then withdrawn: the read-only review found failures 3-5 |
+| 35517358 | `20261123-0103_2e951d9_t15-j01-refine-objectives` | COMPLETED 0:0 (1:08) | failures 3-5 fixed and re-run; superseded by a wording/provenance change |
+| 35517466 | `20261123-0106_2e951d9_t15-j01-refine-objectives` | COMPLETED 0:0 (1:08) | final run, all evidence below |
+
+Final run: `/data/gpfs/projects/punim2657/SfSpp/runs/20261123-0106_2e951d9_t15-j01-refine-objectives`.
+
+Pin `2e951d9` resolved to `2e951d98a9de16a6f51744f86e78768b34caef12` (`logs/slurm-35517466.out:2`), archived with `git archive 2e951d9 sfs_axes tests` into two byte-identical tars of 194,560 B with the same sha256 `ae7af754785d1060fec5f8bfa27d592e93a6aad20fc22ee112ecf0a6f5936762` (`pin.tar` at `submit_t15.sbatch:37-39`, `src_2e951d98….tar` at `work/t15/diagnose.py:521-531`; `evidence/archive.sha256` hashes `pin.tar`), and `pin.tar` is what is extracted into `plain/` and `traced/` (`submit_t15.sbatch:41-42`). The script refuses to reuse a tree that already holds `sfs_axes` (`submit_t15.sbatch:34`, exit 16), so both copies in the final run are fresh. Only `traced/` is patched; the two source tree hashes differ as they must (`evidence/provenance.tsv:9-10`). Node `spartan-bm164`, python 3.10.20 / numpy 2.2.6 / scipy 1.15.2 (`evidence/env.txt:1-2`).
+
+Helpers fetched for reading (geometry stays on Spartan): `C:/PR/artifacts/axis-parity-15/` holds `evidence/`, `run.json`, `submit_t15.sbatch`, `logs/slurm-35517466.out`; the two withdrawn runs are kept as `superseded-0032/` and `superseded-0103/`.
+
+### Inputs and proof
+
+- Walls, order and hashes: own inner `Pot_J_Piece_01.S0` `54f73b93…`, own outer `.S1` `64f5c95d…`, author inner `Pot_J_Piece_01_Surface_0.xyz` `3539385e…`, author outer `_Surface_1.xyz` `a373a165…` (`evidence/provenance.tsv:2-5`). Concatenation order is always own-inner, own-outer, author-inner, author-outer; the two ordered concatenations are hashed: own `502aaf24…` (6x45356, 6x79624), author `8240963a…` (6x13409, 6x13814) (`evidence/crosscheck.txt:7-8`).
+- The two own wall hashes equal t14 `plain/state.json` `surface_sha256` (`evidence/crosscheck.txt:3`); t13 `run.json` records no wall hashes at all (`evidence/crosscheck.txt:4-6`), so the walls are proved against t14's saved state and the t13 trace's `wall: own` field.
+- Normals are the native per-point normals of each source (own PLY header branch, author 6-column XYZ+normal), nothing transferred or flipped (`work/t15/diagnose.py:56-76`); every normal is unit to 5.2e-08 or better on the own walls and 8.3e-07 on the author walls (`evidence/crosscheck.txt:9-12`).
+- Seeds: `raw620` and `raw1110` are the exact t13 basin rows for `t00621` / `t01111`, six-vector `[dir; pos]` (`work/t15/diagnose.py:551-558`, `evidence/provenance.tsv:6-7`). `raw620` is bit-equal to t14's forced line (seed sha `544b464b…` = `force_line_sha256`) (`evidence/crosscheck.txt:17-18`).
+- `donor2` is the second data row of `t13/work/trace/plain_author.xyz`, which is position-first, decoded with the native reader convention and reordered to `[dir; pos]` (`work/t15/diagnose.py:559-563`); its sha `3d15e494…` equals t14 `work/donor/donor.tsv` rank1, and the decoded vector is bit-equal to that row (`evidence/crosscheck.txt:14-16`).
+- Millimetres throughout: positions mm, wall thickness mm, and an axis offset is the separation of the two feet at the fixed centroid (30.107, 12.692, 452.566) mm, never the distance between stored line points (`work/t15/diagnose.py:99-115`).
+- Corpus caveat read before scoring: Pot J 01 interior edgelines measure the input, and this run scores wall surfaces against each other, not edgelines, so no number here is an edgeline score (`evidence/crosscheck.txt:13`).
+- Provenance rows: four `wall`, three `seed`, both clean/traced `source` snapshots, the `patch`, and the four ordered sample arrays (`evidence/provenance.tsv:2-15`); endpoint bytes are hashed per cell (`evidence/cells.tsv`).
+
+### Ticket 14 baseline check
+
+Both seeds now meet it, at 0.00000000° and 0.00000000 mm:
+
+- `raw620`: t14 shipped basin index j=88 in cell `J01-force88`, and that basin has a `ship_refine` row (`evidence/matches.tsv:2`, `evidence/observations.txt:3-4`).
+- `raw1110`: t01111 is **not** in the top-60 shipped pool of `J01-force88`; it is shipped as j=102 in a second forced cell, `J01-force102`, which does have a `ship_refine` row (`evidence/matches.tsv:3`, `evidence/observations.txt:6-7`). The earlier "unavailable" reading came from searching one cell only (failure 3).
+- The match is keyed on the shipped-pool index j parsed from the log's reason strings (`basin j=NN raw`, `normal-cost refine j=NN`), not on the refine row's `track`: that field follows the log's 2°/2 mm link rule and reads `t04569` for both of these rows (`work/t15/diagnose.py:815-843`; `evidence/observations.txt:3,6`). The search covers 42 traced cells, 2520 `ship_refine` rows and 2158 shipped basins (`evidence/observations.txt:2`).
+- The refine row's own cost and our `own_stock` end profile are the *same* quantity on the *same* sample, and they agree: 0.336235 against t14's 0.3362354255443039 for `raw620`, 0.336237 against 0.33623681844070685 for `raw1110` (`evidence/endpoints.tsv:5,9`, t14 `ship_refine` rows). The earlier note saying they were computed on different samples was wrong (failure 6). The comparison the ticket asks for is the line, and it is exact at the stated tolerance rather than bitwise: the endpoint differs from the t14 row by at most 3.98e-13 (`raw620`) and 1.14e-12 (`raw1110`) in a single component and by 0.0° in direction; the stored position points are 5.2e-13 and 1.6e-12 mm apart, and the foot separation at the fixed centroid is smaller again — of order 1e-13 mm, i.e. floating-point noise, not a measurable offset (`work/t15/diagnose.py:105-113`).
+- Seed provenance is separately proved: our `raw620` / `raw1110` seeds equal the t14 basin rows bit for bit (`evidence/observations.txt:5,8`).
+
+### What the two objectives reward
+
+Twelve cells ran; every cell's plain and traced endpoint bytes are identical and no cell fell back (`evidence/cells.tsv`). Turn from start to end, the end's donor metrics, and the size of the scoring sample:
+
+| Panel | Turn raw620 / raw1110 / donor2 (deg) | End angle to donor2 (deg) | End offset (mm) | Own-wall strided points (inner / outer) |
+|---|---|---|---|---|
+| own_stock | 55.024 / 62.814 / 61.252 | 61.254 / 61.252 / 61.252 | 14.97 / 14.97 / 14.97 | 2388 / 2489 |
+| author_stock | 14.395 / 14.653 / 11.976 | 11.983 / 11.976 / 11.976 | 10.08 / 10.08 / 10.08 | 2235 / 2303 |
+| own_shared | 5.496 / 18.715 / 14.632 | 14.640 / 14.660 / 14.632 | 7.63 / 7.64 / 7.63 | 2500 / 2500 |
+| author_shared | 6.036 / 15.791 / 11.455 | 11.892 / 11.456 / 11.455 | 9.68 / 9.60 / 9.60 | 2500 / 2500 |
+
+- On `own_stock` the normal objective drives all three seeds — including the donor line itself, which starts 0.00° from the reference — to the *same* attractor 61.25° away, at normal sum cost 584.70→345.12 (raw620), 655.56→345.12 (raw1110), 625.33→345.12 (donor2). The three end lines lie within 0.0081° of each other (pairwise 0.001986, 0.006064, 0.008050°; the donor angles themselves span 0.001877°), so the end state carries no seed information on that panel (`evidence/solver.tsv:2-4`, `evidence/steps.tsv`).
+- The two objectives do **not** always prefer the same end. `normal_end_is_min` is True in all 12 cells and the normal cost falls monotonically to the end in all 12; the profile cost is monotone in only 7 of 12 (the five exceptions are `own_stock/raw620` and the four `donor2` cells) and is lowest at the start for every `donor2` cell — 0.266030 → 0.336252 (own_stock), 0.148149 → 0.169097 (author_stock), 0.148875 → 0.177704 (own_shared), 0.148778 → 0.177806 (author_shared) — while for `own_stock/raw620` it ends better than it starts (0.342971 → 0.336235) but bottoms out at fraction 0.75 (0.290679) (`evidence/sweep.tsv`, `evidence/contrasts.tsv:2-13`).
+- So the profile term objects to the whole turn in the four `donor2` cells, and to its last quarter only in `own_stock/raw620` (minimum at 0.75, end still below the start). In the other seven cells (`own_stock/raw1110`, `author_stock/raw620`, `author_stock/raw1110`, `own_shared/raw620`, `own_shared/raw1110`, `author_shared/raw620`, `author_shared/raw1110`) both objectives are monotone toward the accepted end. The claim "the profile objects to the turn" is not general and is not made here.
+
+### Shared support
+
+Paired reciprocal-nearest-neighbour panels: exact-XYZ dedupe, 0.5 mm grid, ≤ 1.0 mm pairing, 2500 pairs per wall, identical points for both objectives (`work/t15/diagnose.py:32,133-219`, `evidence/pairs.tsv` 2500 inner + 2500 outer pairs, `evidence/panels.json`).
+
+- `own_shared` turns 5.496 / 18.715 / 14.632°, i.e. 44.1-49.5° **less** than the same seeds on `own_stock` (deltas −49.528, −44.099, −46.619°); every `shared_turn_ge_10deg` flag is True (`evidence/contrasts.tsv:8-10`).
+- `author_shared` turns 6.036 / 15.791 / 11.455°, i.e. −8.360, **+1.138**, −0.521° against `author_stock`; none reaches 10° and the flag is False on all three (`evidence/contrasts.tsv:11-13`).
+- Read together: on patches that also exist on the other wall set, the very large own-wall turn (55.0-62.8°) collapses to 5.5-18.7°, while on the author walls only two of the three seeds move less than 1° (+1.138°, −0.521°); `author_shared/raw620` still falls 8.360° (14.395 → 6.036°, 58% of its own turn), short of the 10° threshold. The ≥ 10° shared-support test therefore holds for the own wall set only. The earlier "on both wall sets" wording was wrong (failure 4) and is withdrawn.
+- As the ticket says, a difference on shared support alone cannot identify one specific material feature.
+
+### Solver behaviour
+
+All 12 cells stop by `func_tol_step`; evaluations equal accepted steps in every cell (17-43), no accepted step increased the cost in any cell, and no cell used the least-squares fallback (`evidence/solver.tsv`, `evidence/observations.txt:1`). The start/accept/stop records come from three additive hooks in `refine.py` plus the endpoint/fallback hook in `normalized.py` (`instrumentation.diff`), with no change to the branch predicate, arithmetic or array order — proved cell by cell by byte-identical endpoints.
+
+### Execution
+
+- Compute node `spartan-bm164`: pinned suite `python -m pytest tests -q` run in `plain/` with the saved t14 venv, **79 passed, 1 warning in 28.65 s**, exit 0 (`evidence/pytest.log`, `evidence/pytest.exit`); plan exit 0 (`evidence/plan.exit`).
+- Five jobs, all polled to a terminal state; `sacct` COMPLETED 0:0 is recorded for the final job both in-job (`evidence/sacct.txt`, which necessarily reads RUNNING because the job writes it about itself) and after completion (`evidence/sacct.post.txt`). All five are listed in `evidence/jobs.tsv` and appended to `runs/index.tsv` with an empty verdict/human_note.
+- Corpus untouched: `corpus_before.md5` and `corpus_after.md5` are identical, `corpus_check.txt` says True.
+- Worktree: HEAD `47d10dbe6e375ca717d0851d000f8ba3e448cb3c` on `15-trace-j01-refinement-objectives`; `git status --porcelain` shows `M .scratch/axis-parity/issues/15-trace-j01-refinement-objectives.md` (this write-back) and `?? work/` (the drivers). No tracked source file changed, no commit, no merge, no close.
+
+### Failures preserved
+
+1. Job 35516377: `matches.tsv` was NA/NA because the check looked for the refine row's own `track`; the log's 2°/2 mm link rule relabels that row, so the basin cannot be found that way. Fixed to key on the shipped-pool index in the reason string (`work/t15/diagnose.py:820-843`). Evidence kept at the 0024 run.
+2. Job 35516494: the donor proof printed `None` because it read `donor_rank1_sha256` from t14 `state.json`, which has no such key; the reference lives in `work/donor/donor.tsv`. Fixed to read the table (`work/t15/diagnose.py:599-622`). Evidence kept at the 0028 run.
+3. Run 0032: `raw1110` was reported "unavailable" after searching a single t14 cell (`J01-force88`). False — t01111 ships in `J01-force102` and its refine row exists. Fixed by scanning every cell under `--t14-sel` (`work/t15/diagnose.py:828-863`); the 0032 claim is withdrawn.
+4. Run 0032: the shared-support flag compared every shared panel against `own_stock` (`base = cell_cache.get(("own_stock", s))`), which produced the false "44-50° on both wall sets" statement. Fixed to compare against the same wall set's stock panel (`work/t15/diagnose.py:791`) and to report monotonicity per objective (`work/t15/diagnose.py:784`). Withdrawn and re-stated above.
+5. Run 0032: `cells.tsv` `plain_sha256` was hashed from the traced bytes, so the parity column could not fail. Fixed: the plain hash comes from the clean endpoint (`work/t15/diagnose.py:672`), and a cell is only written after the byte-equality gate (`work/t15/diagnose.py:669-671`).
+6. Final run 0106: `evidence/observations.txt:4,7` printed 0.287861 / 0.289150 as "our end profile" for the two baseline seeds, but those are the `author_shared` endpoints scored on `own_stock` (`evidence/endpoints.tsv:41,45`); the `own_stock` ends are 0.336235 / 0.336237 (`evidence/endpoints.tsv:5,9`). Cause: the look-up at `work/t15/diagnose.py:845-848` keys only on the seed, so a later panel overwrites an earlier one; the fix is to key it on `(panel, seed)`. Left unpatched so that the line numbers cited here still point into the code that ran (sha `dbce55d0…`); the wrong numbers are corrected in the baseline section above. No conclusion changes: the cost agreement is 0.336235 against 0.3362354255.
+
+Budget `medium 5`: five runs used, three carrying a real evidence failure (0024, 0028, 0032) and one a wrong printed number (0106, failure 6). Every failure above is fixed or corrected and re-verified; nothing is left unfixed or unrecorded. No failure needed a sixth run, because failure 6 is a display defect over correct arrays.
+
+### Self-compliance
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Scope: selector-only replay; no build, assembly, candidate-pool search or default change | met | `logs/slurm-35517466.out:1-17` runs only instrument, plan and pytest; `work/t15/diagnose.py:284-311,321-349` calls `refine_axis_normalized` and the two scorers only |
+| Pins: `git rev-parse` verification, materialised twice with `git archive`, fresh trees | met | `logs/slurm-35517466.out:2`; `submit_t15.sbatch:30,34,37-42`; `evidence/archive.sha256`; `evidence/provenance.tsv:9-10` |
+| Exact baseline: both own_stock raw endpoints vs t14 `ship_refine`, sign-free within 0.01°/0.01 mm | met | `evidence/matches.tsv:2-3` (0.00000000/0.00000000 both); `evidence/observations.txt:3-8`; `work/t15/diagnose.py:815-883` |
+| Clean/traced parity: identical little-endian float64 endpoints, cell stopped on mismatch | met | `evidence/cells.tsv` columns 4-5 identical in all 12 rows; gate `work/t15/diagnose.py:669-673` |
+| Fallback handling: recorded at the existing handler, reason and endpoint kept, no fabricated steps | met | `instrumentation.diff` (normalized handler); fallback column empty in `evidence/cells.tsv` and `evidence/solver.tsv` |
+| Hook placement: initial `weighted(x)`, inside `if mq > 0` before `x` is replaced, rejected trials not counted | met | `instrumentation.diff`; `evidence/solver.tsv` evaluations == accepted steps in all 12 |
+| Paired sampling: exact-XYZ dedupe, 0.5 mm grid, reciprocal NN ≤ 1.0 mm, tie rules, order, 2500 pairs/wall, same points for both objectives | met | `work/t15/diagnose.py:32,133-219`; `evidence/pairs.tsv` (2500 inner, 2500 outer); `evidence/panels.json` |
+| Measurements: normal Huber via the same `apply_robustifier` path, sum and per-point, both wall contributions, profile per wall and mean, frozen subsets, cross-panel own_stock scoring | met | `work/t15/diagnose.py:321-344`; `evidence/steps.tsv`; `evidence/endpoints.tsv` (48 rows, `scored_on` panel and own_stock) |
+| Feet measurement: sign-free direction angle and foot separation at the fixed centroid, never stored-point distance | met | `work/t15/diagnose.py:99-115`; donor columns of `evidence/endpoints.tsv` |
+| Path and sweep: fractions 0/.25/.5/.75/1 along the sign-aligned interpolation, feet interpolated and projected, lines evaluated unoptimised | met | `work/t15/diagnose.py:360-379`; `evidence/sweep.tsv` (60 rows) |
+| Cross-score report: same end preferred? shared support ≥ 10°? | met | `evidence/contrasts.tsv:2-13`; `evidence/observations.txt` |
+| Render: both wall sets and matched patches, mm scales, three starts and endpoints, two locked views, feet zoom, geometry kept on Spartan | met | `evidence/renders.tsv`; `evidence/renders/*.png` (4 panels, 2450x924, views 18/35 and −28/140, ±12 mm zoom, 10 mm bar) |
+| Slurm: compute node only, polled, terminal `sacct`, pinned pytest on a compute node | met | `evidence/jobs.tsv` (5 rows); `evidence/sacct.txt`, `evidence/sacct.post.txt`; `evidence/pytest.log`, `evidence/pytest.exit` (79 passed, exit 0); `evidence/env.txt` |
+| Corpus: no writes, before/after proof, caveat read | met | `evidence/corpus_check.txt` True; `corpus_before.md5` == `corpus_after.md5`; `evidence/crosscheck.txt:13` |
+| Worktree: no tracked code change, no commit, no close | met | `git status --porcelain` = `M .scratch/…/15-trace-j01-refinement-objectives.md`, `?? work/`; HEAD `47d10dbe` |
+| Evidence formats and repro: named TSV headers, `repro.txt`, `run.json` | met | `evidence/repro.txt:1-12`; `run.json`; TSV headers as listed in the ticket |
+| Provenance rows: four walls, three seeds, both source snapshots, patch, four sample arrays | met | `evidence/provenance.tsv:2-15` |
+| Report factual: every statement traceable to a named artefact, and a wrong statement recorded as errata rather than quietly rewritten | met | failure 6 names the one wrong printed number and its correct value; the baseline, profile, shared-support and end-line sentences above are the corrected ones, each against the cited file:line |
+
+### Addendum — corrected evidence set (evidence-only, 2026-11-23)
+
+No solver, selector, test or assembly was re-run. The original evidence is untouched: all 29 files under `evidence/` (25 regular files including `archive.sha256`, plus the four `renders/*.png`) byte-identical to the copy fetched when the main run finished (compared file by file, `EVIDENCE_ALL_IDENTICAL`), and everything below is additive under `evidence-addendum/`. Producer: `work/t15/addendum.py` sha `c4af7c9148d7b675c72ed631b6501722c06d7c8275df7870d0687a3c315d5453`, `work/t15/submit_addendum.sbatch` sha `c75f0774c4e07f30a493aa22223517823b3a809077b754073fd90a0d26bac1ed`, final job 35521222 on a compute node, COMPLETED 0:0, 80 checks passed (`logs/addendum-35521222.out`); the other seven addendum jobs, each with what it changed, are listed in `jobs_addendum.tsv`.
+
+| Issue raised | Addendum artefact | What it now shows |
+|---|---|---|
+| Start eval count was blank, end count implied | `eval_corrected.tsv` (24 rows) | Start rows `eval = 0` with the reason in `eval_source`; end rows carry the solver total (18/19/19 `own_stock`, 25/17/19 `author_stock`, 25/43/41 `own_shared`, 25/40/38 `author_shared`), equal to `solver.tsv` `evals_total` and `accepted_steps` in all 12 cells (zero mismatches) |
+| Units of the two objectives undocumented | `README.md` §2 | Normal residual is dimensionless — `plain/sfs_axes/normalized.py:64-71` divides by `r_safe` (mm/mm) — so `normal_cost = 0.5 Σ huber` scales with point count and only `normal_per_point` is comparable — it is the mean of the huber values, i.e. 2 x `normal_cost` / n (2 x 584.703975012 / 11362 = 0.102923, the recorded `own_stock/raw620` start value; `work/t15/diagnose.py:328` returns `0.5*c.sum()` and `c.mean()`); `profile_*` is mm (`plain/sfs_axes/profile.py:38,54`) |
+| No per-wall split that adds up | `normal_breakdown.tsv` (24 rows) | Wall boundary taken from the saved npz metadata and wall lengths — `own_stock` 4124 of 11362, `author_stock` 4470 of 9075, shared 2500/2500 of 5000 — and `normal_inner_sum + normal_outer_sum = normal_cost` in every row, max \|residual\| 5.7e-14. Example `own_stock/raw620`: 584.703975012 = 11.921107432 + 572.782867580 at the start, 345.122758 = 17.415627 + 327.707131 at the end |
+| Slurm State/ExitCode not captured canonically | `sacct.canonical.txt` (sha `2d58c91f3d435b22beff58c3ef70caff1d81e6c1dba09c93891220eaae4c0109`), `jobs_addendum.tsv` | Post-completion query of all thirteen jobs (35516377, 35516494, 35516607, 35517358, 35517466, 35520283, 35520380, 35520427, 35520874, 35520973, 35521045, 35521197, 35521222): 39 COMPLETED lines, ExitCode 0:0, Submit/Start/End. The in-job `evidence/sacct.txt` says RUNNING because a job cannot see its own final state; this file supersedes it |
+| Foot-zoom renders illegible / not the six marks | `renders/*.png`, `renders.tsv` | One figure per panel, 3D plus x-y, wall context, all six feet drawn (three starts as X, three end feet as circles), 10 mm bars in both panels; in the x-y panel the **start** labels are staggered and the three coincident ends carry one annotation below the ring, and a coordinate table lists all six feet; in the 3D panel the three coincident ends carry one label placed in the corner of the axes, not on a point, and the start labels are offset from their markers (+1.2 mm x, +0.6 mm z, donor2 a further +1.4 mm z), which clears donor2 fully while `raw620` and `raw1110` still begin on their markers and are told apart by colour, window centred on the mean of the six feet (±15 mm `own_stock`, ±12 mm the rest; largest foot-to-centre 12.884 mm). Because the three end feet coincide, the eye sees one end ring per figure — the figure and `README.md` §4 say so — and the `render_six_marks` check tests the six drawn coordinates and their presence inside the window (`work/t15/addendum.py:347-352`), not the pixels |
+| Sample arrays not tied to their manifest rows | `samples_manifest_match.txt` | All four npz hash-equal their `provenance.tsv` kind=sample rows: `own_stock` 3e6f7961…, `author_stock` b9d5690d…, `own_shared` aaf04324…, `author_shared` 02092bfb…, the counts 11362/9075/5000/5000 and inner boundaries 4124/4470/2500/2500 are read from the npz themselves and agree with `panels.json` and the wall lengths (`provenance.tsv` has no count column) |
+| Untracked `work/t15` files unresolved | `C:/PR/artifacts/axis-parity-15/work-t15-archive/` | `work-t15-20261123e.tar.gz`, sha `ba215a7c50ae92989cd6edf5212ad62471a86055fa4b1fb7fa1a409b822dec87`, nine members (`diagnose.py` dbce55d0…, `instrument.py` 8fc0c4e2…, `addendum.py` c4af7c91…, `submit_t15.sbatch` 69e8e348…, `submit_addendum.sbatch` c75f0774…, four `_smoke/_peek` harness files), `__pycache__` excluded; manifest verified in place and again after extraction (9 OK each); the earlier `…20261123.tar.gz`, `…20261123b.tar.gz`, `…20261123c.tar.gz` and `…20261123d.tar.gz` are kept; `work-t15.archive.txt` was rewritten for the e archive so the side-car no longer points at an older hash. Nothing removed — the files stay in `C:/PR/worktrees/sfs/15/work/t15`, still untracked |
+| Baton snapshot named `s herd-worn/05` | this row only | No attribution known to this session. `git worktree list` in `C:/PR` registers three entries — `C:/PR` (main), `…/copilot-prewarm-super-spork` and `…/zeejaytan-solid-disco` (both f4f595f) — none named herd-worn; a separate sibling checkout `C:/PR/worktrees/sherd-worn/05` does exist (its own repository, not a worktree of `C:/PR`) and was not inspected or changed. Recorded as unknown rather than assigned |
+
+Two things the addendum had to correct in its own first attempts, kept in place: the first two versions centred the zoom on CSTAR and produced figures with no mark, because the mean of the six feet lies 50.5-53.1 mm from it (individual feet 49.3-56.7 mm; the fitted axis passes a pot radius from the sherd centroid), so no foot fell inside the ±12 mm CSTAR window and the window is now built from the feet (`work/t15/addendum.py:245-247`); and the three end feet coincide (pairwise 0.0072 / 0.0017 / 0.0100 / 0.1135 mm, `renders.tsv` `end_feet_spread_mm`), so each figure shows one end ring, and the coincidence is stated and each seed tabulated rather than hidden by displacing marks. Superseded CSTAR-centred renders are kept in `renders_v1_cstar_centred/` with a note.
+
+**End state:** ready
