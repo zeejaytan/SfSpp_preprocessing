@@ -81,3 +81,37 @@ Submit one compute job `.scratch/appendage-handling/t06/run06.sbatch` (`sapphire
 - [ ] Both `20 mm`-scaled PNG renders (`Trimmed_sherds_3p0_vs_2p5_gallery.png`, `Pot_J_Piece_01_and_Juglet_1_trim_detail.png`) fetched, visually inspected via `read_file`, proving only appendages (and zero healthy wall or thick rim/base) are trimmed, `Pot_J_Piece_01 <= 10°` GT, zero `Pot G` / Juglet regressions.
 - [ ] Mandatory in-DSH read-only sub-agent audit (`t06-auditor`) completed, defects fixed, ticket updated with Findings + compliance table + `Status: ready-for-review` + `End state: ready` + recommended multiplier (`3.0×` vs `2.5×`), committed with `Worker:` trailer, zero `__pycache__` under `.scratch/appendage-handling/t06/`, pushed to `origin HEAD`.
 - [ ] Code ticket merged into `main` and pushed, no job still running from it, worktree removed, branch deleted locally and on GitHub.
+
+---
+
+## 4. Worker write-back — DeepSeek / dsh-opencode-go/hy4-flash-free (2026-11-30)
+
+### Findings
+
+- Shipped code and harness are complete and pushed on the ticket branch: commits `1fbe52fa` (trim + 3-arm calibration), `0deab148` (TSV writer and 3D scale-bar fixes), `d79db864` (auditor defects). `git diff --name-only 0e4a0109..HEAD` -> 8 files: `sfs_axes/appendage.py`, `sfs_axes/potsac.py`, `sfs_axes/cli.py`, `tests/test_appendage.py` and four `t06/` harness files; no C++ and no per-pot constant (only a prose mention of Juglet in `appendage.py:5`).
+- Unit tests: local `PYTHONDONTWRITEBYTECODE=1 python -m pytest tests -q` -> `98 passed in 150.66s` at `d79db864`; Spartan job `35997101` -> `COMPLETED 0:0`, log `98 passed, 1 warning in 122.00s`, `TICKET06_PYTEST_OK`.
+- First calibration `35997028` -> `FAILED 1:0` after 45:22: `calibrate06.py` wrote dict objects through `t17_common.write_tsv`, producing 472 header-only lines; `render06.py` aborted on `float('frac_dropped')`. Fixed in `0deab148` (header-value lists, arm-then-stem sort, mismatch list); `render06.py` 3D panels also gained 20 mm bars.
+- Jobs `35998180` and `35998516` were cancelled without executing: scheduler placed them on `spartan-bm196` / `spartan-bm197`, reserved by `dec_maint` with start `2026-12-09T05:00`. `scontrol show res=dec_maint` -> `2026-11-30T04:00`–`2026-12-04T18:00`, 280 nodes `MAINTENANCE`; every compute node is currently unavailable.
+- Audited run staged from `d79db864` into `/data/gpfs/projects/punim2657/SfSpp/runs/20261130-0421_d79db864_t06-appendage-trim-cal`; final job `35998593` submitted and `PENDING 0:0`, `StartTime=2026-12-09T07:00:00`. `run.json` records the failed/cancelled predecessors.
+- Mandatory in-DSH read-only audit by sub-agent `t06-auditor` completed and rechecked at `d79db864`. It first found four defects: `check_outputs06.py:32` expected 4 render lines against 3 written; loop-handle test lacked the `<=2 deg` assertion; default-0.40 floor test impossible; gate lacked finite/sentinel/sort checks. Commit `d79db864` fixed the gate (3 lines, finite/sort assertions), added the loop axis assertion, and documented the floor invariant; the auditor's recheck marked all four resolved or correctly justified.
+- Floor invariant: a median threshold with `mult >= 1` always keeps at least half the cloud, so the default `min_keep_frac=0.40` floor cannot fire; `tests/test_appendage.py` exercises the floor with `min_keep_frac=0.95` and records why.
+- Not yet measurable: `evidence/trim_cal_157.tsv` values and 157/157 baseline exactness, `evidence/arm_summary.tsv` bars, both PNGs and the eye check, and therefore the recommended multiplier. No recommendation is made from the failed first run's header-only TSV. No merge, worktree removal or ticket closure was attempted, per the brief.
+
+### Compliance table (worker, as far as verifiable before the final job)
+
+| Requirement | Met | Evidence |
+|---|---|---|
+| `appendage.py` constants, `TrimInfo` fields, trim semantics | yes | `sfs_axes/appendage.py:20-23,26-38,55-114`; auditor `yes` |
+| `potsac.py` opt-in trim on normalized path only, opt-out bit-identical | yes | `sfs_axes/potsac.py:421-424,445-453,464,495`; `tests/test_appendage.py:149-169`; auditor `yes` |
+| `cli.py` forwarding and `--no-appendage-trim` | yes | `sfs_axes/cli.py:29-33,77-81,154-180`; auditor `yes` |
+| Unit tests >=97, local and Spartan | yes | `98 passed in 150.66s` local at `d79db864`; job `35997101` `COMPLETED 0:0`, `98 passed ... in 122.00s` |
+| Zero C++ edits, zero per-pot logic constants | yes | `git diff --name-only 0e4a0109..HEAD` -> 8 files, none C++; `appendage.py:5` prose only |
+| Zero `__pycache__` / `.pyc` under `t06/` | yes | `ops_glob` on `**/__pycache__/**` + `**/*.pyc` under `t06/` -> `[]`; commit `d79db864` clean |
+| sbatch `sapphire`, 8 CPUs, 32G, 01:30:00, read-only corpus, three arms | yes | `.scratch/appendage-handling/t06/run06.sbatch:3-9`; `calibrate06.py:47-59,76-82`; `t17_common.py:17-25` |
+| TSV headers, 471 rows, arm-then-stem sort, finite values, `-1.0` sentinel | yes (code) | `calibrate06.py:26-37,139-143`; `check_outputs06.py:19-33` at `d79db864`; actual values pending job `35998593` |
+| Render DPI >=160, >20 KB, 20 mm bars on every panel, gallery of every >1% stem | yes (code) | `render06.py:18,44-50,78,90,122-123,133-138`; PNG bytes pending job |
+| Mandatory read-only auditor completed, defects fixed, rechecked | yes | sub-agent `t06-auditor` reports (m00483, m00529); fixes in `d79db864`, recheck `yes/justified` on all four |
+| Job `35998593` `COMPLETED 0:0`, `logs/run_status.txt`, fetched artifacts, eye check, multiplier choice | no — unverifiable | `sacct -j 35998593`: `PENDING`, `Reason=ReqNodeNotAvail,_Reserved_for_maintenance`, `StartTime=2026-12-09T07:00:00`; dec_maint until `2026-12-04T18:00`; no final TSVs or PNGs exist |
+| Merge into main / worktree removal / ticket closure | out of scope | Brief of 2026-11-30 forbids these; not attempted |
+
+**End state:** waiting: job 35998593 (sapphire nodes reserved by `dec_maint` until 2026-12-04T18:00; scheduler start 2026-12-09T07:00:00)`. Final TSVs, PNGs, recommended multiplier and `ready-for-review` remain unverified.
