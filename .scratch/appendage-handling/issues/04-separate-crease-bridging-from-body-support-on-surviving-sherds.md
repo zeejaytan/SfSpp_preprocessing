@@ -2,14 +2,14 @@
 
 **Answers:** E3
 **Type:** research
-**Blocked by:** 17
+**Blocked by:** 01
 **Status:** resolved
 **Worker:** DeepSeek
 **Hand-over:** DeepSeek (DSH Baton in worktree `C:/PR/worktrees/sfs/04`)
 
 ## Question
 
-[Census attached appendages in t09 and Juglet](17-census-attached-appendages-in-t09-and-juglet.md) established that `Juglet_Piece_1` absorbed its loop handle (`7,658` pts, `10.5%` of `S1`) into `Surface_1` yet its estimated axis shifted only `0.023° / 0.17 mm` thanks to `359.0°` neck wrap — whereas `Pot_J_Piece_01` absorbed a `36.8%–42.2%` spout on a `135.0°` partial side wall and collapsed (`69.97°` best / `88.56°` rank-0 GT error), while `Pot_J_Piece_03`'s `11,511`-pt 3rd cluster is a sharp flat-base crease cut (`1.87°` GT), and `Pot_J_Piece_02` shattered its lug across small clusters (`0.0%` off-author, `6.82°` GT).
+[Census attached appendages in t09 and Juglet](01-census-attached-appendages-in-t09-and-juglet.md) established that `Juglet_Piece_1` absorbed its loop handle (`7,658` pts, `10.5%` of `S1`) into `Surface_1` yet its estimated axis shifted only `0.023° / 0.17 mm` thanks to `359.0°` neck wrap — whereas `Pot_J_Piece_01` absorbed a `36.8%–42.2%` spout on a `135.0°` partial side wall and collapsed (`69.97°` best / `88.56°` rank-0 GT error), while `Pot_J_Piece_03`'s `11,511`-pt 3rd cluster is a sharp flat-base crease cut (`1.87°` GT), and `Pot_J_Piece_02` shattered its lug across small clusters (`0.0%` off-author, `6.82°` GT).
 
 Across all `157` `t09` + `Juglet` pieces, with deep-dive instrumentation on `Pot_J_Piece_01`, `Pot_J_Piece_02`, `Pot_J_Piece_03`, and `Juglet_Piece_1`:
 1. **Factor separation across `157` pieces:** Using thickness-relative protrusion (`d(S1,S0) - med_thick_mm > 4.0 mm` and `> 1.5x med_thick_mm`) alongside `S0` angular wrap (`wrap_deg`), how cleanly do `wrap_deg` and `S1` protrusion fraction separate broken axis failures from surviving sherds (including the `7` `s1_lobe` pieces)?
@@ -18,7 +18,7 @@ Across all `157` `t09` + `Juglet` pieces, with deep-dive instrumentation on `Pot
 
 ## Related tickets
 
-- Blocked by [Census attached appendages in t09 and Juglet](17-census-attached-appendages-in-t09-and-juglet.md); unblocks [Decide appendage guard location and scope](05-decide-appendage-guard-location-and-scope.md).
+- Blocked by [Census attached appendages in t09 and Juglet](01-census-attached-appendages-in-t09-and-juglet.md); unblocks [Decide appendage guard location and scope](05-decide-appendage-guard-location-and-scope.md).
 
 ---
 

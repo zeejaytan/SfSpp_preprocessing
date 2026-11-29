@@ -17,7 +17,7 @@ Specifically:
 
 ## Related tickets
 
-- Independent of [Census attached appendages in t09 and Juglet](17-census-attached-appendages-in-t09-and-juglet.md); unblocks [Decide appendage guard location and scope](05-decide-appendage-guard-location-and-scope.md).
+- Independent of [Census attached appendages in t09 and Juglet](01-census-attached-appendages-in-t09-and-juglet.md); unblocks [Decide appendage guard location and scope](05-decide-appendage-guard-location-and-scope.md).
 
 ---
 

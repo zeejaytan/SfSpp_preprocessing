@@ -8,7 +8,7 @@
 
 ## 1. Evidence Base (Locked Facts — Do Not Re-Derive)
 
-1. **`Pot_J_Piece_01`'s assembly collapse (`17/21 -> 6/21`) is caused by an intact exterior spout, not a scan hole (`E2` Tickets `14`/`16`, `E3` Tickets `17`/`04`):**
+1. **`Pot_J_Piece_01`'s assembly collapse (`17/21 -> 6/21`) is caused by an intact exterior spout, not a scan hole (`E2` Tickets `14`/`16`, `E3` Tickets `01`/`04`):**
    - `Pot C 01` and `Pot J 01` carry interior-only (`Surface_0`) non-watertight scan gaps that corrupt `Bl0` edgeline scores (`SfSpp_preprocessing/AGENTS.md`), yet both sherds seat `4/4` or `5/5` seams when given upright turning axes.
    - On `Pot_J_Piece_01`, `MeshPreprocessingHeadless` (`growth_r2` at shipped `theta = 3.4°`, `0` merges in `r3`) bridged across the spout collar on the **exterior** wall (`Surface_1`), absorbing `15,837–17,795` spout points protruding up to **`48.4–48.5 mm`** from a **`5.9 mm`** body wall (`37.8%` protrusion by Ticket `04` median-thickness rule; `42.2%` off-author). That spout pulled `sfs_axes` `70°–89°` off true, broke `5/5` of `J01`'s seams (`> 25°` pair gate), and caused `6` downstream domino losses (`6/21`). Deleting only the spout points from `Surface_1` with unchanged mesh and unchanged `Breakline_0` recovered **`17/21` (`5/5` `J01` seams)** in `2/2` repeats (`Ticket 16`), beating the authors' `16/21` control.
 2. **Scale-free thickness ratio separates attached appendages cleanly across all `157` corpus sherds (`Ticket 04` `factor_table_157.tsv`):**

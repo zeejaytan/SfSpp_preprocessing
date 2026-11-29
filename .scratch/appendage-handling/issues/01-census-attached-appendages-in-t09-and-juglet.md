@@ -1,4 +1,6 @@
-# 17 — Census attached appendages in t09 and Juglet
+# 01 — Census attached appendages in t09 and Juglet
+
+*Provenance note:* Originally executed and resolved as `t17` (Spartan run `20261129-0137_4effe9d_t17-appendage-census`, job `35956230`); scripts remain in `.scratch/appendage-handling/t17/` and archived renders/evidence in `artifacts/appendage-handling-17/` so existing imports and provenance stay intact.
 
 **Answers:** E3
 **Type:** prototype
