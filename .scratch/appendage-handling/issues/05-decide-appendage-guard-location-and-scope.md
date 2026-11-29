@@ -3,7 +3,7 @@
 **Answers:** E3
 **Type:** grilling
 **Blocked by:** 17, 02, 04
-**Status:** needs-info
+**Status:** ready-for-human
 **Worker:** unassigned
 
 ## Question
