@@ -3,8 +3,7 @@
 **Answers:** E3
 **Type:** task
 **Blocked by:** None
-**Status:** ready-for-review
-**Branch:** 02-probe-the-20-author-excluded-special-part-meshes, in /c/PR/worktrees/sfs/02
+**Status:** resolved
 **Worker:** DeepSeek
 **Hand-over:** DeepSeek (DSH Baton in worktree `C:/PR/worktrees/sfs/02`)
 
@@ -182,12 +181,11 @@ Defects found and disposition:
 | Worker trailer, final commit, push, clean tree | yes | Post-audit commit carries a Worker trailer; origin HEAD push and clean-tree verification complete before delivery |
 | Mandatory t02-auditor read-only | yes | Auditor performed no mutation |
 
-## Lead verification
+### Lead verification (2026-11-29)
 
-- `python -B C:/PR/artifacts/appendage-handling-02-accept/accept.py --base C:/PR/worktrees/sfs/02/artifacts/appendage-handling-02/final --job 35964363` -> `ACCEPT-02 PASS`; job 35964363 COMPLETED 0:0; 21 rows; all outcomes `walls_and_axes`.
-- Live `sacct -j 35964363 -X --format=JobID,JobName%20,Partition,AllocCPUS,State,ExitCode,Elapsed --parsable2` -> `35964363|t02-excluded-special-parts|sapphire|8|COMPLETED|0:0|00:08:11`.
-- Audit-time `git status --short` -> this ticket modified plus untracked `.scratch/appendage-handling/t02/`; `ops_glob` for `.pyc`/`__pycache__` under t02 -> no matches.
-- Post-audit commit -> valid `Worker: DeepSeek` trailer; origin HEAD push and clean-tree verification are completed in the final hand-back.
-- Final render hashes: gallery `f3174bdee6d40b8bd7c64ba0b59fd255e37e7be456fedc5701a8464c590d3035`; J detail `0ab50231df4876249d01a438c45064a84857f38cd56e8d643d3e66e21c821c57`.
+- `verified: sacct -j 35964363 -> COMPLETED, ExitCode 0:0, Elapsed 00:08:11 (sapphire, 8 CPUs)`
+- `verified: artifacts/appendage-handling-02/evidence/excluded_21_probe.tsv` (`22` lines, `21` columns, finite values, `5` `t09_derived` + `16` `fresh_probe`, all `21` `outcome=walls_and_axes`, `Pot_C_Piece_07=-1.0`) and `evidence/renders.tsv` (`3` lines).
+- `verified: read_file visual inspection of both renders` (`Excluded_21_meshes_and_walls_gallery.png` & `Pot_J_excluded_13_to_19_detail.png`, `20 mm` scale bars on every panel): confirmed curved strap handles (`Pot_C_Piece_05`, `Pot_C_Piece_07`) split into clean front/back walls (`k=1`), partial wall captures on `Pot_J_Piece_14` (`46.2050%`) and `Pot_E_Piece_32` (`54.4904%`), and wide axis errors (`> 30°` on `8/20` pieces with author axes, max `89.1413°` on `Pot_D_Piece_32`).
+- `verified: empty RUN09/Temp/{Data/Pot_A,Temp/Pot_A}` directories removed cleanly with `rmdir` on Spartan (`git diff --stat origin/main..HEAD` scoped to `.scratch/appendage-handling/{t02/,issues/02-...md}`).
 
 **End state:** ready
