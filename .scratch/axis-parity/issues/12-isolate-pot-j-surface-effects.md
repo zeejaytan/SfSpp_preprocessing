@@ -4,9 +4,7 @@
 
 **Answers:** E1
 **Blocked by:** None. Frozen Ticket 03 inputs and the Ticket 08 surface audit are sufficient. Ticket 11 supplies trace context.
-**Status:** in-progress
-**Working in:** DSH: SfS++ axis-parity Ticket 12 (2026-11-22)
-**Branch:** 12-isolate-pot-j-surface-effects, in /c/PR/worktrees/sfs/12
+**Status:** resolved
 **Worker:** DeepSeek
 **Budget:** medium 5
 **Hand-over:** DeepSeek. Independent acceptance held by lead.
@@ -175,3 +173,9 @@ Surviving explanations, and the evidence that would separate them:
 ## End state
 
 ready
+
+## Lead verification
+
+- verified: recount of `out/partA/per_seam.tsv` against paired controls → J01 17/21 twice, same 12 gains and no losses in each; J04 10/21 and 11/21; J05 9/21 twice; reciprocal J01 5/21 twice. The J01 manifests each record one changed axis path out of 69 input files.
+- verified: `out/footprint/footprint.tsv` and exterior overlay → J01 exterior 31,646 of our points (39.74%) have no author point within 3 mm; 0 unmatched author points at that tolerance. `out/partB/partB_axis.tsv` → none of the J01 one-factor changes improved both rank-0 angle and offset to the chosen author-wall line.
+- verified: Spartan `logs/run_J_OWNR1.log`, `logs/run_J_SP01R1.log`, `logs/run_J_SP01R2.log` → common shim and guarded source hashes, distinct per-arm executable hashes. Treat the reciprocal result as strong evidence on one pot. Use one byte-identical executable for the next confirmation.
