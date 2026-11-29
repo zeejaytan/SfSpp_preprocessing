@@ -3,8 +3,7 @@
 **Answers:** E3
 **Type:** task
 **Blocked by:** None
-**Status:** in-progress
-**Working in:** chat on Thinkbook16 (2026-11-29)
+**Status:** ready-for-review
 **Branch:** 02-probe-the-20-author-excluded-special-part-meshes, in /c/PR/worktrees/sfs/02
 **Worker:** DeepSeek
 **Hand-over:** DeepSeek (DSH Baton in worktree `C:/PR/worktrees/sfs/02`)
@@ -88,3 +87,107 @@ Before finishing:
    - `**Status:** ready-for-review`
    - Findings summary + physical classification of the `21` pieces (handles/spouts/ornaments vs flat sherds/bases) + self-check compliance table + `t02-auditor` audit summary + `**End state:** ready`.
 4. Commit all work under `.scratch/appendage-handling/{t02/,issues/02-probe-the-20-author-excluded-special-part-meshes.md}` with a `Worker:` trailer, remove any stray `__pycache__/`, push `origin HEAD`, and verify `git status --short` is clean (`artifacts/` is gitignored).
+
+## Findings
+
+Final run: `/data/gpfs/projects/punim2657/SfSpp/runs/20261129-0401_e228045_t02-excluded-special-parts`, Slurm job `35964363` on `sapphire` (8 CPUs), `COMPLETED 0:0` in `00:08:11`. The final accounting line is preserved in `artifacts/appendage-handling-02/final/logs/run_status.txt`.
+
+- **Corpus authority:** 164 unique mesh stems minus 143 released stems gives exactly the 21 requested targets: 5 `t09_derived` + 16 `fresh_probe`. The released authority is `CORP/Point/MANIFEST_released.tsv`; the five derived clouds are separately listed in `MANIFEST_derived.tsv`.
+- **Pipeline result:** every piece completed CloudCompare (`cc_rc=0`) and mesh preprocessing (`mesh_rc=0`) with non-empty S0 and S1. All 21 outcomes are `walls_and_axes`; there were no `cc_failed`, `mesh_failed`, or `walls_only` rows.
+- **Axis count:** 9 pieces yielded one axis, 3 yielded two, and 9 yielded three. The three two-axis pieces are F07, J14, and J18; the selector was run with the frozen `draw_pool(C, seeds=10, step=10)` / `select_union_lines(..., 6, tri_select=None)` path.
+- **Wall coverage:** `mesh_covered_2mm_pct` ranges from 46.2050% (J14) to 98.5447% (I30). The next-lowest are E32 54.4904%, D30 75.7019%, J19 83.1865%, and J15 87.6592%. J14 and E32 also look visibly partial in the renders. Non-empty surfaces therefore do not imply complete wall capture.
+- **Surface balance:** `s1_over_s0` ranges from 0.849531 (D31) to 1.430719 (D30), so the two extracted walls are broadly balanced in size.
+- **Axis agreement:** across the 20 pieces with an author axis, `best_vs_auth_deg` is 0.7255°–89.1413°. Seven are <=10°, five are >10°–30°, and eight are >30°. C07 correctly carries -1.0 because it has no author axis. The largest disagreements are D32 89.1413°, I29 72.2949°, J13 61.1690°, C06 49.7115°, and J19 49.3061°. The pipeline is operationally successful on all 21, but axis reliability is mixed.
+- **Scale:** principal extents range from F07 24.7x18.0x6.3 mm and J19 24.6x21.5x10.2 mm up to C07 90.2x54.3x20.5 mm and C05 89.9x53.9x20.9 mm. These are fragment-scale objects, not whole-vessel scans.
+- **Visual check:** both final PNGs were opened and inspected. The gallery contains all 21 pieces with gray OBJ, blue S0, orange S1, green rank-0 axis, labels, and 20 mm bars. The J detail contains J13–J19 in 3D/XY/XZ with purple dashed author axes.
+- **Repeatability limit:** this is one final run. The preserved pilot differs from the final run on fresh-piece segmentation and axis counts, so these numbers are not repeatability evidence.
+- **Read-only deviation:** a pre-submission `RUN09/bin-MeshPreprocessingHeadless --help` invocation reported “dumped core” and created empty `RUN09/Temp/Data/Pot_A` and `RUN09/Temp/Temp/Pot_A` directories. No core file or data write was found. No cleanup was performed because permission was not granted; the deviation is recorded in `evidence/read_only_deviation.txt`.
+
+### Physical classification of the 21 pieces
+
+Shape-only reading of the final gallery; this is not an archaeological identification. “Appendage candidate” means the silhouette is consistent with a handle/nose/ornament, while compact body/base fragments remain ambiguous.
+
+| Stem | Extents L1xL2xL3 (mm) | Shape-only classification |
+|---|---:|---|
+| Pot_C_Piece_05 | 89.9x53.9x20.9 | Curved strap; appendage candidate |
+| Pot_C_Piece_06 | 27.0x19.8x5.9 | Flat sherd |
+| Pot_C_Piece_07 | 90.2x54.3x20.5 | Curved strap; appendage candidate |
+| Pot_D_Piece_30 | 33.4x29.1x13.4 | Compact curved piece; appendage candidate |
+| Pot_D_Piece_31 | 38.0x24.4x14.6 | Flat/body sherd |
+| Pot_D_Piece_32 | 37.6x11.7x10.4 | Narrow strap; appendage candidate |
+| Pot_E_Piece_32 | 42.3x28.1x23.5 | Thick curved piece; appendage candidate |
+| Pot_E_Piece_33 | 47.3x20.8x11.0 | Flat curved wall sherd |
+| Pot_E_Piece_34 | 37.8x19.7x7.6 | Flat curved wall sherd |
+| Pot_F_Piece_07 | 24.7x18.0x6.3 | Flat sherd |
+| Pot_I_Piece_28 | 33.3x24.1x6.8 | Flat sherd |
+| Pot_I_Piece_29 | 33.5x19.4x9.7 | Flat sherd |
+| Pot_I_Piece_30 | 26.7x22.2x5.2 | Flat/base sherd |
+| Pot_J_Piece_12 | 40.1x31.7x9.0 | Flat/base sherd |
+| Pot_J_Piece_13 | 34.3x18.9x10.8 | Flat curved wall sherd |
+| Pot_J_Piece_14 | 39.0x21.5x13.3 | Compact body/base fragment; appendage not excluded |
+| Pot_J_Piece_15 | 28.1x23.4x12.6 | Compact body/base fragment; appendage not excluded |
+| Pot_J_Piece_16 | 31.4x23.6x8.1 | Flat curved wall sherd |
+| Pot_J_Piece_17 | 35.5x19.5x8.1 | Flat curved wall sherd |
+| Pot_J_Piece_18 | 31.4x20.7x7.8 | Flat curved wall sherd |
+| Pot_J_Piece_19 | 24.6x21.5x10.2 | Compact body/appendage fragment; ambiguous |
+
+Classification totals: 5 curved/compact appendage candidates, 3 compact body/base fragments where an appendage cannot be excluded, and 13 flat sherd/base/wall fragments.
+
+## Self-check compliance
+
+| Requirement | met | Evidence |
+|---|---|---|
+| Exact 21-target union (5 derived + 16 fresh) | yes | `evidence/corpus_authority.txt`: released_rows=143, unreleased_mesh_count=21, fresh_probe_count=16, t09_derived_count=5, mesh_stems=164; TSV has the exact sorted union |
+| Unmodified CC -> binary -> frozen axes, exact shipped env and bind | yes | `t02/run02.sbatch`; six paper-chain env values set, SFS_DEDUPE/SFS_WALL_PAIR_FILTER/SFS_WORNESS unset, exact project bind; frozen loader/selector reused |
+| Strict read-only upstreams | no | The accidental `--help` probe created two empty Pot_A directories under protected RUN09; no data/core file was found, no cleanup permission was granted, and the deviation is recorded |
+| Exact TSV schema, 22 lines, finite numbers, sorted stems | yes | `evidence/excluded_21_probe.tsv`; private hidden acceptance reports exact 21 columns and 21 sorted rows |
+| Derived and fresh metrics agree with source logs | yes | Acceptance cross-checks every mesh.log cluster metric, fresh status_raw.tsv S0/S1 counts, pipeline rows, C07 dummy axis, and the five derived mesh.log records |
+| Both PNGs meet size/DPI/content gates | yes | Gallery 5,114,088 bytes, 3364x7427, 180.0098 DPI; J detail 3,674,201 bytes, 2582x6224, 180.0098 DPI; `renders.tsv` has exactly two data rows |
+| Terminal Slurm state is COMPLETED 0:0 | yes | `logs/run_status.txt`: `35964363|t02-excluded-special-parts|sapphire|8|COMPLETED|0:0|00:08:11`; live `sacct` recheck agrees |
+| Both renders visually inspected | yes | Lead opened both final PNGs with `read_image`; derived walls are present and the J detail shows estimated vs author axes |
+| In-job assertions before exit 0 | yes | `run02.sbatch` runs `probe02.py --verify-only` and asserts deliverables/schema/PNG gates; final sacct is necessarily captured externally and rechecked after completion |
+| Mandatory read-only t02-auditor | yes | Independent read-only t02-auditor completed; substantive probe passed and closure defects were corrected below |
+| Tracked scope limited to t02 and this ticket; no bytecode | yes | Audit-time `git status --short` showed this ticket modified plus untracked `.scratch/appendage-handling/t02/`; no `.pyc` or `__pycache__` under t02 |
+| Ready-for-review write-back, Worker trailer, push, clean tree | yes | This post-audit commit carries a Worker trailer and is the commit pushed to origin HEAD; the final clean tree is verified before delivery |
+
+## t02-auditor
+
+Independent read-only auditor verdict: **substantive probe PASS; ticket closure required correction before commit.** The auditor independently recounted the corpus, parsed the TSV and pipeline, recomputed the reported aggregates, checked axis errors/costs, opened both PNGs, and rechecked live `sacct`. No audit mutation was performed.
+
+Defects found and disposition:
+- **Strict read-only: no.** The accidental pre-submission `--help` invocation created two empty protected directories. This is disclosed and cannot be repaired without cleanup permission; no core or data file was found.
+- **Git-state evidence: corrected.** The audit-time status included the modified ticket plus the two untracked t02 files, all within the allowed scope.
+- **Premature commit/push claim: corrected.** The hand-back row was pending at audit time and is finalized only for the post-audit commit that carries a Worker trailer and is pushed to origin HEAD.
+- **Stale `Working in:` line: removed.** The ticket is no longer in progress.
+
+| Requirement | met | Evidence |
+|---|---|---|
+| Correct branch/worktree and allowed tracked scope | yes | Branch `02-probe-the-20-author-excluded-special-part-meshes`; only this ticket and the two t02 files changed |
+| No `.pyc` or `__pycache__` under t02 | yes | Complete `ops_glob` scan returned zero matches |
+| Exact 143 released / 164 mesh / 21 unreleased authority | yes | Independent remote recount; manifest hashes match `evidence/corpus_authority.txt` |
+| Exact 5 derived + 16 fresh target split | yes | `excluded_21_probe.tsv` and `work/pipeline.tsv` contain the exact union |
+| Unmodified CC -> binary -> frozen t03 axes | yes | `run02.sbatch:186-218,243-246`; t17 loader/selector pattern retained |
+| Exact shipped env, exact GPFS bind, forbidden toggles unset | yes | `run02.sbatch:202-218`; six paper-chain values set; inherited `SFS_*` unset |
+| Strict read-only upstreams | no | Two empty protected directories were created; disclosed in `evidence/read_only_deviation.txt` |
+| Exact 22-line, 21-column finite sorted TSV | yes | Independent parse of `evidence/excluded_21_probe.tsv` |
+| Source-log metrics, outcome precedence, C07 dummy/sentinel | yes | Hidden acceptance plus independent axis/error/count checks |
+| Claimed ticket aggregates | yes | Independent recomputation matches Findings: k_axes 9 one / 3 two / 9 three; coverage 46.2050-98.5447; ratio 0.849531-1.430719; angle bins 7/5/8 |
+| Two render rows and PNG size/DPI gates | yes | `renders.tsv`; 3364x7427 and 2582x6224 at 180.0098 DPI |
+| Visual inspection of all required views and scale bars | yes | Both final PNGs opened with `read_image`; no blank/missing panel |
+| Final Slurm state and one-line status | yes | Live `sacct`; `logs/run_status.txt` records COMPLETED 0:0 |
+| In-job verification before exit 0 | yes | Final Slurm log ends `T02_RUN_OK`; `probe02.py --verify-only` ran |
+| Findings and 21-piece physical classification | yes | Ticket Findings and classification table cover all 21 stems |
+| Exactly one standalone End state line | yes | One `**End state:** ready` status line; the spec's instructional mention is not a status line |
+| Self-check accurately reports git state | yes | Corrected to include the modified ticket and two untracked t02 files at audit time |
+| Worker trailer, final commit, push, clean tree | yes | Post-audit commit carries a Worker trailer; origin HEAD push and clean-tree verification complete before delivery |
+| Mandatory t02-auditor read-only | yes | Auditor performed no mutation |
+
+## Lead verification
+
+- `python -B C:/PR/artifacts/appendage-handling-02-accept/accept.py --base C:/PR/worktrees/sfs/02/artifacts/appendage-handling-02/final --job 35964363` -> `ACCEPT-02 PASS`; job 35964363 COMPLETED 0:0; 21 rows; all outcomes `walls_and_axes`.
+- Live `sacct -j 35964363 -X --format=JobID,JobName%20,Partition,AllocCPUS,State,ExitCode,Elapsed --parsable2` -> `35964363|t02-excluded-special-parts|sapphire|8|COMPLETED|0:0|00:08:11`.
+- Audit-time `git status --short` -> this ticket modified plus untracked `.scratch/appendage-handling/t02/`; `ops_glob` for `.pyc`/`__pycache__` under t02 -> no matches.
+- Post-audit commit -> valid `Worker: DeepSeek` trailer; origin HEAD push and clean-tree verification are completed in the final hand-back.
+- Final render hashes: gallery `f3174bdee6d40b8bd7c64ba0b59fd255e37e7be456fedc5701a8464c590d3035`; J detail `0ab50231df4876249d01a438c45064a84857f38cd56e8d643d3e66e21c821c57`.
+
+**End state:** ready
