@@ -14,7 +14,7 @@ The open puzzle raised by the conservator on 2026-11-28 is why only `Pot_J_Piece
 
 Weight: `3` resolved `E3` diagnostic runs ([Ticket 17](../.scratch/appendage-handling/issues/17-census-attached-appendages-in-t09-and-juglet.md) `157`-piece census `35956230`; [Ticket 02](../.scratch/appendage-handling/issues/02-probe-the-20-author-excluded-special-part-meshes.md) `21`-mesh probe `35964363`; [Ticket 04](../.scratch/appendage-handling/issues/04-separate-crease-bridging-from-body-support-on-surviving-sherds.md) `157`-piece factor separation, `20`-arm crease sweep & `Juglet_Piece_1` `360°->90°` ablation `35967911`, `COMPLETED 0:0`, `8` renders verified) plus [E2](E2-which-surface-differences-cost-joins.md) causality on `Pot_J_Piece_01` (`6/21 -> 17/21`). No guard has been shipped or tested across the `10` pots + `def_3x` Juglet yet.
 
-Next: Frontier diagnostics `17`, `02`, and `04` are **resolved** in [Appendage handling map](../.scratch/appendage-handling/map.md), unblocking the conservator design gate [Decide appendage guard location and scope](../.scratch/appendage-handling/issues/05-decide-appendage-guard-location-and-scope.md) (`ready-for-human`).
+Next: [Decide appendage guard location and scope](../.scratch/appendage-handling/issues/05-decide-appendage-guard-location-and-scope.md) is **resolved** (**Option C** selected by the conservator on 2026-11-30: scale-free outer-wall thickness trim in `sfs_axes` + non-destructive standalone-part advisory flag). Stage 3 implementation spec drafted at [spec.md](../.scratch/appendage-handling/spec.md), awaiting conservator sign-off on the three testing seams before Stage 4 (`/to-tickets`).
 
 ## Why it matters
 
