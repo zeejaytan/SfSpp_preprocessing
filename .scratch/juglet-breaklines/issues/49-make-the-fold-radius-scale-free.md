@@ -19,9 +19,9 @@ and test the resulting law on both vessels.
 
 **Blocked by:** 48 (the diagnosis this ticket acts on) — resolved.
 
-**Status:** ready-for-agent
+**Status:** wontfix (2026-11-29 — bar not met, law not portable; branch 49-make-the-fold-radius-scale-free preserved on origin)
 
-**Worker:** unassigned
+**Worker:** 3730bd77-9818-494a-ab98-d6ef826d84ab
 
 ## The change
 

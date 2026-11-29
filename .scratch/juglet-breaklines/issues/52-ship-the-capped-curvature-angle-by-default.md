@@ -11,7 +11,7 @@ capped curvature angle; `SFS_PAPER_THETA` still wins over everything; `SFS_GROWT
 
 **Blocked by:** None — tickets 50 (merged 40c93da) and 51 (merged 9862352) are both on main.
 
-**Status:** ready-for-human — the pre-registered merge gate REFUTED the flip; the branch is NOT merged and the conservator's decision (m06129) needs revisiting with the measured cost
+**Status:** wontfix (2026-11-29 — pre-registered merge gate REFUTED the flip: 237/292 vs 281/292; branch 52-ship-the-capped-curvature-angle-by-default preserved on origin)
 
 **Worker:** 1f8f4a42-3974-42d6-b181-2688a627a24b — built the default flip, the stage52 instruments and both runs; lead verified, wrote the verdict and kept the branch unmerged
 

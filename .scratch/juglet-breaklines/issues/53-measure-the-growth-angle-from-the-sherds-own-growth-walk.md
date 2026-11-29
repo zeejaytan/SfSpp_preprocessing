@@ -12,7 +12,7 @@ theta_split; ship theta = 0.9 x theta_split. No constant from any other vessel e
 
 **Blocked by:** None — ticket 52 closed 2026-11-01 with the flip unmerged; main 8e30a6c holds everything.
 
-**Status:** done (gate 1 REFUTED, branch NOT merged — the walk inherits the loose bias)
+**Status:** wontfix (2026-11-29 — gate 1 REFUTED: walk inherits loose bias; branch 53-measure-the-growth-angle-from-the-sherds-own-growth-walk preserved on origin)
 
 **Worker:** 071f8a77-30a5-49b0-99dc-49a1728aef8a - built growthWalkProbe53 (the operator itself on a theta ladder), stage53 instruments, ran run 1 + the 292 corpus; lead verified, judged the gates, wrote this verdict. Full worker report on branch tip 75c1060.
 

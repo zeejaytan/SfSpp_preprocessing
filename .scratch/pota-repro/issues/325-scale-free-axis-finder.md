@@ -1,10 +1,10 @@
 # Ticket 325 — Make the axis finder scale-free, so a 33 mm vessel is not judged by pot-sized millimetres
 
-**Status:** ready-for-agent
+**Status:** wontfix (2026-11-29 — superseded by landed t335/t09; branch 325-scale-free-axis-finder preserved on origin)
 **Answers:** E1
 **Depends on:** 324 (the shipped rule and the byte-identical reference set), 322 (the Juglet answer key)
 **Blocks:** none
-**Worker:** unassigned
+**Worker:** session-e263b1ef-20fc-409f-9451-d643d578b11f
 **Budget:** large
 
 > **In one line.** The axis finder's gates and its clearance prior are written in millimetres calibrated on
