@@ -9,7 +9,7 @@
 **Branch:** 06-implement-sfs-axes-appendage-trim-and-calibrate-157, in /c/PR/worktrees/sfs/06
 **Worker:** dsh-appendage-06
 **Budget:** medium 5
-**Hand-over:** DeepSeek (hidden acceptance check staged separately by lead)
+**Hand-over:** DeepSeek via DSH Baton (dsh-opencode-go/hy4-flash-free, requested by user 2026-11-30; hidden acceptance check staged separately by lead)
 
 ---
 
