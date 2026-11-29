@@ -3,9 +3,7 @@
 **Answers:** E3
 **Type:** research
 **Blocked by:** 17
-**Status:** ready-for-review
-**Working in:** none — ready for review (2026-11-29)
-**Branch:** 04-separate-crease-bridging-from-body-support-on-surviving-sherds, in /c/PR/worktrees/sfs/04
+**Status:** resolved
 **Worker:** DeepSeek
 **Hand-over:** DeepSeek (DSH Baton in worktree `C:/PR/worktrees/sfs/04`)
 
@@ -140,3 +138,10 @@ Before finishing:
 
 - **DSH cost:** DSH worker session; **329 requests**; **41.83M input / 39.26M cached / 302.1K output tokens** (ACP cache ledger; flat-rate lane).
 - **Claude cost:** not applicable — no Claude lead session; verification ran in DSH.
+
+### Lead verification (2026-11-29)
+
+- `verified: sacct -j 35967911 -> COMPLETED, ExitCode 0:0, Elapsed 00:00:25 (sapphire, 8 CPUs)`
+- `verified: artifacts/appendage-handling-04/evidence/{factor_table_157.tsv,juglet1_wrap_ablation.tsv,crease_sweep_4pieces.tsv,renders.tsv}` (`157x17`, `10x11`, `20x12`, `4` lines, all finite values).
+- `verified: read_file visual inspection of all 3 renders` (`Focal_10_protrusion_and_wrap_gallery.png`, `Factor_separation_and_juglet_wrap_ablation.png`, `Crease_bridging_rung2_vs_rung3_4pieces.png`, `20 mm` scale bars on every 3D panel): confirmed `Pot_J_Piece_01` (`0` merges, `15,837` protrusion pts) and `Juglet_Piece_1` (`1` merge, `4,844` protrusion pts) already bridge in pre-merge `growth_r2` at `theta=3.4°` while tighter `theta<=2.5°` splits both cleanly (`Pot_J_Piece_01` `0` protrusion pts), and confirmed `Juglet_Piece_1` retains `<1.78°` GT axis error (`0.101°` FULL vs NO_HANDLE delta) even cropped to `90°` (`30.15%` handle share).
+- `verified: t04-auditor` read-only audit PASS and `git diff --stat origin/main..HEAD` scoped solely to `.scratch/appendage-handling/{t04/,issues/04-...md}`.
