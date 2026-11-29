@@ -107,6 +107,9 @@ def test_loop_handle_trim_drops_the_protrusion():
     assert info.frac_dropped > 0.20
     assert out.shape == (6, info.n_kept)
     np.testing.assert_array_equal(out, np.ascontiguousarray(S1[:, _keep_mask(C0, S1, 3.0)]))
+    from sfs_axes.pottmann import compute_pottmann_axis
+    err = direction_angle_deg(compute_pottmann_axis(np.hstack([C0, out]))[:3], Z)
+    assert err < 2.0, err
 
 
 def test_thick_rim_is_kept_whole():
@@ -137,6 +140,9 @@ def test_threefold_scaling_gives_identical_kept_indices():
 
 
 def test_safety_floor_blocks_a_large_trim():
+    # A median threshold with mult >= 1 always keeps at least half the cloud,
+    # so the default 0.40 fraction floor is structurally unreachable: the
+    # floor needs a stricter fraction (or the 200-point minimum) to be seen.
     C0, S1 = spout_sherd(seed=1207)
     out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0,
                                       min_keep_frac=0.95)

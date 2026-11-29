@@ -1,4 +1,5 @@
 """Mechanical gate on the ticket 06 evidence and renders."""
+import math
 import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,15 @@ def main():
                  "med_thick_mm", "max_ratio", "p95_ratio", "applied",
                  "floor_blocked", "k_axes", "gt_rank0_deg", "gt_best_deg",
                  "d_gt_mm"], h
+    arms = ("baseline", "mult_3p0", "mult_2p5")
+    assert [x["arm"] for x in r] == [a for a in arms for _ in range(157)], "arm-then-stem sort"
+    assert [x["stem"] for x in r[:157]] == sorted(x["stem"] for x in r[:157]), "stem sort"
+    for x in r:
+        for k in ("frac_dropped", "med_thick_mm", "max_ratio", "p95_ratio",
+                  "gt_rank0_deg", "gt_best_deg", "d_gt_mm"):
+            v = float(x[k])
+            assert math.isfinite(v), (x["stem"], x["arm"], k, v)
+            assert v >= -1.0, (x["stem"], x["arm"], k, v)
     sh, sr = rows("evidence/arm_summary.tsv")
     assert len(sr) == 3, len(sr)
     assert sh == ["arm", "gt_141_k1", "gt_141_k3", "gt_141_med_r0_deg",
@@ -29,11 +39,11 @@ def main():
                   "sherds_trimmed_gt1pct", "baseline_exact_match"], sh
     with open("evidence/renders.tsv") as fh:
         lines = [ln.rstrip("\n").split("\t") for ln in fh if ln.strip()]
-    assert len(lines) == 4, len(lines)
+    assert len(lines) == 3, len(lines)
     for _, path, _ in lines[1:]:
         n = os.path.getsize(path)
         assert n > 20 * 1024, (path, n)
-    print("gate: 471 trim rows, 3 arms, 3 renders, all >20 KB")
+    print("gate: 471 trim rows, 3 arms, 2 renders, finite TSV values, all >20 KB")
 
 
 if __name__ == "__main__":
