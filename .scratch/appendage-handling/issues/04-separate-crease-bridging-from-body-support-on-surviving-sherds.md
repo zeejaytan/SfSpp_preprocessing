@@ -3,8 +3,8 @@
 **Answers:** E3
 **Type:** research
 **Blocked by:** 17
-**Status:** ready-for-agent
-**Worker:** unassigned
+**Status:** resolved
+**Worker:** DeepSeek
 **Hand-over:** DeepSeek (DSH Baton in worktree `C:/PR/worktrees/sfs/04`)
 
 ## Question
@@ -91,3 +91,57 @@ Before finishing:
 2. Fix any defects raised by `t04-auditor` and re-verify affected checks.
 3. Update this ticket file with `**Status:** ready-for-review`, clear quantitative answers to all 3 sub-questions, self-check compliance table, `t04-auditor` summary, and `**End state:** ready`.
 4. Commit all work under `.scratch/appendage-handling/{t04/,issues/04-separate-crease-bridging-from-body-support-on-surviving-sherds.md}` with a `Worker:` trailer, remove any stray `__pycache__/`, push `origin HEAD`, and verify `git status --short` is clean (`artifacts/` is gitignored).
+
+## Comments
+
+### 2026-11-29 — DeepSeek worker hand-back
+
+**End state:** ready
+
+#### Answers
+
+1. **Do protrusion and low S0 wrap separate failures, and are the seven `s1_lobe` cases supported?** Low wrap is a useful but imperfect risk marker; protrusion alone is not. Across the 150 GT-scored pieces (19 fail / 131 pass), wrap AUC is **0.7944957814**. The best signed cut is **wrap <63.5°**, with TP16/FN3/FP40/TN91: sensitivity **84.21%**, specificity **69.47%**, balanced accuracy **76.84%**. The two protrusion scores are weaker than chance: AUC **0.4355162716** at 4 mm and **0.4254720771** at 1.5×; their best single thresholds each catch only 1/19 failures with 0/131 false positives. Of the seven `s1_lobe` pieces, four GT-scored pieces fail (D27, I25, J01, J08), two pass (C03, D28), and J09 has no GT. The extreme J01 case is real but not representative: wrap **135°**, protrusion **37.7624%**, best axis error **69.966837°**.
+
+2. **Does merge→protrusion or a stage-like flag predict a remaining crease on the four focal pieces?** Not cleanly. The 20 arms give **6 `growth_r2` and 14 `split_clean`**, with **0 `merge_r3` and 0 `shattered`**. Pot J01 is `growth_r2` in baseline/merge0.887/merge0.95 and `split_clean` under either theta arm; Juglet is `growth_r2` in baseline/merge-off/merge0.95 and `split_clean` under either theta arm. Pot J02 and J03 are `split_clean` in every arm. An accepted merge is not evidence of crease bridging: Juglet baseline already has `growth_r2` protrusion (4,844 points) despite one accepted merge, and Pot J01 baseline has none despite three r2 clusters. All 20 arms conserve their r2/r3 point totals, and every nonempty band maps within 0.1 mm (maximum p95 **1.6333e-5 mm**).
+
+3. **Does retaining the Juglet handle change the best axis across 360→90°?** No break was observed. FULL−NO_HANDLE rank-0 deltas at 360/270/180/135/90° are **0.023201° / 0.021022° / 0.034435° / 0.039919° / 0.101432°**, all far below the 10° break criterion; `first_span_descending_that_breaks_vs_nohandle=null`. Every FULL solve stays below 2° GT rank-0 error; at 90° FULL is **1.775708°** versus NO_HANDLE **1.674277°**. The exact **7,658-point** handle mask is retained in every FULL arm.
+
+#### Verification
+
+- verified: `artifacts/appendage-handling-04/logs/factor_summary.json:2-27` -> 157 pieces; 150 GT; 19 fail / 131 pass; wrap AUC 0.7944957814383287; cut 63.5°.
+- verified: `artifacts/appendage-handling-04/logs/factor_summary.json:46-115` -> protrusion AUCs 0.4355162715950181 / 0.42547207713941343; best TP1/FN18/FP0 for each.
+- verified: `artifacts/appendage-handling-04/evidence/crease_sweep_4pieces.tsv:2-21` -> 20 canonical rows: 6 `growth_r2` + 14 `split_clean`; zero `merge_r3`/`shattered`.
+- verified: `.scratch/appendage-handling/t04/check_outputs04.py` -> exit 0; 20 mappings; exact effective theta; all nonempty bands mapped with p95 <=0.1 mm; factor=157×17, wrap=10×11, sweep=20×12, renders=3, sacct=COMPLETED/0:0.
+- verified: `artifacts/appendage-handling-04/logs/juglet1_wrap_summary.json:165-218` -> five deltas 0.0232010069/0.0210223635/0.0344351216/0.0399194899/0.1014315694°; first break null; 7,658 handle points retained.
+- verified: `artifacts/appendage-handling-04/logs/run_status.txt:10-14` -> job 35967911 COMPLETED 0:0; 23 physical binary invocations; 20 canonical Part B rows; superseded worness outputs archived.
+- verified: `artifacts/appendage-handling-04/logs/finalize_t04_scripts.sha256` -> 13/13 local hashes OK; manifest SHA256 79b565a40f29f5ceb930a45978e8f18d76b734a9120ed4b4a0b78ab4aad2a761.
+- verified: `ops_glob` over `.scratch/appendage-handling/t04/**/__pycache__/*.pyc` -> 0 matches; no ticket-generated cache remains.
+
+#### Independent read-only audit
+
+`t04-auditor` final result: **Technical deliverables PASS; provenance correction PASS; no technical/provenance defect remains.** It independently confirmed the three exact table shapes, corrected effective theta values (Juglet 3.4; theta arms 2.5/2.0), the 6/14 stage split, point conservation and merge-log agreement for all 20 arms, <=0.1 mm band mapping, three 190-DPI renders with visible 20 mm bars, final job 35967911 COMPLETED 0:0, eight passing tests, and the final output gate. It also confirmed all 13 manifest hashes and the corrected job-id file. The cache remark concerned pre-existing ignored caches outside the allowed Ticket 04 scope; `t04/` itself is cache-free and `t17/` was not edited.
+
+#### Self-check
+
+| Requirement | Met | Evidence |
+|---|---|---|
+| Allowed scope and read-only provenance | met | Git name-only diffs contain only `.scratch/appendage-handling/t04/*` and this issue; canonical Stage 0–2/input hashes remain unchanged; no production or t17 edit. |
+| Part A census | met | `factor_table_157.tsv` is 157×17; summary carries all flags and GT/scored outcomes. |
+| Part B focal sweep | met | `crease_sweep_4pieces.tsv` is 20×12; 4 pieces × 5 frozen arms; stage dumps, merge logs and mapping checks retained. |
+| Part C Juglet handle ablation | met | `juglet1_wrap_ablation.tsv` is 10×11; native 3x mask is exactly 7,658 points; all five FULL/NO_HANDLE pairs retained. |
+| Required renders | met | Three specified PNGs fetched, visually inspected, 189.992 DPI, >20 KiB each, 20 mm bars on every 3D panel; `renders.tsv` has three data rows. |
+| Slurm and gates | met | Job 35967911 final `sacct` COMPLETED 0:0; `test04.py` 8/8 OK; `check_outputs04.py` PASS. |
+| Independent audit | met | Read-only `t04-auditor` technical/provenance PASS; all raised defects fixed and re-verified. |
+| Cache and closure | met | Zero `t04` caches; pre-existing outside-scope caches untouched. This hand-back uses `Worker: DeepSeek`, pushes `origin HEAD`, and is followed by a clean `git status --short` check. |
+
+#### Cost
+
+- **DSH cost:** DSH worker session; **329 requests**; **41.83M input / 39.26M cached / 302.1K output tokens** (ACP cache ledger; flat-rate lane).
+- **Claude cost:** not applicable — no Claude lead session; verification ran in DSH.
+
+### Lead verification (2026-11-29)
+
+- `verified: sacct -j 35967911 -> COMPLETED, ExitCode 0:0, Elapsed 00:00:25 (sapphire, 8 CPUs)`
+- `verified: artifacts/appendage-handling-04/evidence/{factor_table_157.tsv,juglet1_wrap_ablation.tsv,crease_sweep_4pieces.tsv,renders.tsv}` (`157x17`, `10x11`, `20x12`, `4` lines, all finite values).
+- `verified: read_file visual inspection of all 3 renders` (`Focal_10_protrusion_and_wrap_gallery.png`, `Factor_separation_and_juglet_wrap_ablation.png`, `Crease_bridging_rung2_vs_rung3_4pieces.png`, `20 mm` scale bars on every 3D panel): confirmed `Pot_J_Piece_01` (`0` merges, `15,837` protrusion pts) and `Juglet_Piece_1` (`1` merge, `4,844` protrusion pts) already bridge in pre-merge `growth_r2` at `theta=3.4°` while tighter `theta<=2.5°` splits both cleanly (`Pot_J_Piece_01` `0` protrusion pts), and confirmed `Juglet_Piece_1` retains `<1.78°` GT axis error (`0.101°` FULL vs NO_HANDLE delta) even cropped to `90°` (`30.15%` handle share).
+- `verified: t04-auditor` read-only audit PASS and `git diff --stat origin/main..HEAD` scoped solely to `.scratch/appendage-handling/{t04/,issues/04-...md}`.
