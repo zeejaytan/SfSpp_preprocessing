@@ -1,0 +1,40 @@
+"""Mechanical gate on the ticket 06 evidence and renders."""
+import os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "t17"))
+import t17_common as tc  # noqa: E402
+
+
+def rows(path):
+    with open(path) as fh:
+        head = fh.readline().rstrip("\n").split("\t")
+        return head, [dict(zip(head, ln.rstrip("\n").split("\t")))
+                      for ln in fh if ln.strip()]
+
+
+def main():
+    h, r = rows("evidence/trim_cal_157.tsv")
+    assert len(r) == 471, (len(r), "expected 471 trim rows")
+    assert h == ["stem", "vessel", "arm", "s0_pts", "s1_in_pts",
+                 "s1_kept_pts", "s1_dropped_pts", "frac_dropped",
+                 "med_thick_mm", "max_ratio", "p95_ratio", "applied",
+                 "floor_blocked", "k_axes", "gt_rank0_deg", "gt_best_deg",
+                 "d_gt_mm"], h
+    sh, sr = rows("evidence/arm_summary.tsv")
+    assert len(sr) == 3, len(sr)
+    assert sh == ["arm", "gt_141_k1", "gt_141_k3", "gt_141_med_r0_deg",
+                  "potj_01_rank0_deg", "potj_01_best_deg", "potg_k1_pass",
+                  "juglet_k1", "juglet_k3", "juglet_sign_guard",
+                  "sherds_trimmed_gt1pct", "baseline_exact_match"], sh
+    with open("evidence/renders.tsv") as fh:
+        lines = [ln.rstrip("\n").split("\t") for ln in fh if ln.strip()]
+    assert len(lines) == 4, len(lines)
+    for _, path, _ in lines[1:]:
+        n = os.path.getsize(path)
+        assert n > 20 * 1024, (path, n)
+    print("gate: 471 trim rows, 3 arms, 3 renders, all >20 KB")
+
+
+if __name__ == "__main__":
+    main()
