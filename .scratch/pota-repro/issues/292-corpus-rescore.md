@@ -1,8 +1,7 @@
 # 292 — Re-score the frozen corpus at the shipped defaults
 
 Answers: E1
-Status: done (baseline taken: 281/292 sound lanes at bar at the shipped defaults)
-Working in: main (worktree closed 2026-10-25) (branch 292-corpus-rescore)
+Status: resolved (baseline taken: 281/292 sound lanes at bar at the shipped defaults)
 Branch: 292-corpus-rescore
 Needs-eye: yes -- a per-pot summary picture, and a picture for every lane that misses
 

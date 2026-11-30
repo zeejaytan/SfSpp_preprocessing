@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in (Phase 0 reproduces the 272 numbers on a d1b61cb build; class B dominates by the definition, but Phase 2 shows no detector setting recovers the arc — the reference runs through the smooth interior of the surface we kept)
-Working in: C:/PR/worktrees/sfs/280
 Needs-eye: no
 
 ## Why

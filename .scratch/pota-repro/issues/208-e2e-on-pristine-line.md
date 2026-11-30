@@ -10,7 +10,7 @@ on the pristine line, reporting numbers against the fork-era ledger.
 7ffede4/c617fd8 live reverts + d0c0304 vendored-dir deletion + b1ed4d1 D-evidence
 merge). D-chain scripts live under .scratch/pota1* on this line.
 
-**Status:** done
+**Status:** resolved
 
 ## Build first (login node, cheap)
 

@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in (probe ran 2026-10-24 on 67ff3d7; verdict DO NOT ROLL OUT — 2/10 off-bar; Pot_C_01 segfaults, Pot_J_01 Bl0 collapses)
-Working in: C:/PR/SfSpp_preprocessing-248 + Spartan run trees (read-only source; NO rebuild, NO main commits)
 Needs-eye: yes (one overlay PNG per probed pot, for the lead)
 
 ## Why

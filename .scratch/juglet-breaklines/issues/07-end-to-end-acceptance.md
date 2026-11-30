@@ -10,7 +10,7 @@ preprocessing half)
 
 **Blocked by:** none — 06 resolved 2026-09-30, so 01–06 are settled
 
-**Status:** blocked — paused by the conservator at stage 2 (segmentation failure first) and its
+**Status:** ready-for-human — paused by the conservator at stage 2 (segmentation failure first) and its
 worktree removed 2026-11-12; the branch `07-end-to-end-acceptance` at `6dc91bf` keeps the paused
 state, and `## Where it stands (2026-11-12)` below records what has since moved under it. — revived 2026-10-26 as the vehicle for U19 (see the section
 at the end). Pot_A half done by our own output (15/15,

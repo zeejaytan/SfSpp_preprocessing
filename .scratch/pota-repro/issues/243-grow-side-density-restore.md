@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 243: grow-side density restore (P03 must join, P22 must stay split)
 

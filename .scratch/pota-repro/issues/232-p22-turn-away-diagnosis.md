@@ -1,6 +1,6 @@
 # Ticket 232: P22 turn-away diagnosis (split-plan check + divergence point)
 
-Status: done
+Status: resolved
 
 ## Lead verdict (2026-10-22)
 BRIDGE-OPENS-AT-3 accepted with one grading correction. R6: jobs 33613082/33613083 sacct COMPLETED 0:0; report internally consistent (turn dot coords -> walk-order distances -> fork angles -> ladder table cohere); evidence dirs on disk. CORRECTION: @3 (symmin 0.837, UN ~29%) still fails R6 (TOUCHING + UN) -- it is NOT a selectable stop; what opens at 3 is the FORK touch specifically (fork zone S1-only, 0 S0 dots; frac<2mm 13.4%->1.1%). The user's break-further rule is vindicated in direction; the usable fix is bridge-cutting/keep-list at ~3-class tightness, not selecting @3. Also: the walk EXECUTED the 81.3deg turn (user's 70-80 eye-witness confirmed to the decimal) and stopped at boundary exhaustion, riding a stronger crease (45.8->52deg) than the rim -- starvation, not a turn limit. Mechanism: tab-top bridge joins the faces ~6mm above the lane end; tab far side never filed. Only this ticket touched among tracked.

@@ -1,8 +1,7 @@
 # 271 — Sweep the tau_theta window, then run it in production
 
 Answers: E1
-Status: done (tau = 3.4 accepted; re-rollout pending)
-Working in: C:/PR/SfSpp_preprocessing-248 + Spartan run trees (NO C++ change, NO build; NO main commits)
+Status: resolved (tau = 3.4 accepted; re-rollout pending)
 Needs-eye: no
 
 ## Why

@@ -8,7 +8,6 @@
 
 **Status:** results-in — counts + threshold + exact lines in Comments; E1 write-back still to do
 
-**Working in:** C:\PR\SfSpp_preprocessing @ adadbf2 (ticket-only edit; Spartan read-only, no sbatch)
 
 - [x] Spike: confirm `ls` paths for Mesh/Surfaces/Breaklines/Axes/GT per pot A–J (one Spartan `ls`, no recursion under `/data/gpfs`)
 - [x] Per-pot file-count table recorded in ticket Comments

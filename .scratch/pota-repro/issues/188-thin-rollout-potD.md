@@ -1,6 +1,6 @@
 # 188 - Thin-loop roll-out: Pot D
 
-Status: landed (lead 2026-10-20: 29/29 singles verified, P22 artifact exonerated, E2E decline accepted -- rerun would duplicate 84)
+Status: resolved (lead 2026-10-20: 29/29 singles verified, P22 artifact exonerated, E2E decline accepted -- rerun would duplicate 84)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

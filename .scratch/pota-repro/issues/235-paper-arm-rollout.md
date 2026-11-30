@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 Answers: E1
 
 # Ticket 235: paper-arm rollout to the remaining problem pieces

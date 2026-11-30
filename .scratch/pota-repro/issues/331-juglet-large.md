@@ -1,7 +1,6 @@
 # Ticket 331 — juglet_large: build the vessel at 3x and run the whole chain
 
-**Status:** landed
-**Working in:** C:/PR/worktrees/sfs/331-juglet-large
+**Status:** resolved
 **Branch:** 331-juglet-large (merged at b017182/e5d4293, branch removed 2026-11-12)
 **Answers:** S1
 **Depends on:** 328 (merged to main 2026-11-12, commit `3ec34bd` — the wall side is cured, all nine joins face the same way)

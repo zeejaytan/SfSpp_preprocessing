@@ -6,7 +6,7 @@
 
 **Blocked by:** 86 (PARTIAL: kill bound to PairwisePruning pre-graph; leading hypothesis = true edge crosses area-50 overlap kill as coincidence rises 24.3→43.7%; sub-gate open; successor §4(i) = this ladder) + 85 (crest NULL: jitter exonerated, flip set by mean face-shift med 0.7-1.0mm) + 73 (S24base seats 2/3+1/3 — the passing reference) + 74 (coincidence mechanism).
 
-**Status:** landed-FLIP-BOUND (lead 2026-10-18 — renders eye-checked by lead; sacct-verified)
+**Status:** resolved — FLIP-BOUND (lead 2026-10-18 — renders eye-checked by lead; sacct-verified)
 
 **Starting position:** The flip sits somewhere between the S24 face (survives: prune 17, seats 2/3) and the crest face ~0.7-1.0mm away (pruned: 23/27, seats 0/3). Walk the ladder between them. Read 86 Comments §3-§4 for the per-edge table + probe spec before building. Bundles under /data/gpfs/projects/punim2657/pota85_repro/ are READ-ONLY (md5-guarded per job); build ladder bundles as NEW prep-side scratch under /data/gpfs/projects/punim2657/pota87_repro/. Ruler first per rung (face offset achieved, coincidence share), then E2E.
 

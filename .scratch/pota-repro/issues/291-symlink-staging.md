@@ -1,8 +1,7 @@
 # 291 — Stage a run's inputs by symlink, not by copy
 
-Status: done (accepted; symlink staging shipped, identity rule restated in AGENTS.md)
+Status: resolved (accepted; symlink staging shipped, identity rule restated in AGENTS.md)
 Answers: E1
-Working in: C:/PR/worktrees/sfs/291
 Branch: 291-symlink-staging
 
 ## Why

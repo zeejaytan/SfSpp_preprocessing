@@ -1,8 +1,7 @@
 # 267 — Close the walk at the weld: stop when nothing is nearby
 
 Answers: E1
-Status: ready
-Working in: C:/PR/SfSpp_preprocessing-248 (worktree only; NO main commits)
+Status: ready-for-agent
 Needs-eye: no
 
 ## Why

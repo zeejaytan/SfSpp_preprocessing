@@ -3,8 +3,7 @@
 **Answers:** U19 (vessel level), E1 (preprocessing half)
 **Blocked by:** none
 **Blocks:** 25 (same file, and 25 measures the rungs this ticket changes)
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-27)
+**Status:** resolved
 **Branch:** 26-the-three-millimetre-window, in /c/PR/worktrees/sfs/26
 
 A ticket on the *method*. It makes the last hardcoded metric distance in the surface chain a **measured,

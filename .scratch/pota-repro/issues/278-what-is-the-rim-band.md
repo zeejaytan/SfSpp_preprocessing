@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: ready-for-agent (diagnostic only — no C++ change)
-Working in: nothing under version control; reuse the ticket 276 dumps
 Needs-eye: no
 
 ## Where this comes from

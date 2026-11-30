@@ -21,7 +21,6 @@ SfS find joins)
 recommended value, ledger row 12)
 
 **Status:** resolved 2026-11-01 — 9/9 Juglet pieces through the shipped chain at WORNESS=0.7 to breaklines, pictures delivered for the eye; lead verification below
-**Working in:** chat on Thinkbook16 (2026-11-01)
 **Branch:** 55-juglet-chain-at-worness-07-to-breaklines, in /c/PR/worktrees/sfs/55
 
 **Worker:** dsh-t55-worker (subagent of the lead session; never the lead itself)

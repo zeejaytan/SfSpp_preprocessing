@@ -8,7 +8,6 @@
 
 **Status:** results-in — swap confirmed 2–8, p1 control; E1 write-back still to do
 
-**Working in:** `%TEMP%\swaptest\` (32 xyz + `swaptest.py`; outside repo, kept for re-run)
 
 - [x] Spike: read `mesh_processing_headless.cpp:1680,1704,1755-1769,2073-2087` assignment path and state the swap mechanism in ticket
 - [x] Cross-pair at GT with existing samples: fresh-S1 vs ORIG-S0 and fresh-S0 vs ORIG-S1, `task3_persherd.py` median metric + normal-sign check, pieces 2–8

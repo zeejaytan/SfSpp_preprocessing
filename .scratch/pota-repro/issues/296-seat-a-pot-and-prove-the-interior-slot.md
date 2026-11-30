@@ -1,8 +1,7 @@
 # 296 - Seat a pot's pieces, and prove the interior edge is the one we feed
 
 **Answers:** E1
-**Status:** done (accepted: interior slot proved 8/8; both arms seat 8/8 and join 15/15)
-**Working in:** chat on Thinkbook16 (2026-10-25)
+**Status:** resolved (accepted: interior slot proved 8/8; both arms seat 8/8 and join 15/15)
 **Branch:** 296-seat-a-pot-and-prove-the-interior-slot, in /c/PR/worktrees/sfs/296
 **Created:** 2026-10-25
 

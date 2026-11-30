@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 241: mesh-stage bisection for P03-Bl0 flip
 

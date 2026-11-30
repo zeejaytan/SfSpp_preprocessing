@@ -6,7 +6,7 @@
 
 **Blocked by:** 80 (SLOT SWAP bound ~94/129: fresh S0/Bl_0 carry author S1/Bl_1; size-desc sort mesh_processing_headless.cpp:218/:1680 puts denser exterior wall first; author interior-first; T04 guard edgeline_extraction_headless.cpp:3692 never ran in t39 pipe) + 81 (LANDS on Pot F: SXCD slot-exchange S0<->S1 + Bl_0<->Bl_1 plus F06 45->55 densify, E2E 6/6+9/9 x3 bit-identical jobs 33344601/615/617; SXC-without-densify 5/5+7/7 via 50-pt loader gate; renders eye-checked) + 04 (T04 guard exists, unwired).
 
-**Status:** landed-SHORTFALL (lead 2026-10-18 — gate green, E2E one borderline edge short; renders eye-checked by lead; sacct-verified)
+**Status:** resolved — SHORTFALL (lead 2026-10-18 — gate green, E2E one borderline edge short; renders eye-checked by lead; sacct-verified)
 
 **Starting position:** Pot G is the next roll-out per the 80 census (G 6/7 swapped: G01,G03,G04,G06 +2 more per family table; controls G02,G05,G07 unswapped). Same size as proven F (7 pieces), mostly clean loops — isolates the swap cure from forest/merge confounds (E) and shape confounds (C02). Recipe = ticket 81 SXCD: (a) scratch slot-exchange S0<->S1 + Bl_0<->Bl_1, (b) 50-pt densify check per piece (F06 needed 45->55 same-loop resample — check every G Bl_0 under ~50 pts the same way, zero ORIG points). If any G piece shows the forest signature (78: G02/G05/G06 fire; r>=1.4+j>=1 tracking neither author loop), do NOT force it — report it back to 78 instead. C02-style fused pieces stay out (none expected on G). Zero ORIG points in any fix; ORIG evidence-only (gate ruler).
 

@@ -1,6 +1,6 @@
 # 186 - Bundle the thin-loop C01 input, E2E x3 (p180 pattern)
 
-Status: DONE
+Status: resolved
 
 ## Lead verdict (2026-10-20)
 - C01 SEATED x6: worker chain (33482185/86/87) + lead duplicate chain (33482198/99/200),

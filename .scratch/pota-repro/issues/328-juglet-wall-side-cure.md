@@ -1,7 +1,6 @@
 # Ticket 328 — Cure the Juglet wall side: file the interior face without trusting a broken axis, and re-sign the exported line
 
-**Status:** landed — merged to main 2026-11-12 (commit `3ec34bd`); the conservator ruled the merge on 2026-11-11 and the acceptance is recorded in the lead merge block at the end
-**Working in:** C:/PR/worktrees/sfs/328-juglet-wall-side-cure
+**Status:** resolved — merged to main 2026-11-12 (commit `3ec34bd`); the conservator ruled the merge on 2026-11-11 and the acceptance is recorded in the lead merge block at the end
 **Branch:** 328-juglet-wall-side-cure
 **Answers:** E1
 **Depends on:** 327 (results-in, merged 0868d14) — the filing rule, the two failure modes, and the swap's 3/5

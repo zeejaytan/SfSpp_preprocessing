@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Lead verdict (2026-10-21)
 NO-SEPARATION accepted. R6: metrics.csv on disk (16 rows; spot values EXACT: P27@4.5 1.50/54.9, P27@8 0.87/62.9); verdict + lane set + candidate table in Comments verified; picture p228_P27worst_vs_P15control.png on disk (gold/blue/black, lane-only overlay as stated); job-free laptop run, no sacct; only this ticket touched among tracked files. Decisive detail: wandering lanes are smooth (njumps=0 all 6) at the scale of already-accepted defects (P12 corner 14-19 dots, P01 hook 11 dots) -- no lane-only measure can part them from good lanes. 4th leg, if it exists, must be face-based (needs Spartan P27 ladder faces) or P27 stays a known limitation. No rule frozen.

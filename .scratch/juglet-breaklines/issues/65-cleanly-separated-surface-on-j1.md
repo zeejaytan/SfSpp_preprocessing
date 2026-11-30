@@ -13,7 +13,6 @@ Diagnosis first; a null result is a valid ending and must be stated as one.
 is the best baseline we have)
 
 **Status:** ready-for-human (code done, default-off; lane default is the conservator's call)
-**Working in:** chat on Thinkbook16 (2026-11-03); stages 1-3 done, scored, rendered; awaiting lane ruling
 **Branch:** 65-cleanly-separated-surface-on-j1, in /c/PR/worktrees/sfs/65
 **Worker:** worker 3 (Cursor session, 2026-11-03 ~07:00), after workers 1-2 were reaped by the harness
 

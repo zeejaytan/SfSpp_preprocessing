@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: ready-for-agent
-Working in: build.sh, CMakeLists.txt area (no C++ semantics)
 Needs-eye: no
 
 ## What happened

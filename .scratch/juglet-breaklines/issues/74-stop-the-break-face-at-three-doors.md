@@ -17,8 +17,7 @@ splits the break face off on sherds 6-8, Arm M is what stops the merge gluing it
 ray-pair signal), 328 (the wall side)
 **Budget:** medium. Four 3x cells, three 1x cells, three Pot A cells, one read-only stage.
 
-**Status:** landed
-**Working in:** chat on Thinkbook16 (2026-11-15)
+**Status:** resolved
 **Branch:** 74-stop-the-break-face-at-three-doors, in /c/PR/worktrees/sfs/74
 **Worker:** dsh one-shot subagent w74, dispatched 2026-11-15 by the lead (lead control arms 2026-11-16, jobs 35132483 / 35132554)
 

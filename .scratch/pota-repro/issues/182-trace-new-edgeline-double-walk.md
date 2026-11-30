@@ -1,6 +1,6 @@
 # 182 — Trace the double-walk on the NEW edgeline (post-176)
 
-Status: DONE
+Status: resolved
 
 ## Lead verdict (2026-10-20)
 - Mechanism: walk does NOT lap twice -- it zigzags across the ~2-dot-wide TRUE strip,

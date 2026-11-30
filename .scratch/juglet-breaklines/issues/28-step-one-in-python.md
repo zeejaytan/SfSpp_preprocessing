@@ -2,8 +2,7 @@
 
 **Answers:** U19 (vessel level), E1 (preprocessing half)
 **Blocked by:** none
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-27)
+**Status:** resolved
 **Branch:** 28-step-one-in-python, in /c/PR/worktrees/sfs/28
 
 Piece 2 is the plainest failure on the vessel: 1 031 points go into the region growing and **every region it

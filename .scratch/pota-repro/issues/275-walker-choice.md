@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in
-Working in: C:/PR/worktrees/sfs/275 (worktree at the dispatch commit) + Spartan runs/ directory; main source read-only
 Needs-eye: no
 
 ## Why

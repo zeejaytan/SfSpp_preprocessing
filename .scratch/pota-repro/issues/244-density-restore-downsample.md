@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 Lead verdict (R6 2026-10-22): PASS. Jobs 33663646/33663702/33663893/33663998 COMPLETED 0:0 (33663624 FAILED 1:0 = superseded quoting bug, no artifacts). Restore diff = downsamplePointCloud + call site only (21+/7-), grower/merge untouched. Render p244_P03_S0_compare.png lead eye-checked: restored 107109-dot face dense, green lane rides the full rim like OLD (0.71/100.0) vs gutted 6693 middle. P22 fork intact (trace class = 239). Guards: peak RSS 947MB stable; sample-match broken ~3.4x on P03 -- restoring density and matching the sample dataset are now in direct conflict, user call pending. Caveat carried: P03-Bl1 ridge-lock is tracer-side, own ticket. Restore NOT yet merged to main (lives in sfs-dense-244 + artifacts/pota244/restore244.diff); merge decision rides on the sample-match call.
 

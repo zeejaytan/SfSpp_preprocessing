@@ -2,8 +2,7 @@
 
 **Answers:** U19 (vessel level), E1 (preprocessing half)
 **Blocked by:** none
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-27)
+**Status:** resolved
 **Branch:** 27-unclaimed-on-pot-a-and-distinct-dots, in /c/PR/worktrees/sfs/27
 
 Two measurements the ladder left behind, both small, both needed before any repair is written. **Report

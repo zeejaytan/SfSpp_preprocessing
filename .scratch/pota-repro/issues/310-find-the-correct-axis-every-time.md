@@ -2,8 +2,7 @@
 
 **Answers:** E1
 **Blocked by:** none
-**Status:** landed (lead 2026-11-06) — the rule seats Pot A 9 of 10 repeats but costs pots E and G; the switch ships default OFF
-**Working in:** landed on main
+**Status:** resolved (lead 2026-11-06) — the rule seats Pot A 9 of 10 repeats but costs pots E and G; the switch ships default OFF
 **Branch:** 310-find-the-correct-axis-every-time (merged)
 **Worker:** sfs310
 **Budget:** large 12

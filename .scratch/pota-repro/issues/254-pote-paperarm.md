@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in
-Working in: C:/PR/SfSpp_preprocessing-254 (laptop detached worktree @ 0650111) + /data/gpfs/projects/punim2657/sfs-potE-254 (Spartan fresh clone @ 0650111)
 
 ## Goal
 First paper-arm-ON look at Pot E: standard preprocessing pipe (surface split

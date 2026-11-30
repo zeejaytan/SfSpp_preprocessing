@@ -6,7 +6,7 @@
 
 **Blocked by:** 46 (ready-for-human 2026-10-17: 620-rim fingerprints, uniform 1.8mm resample, segflags gap, teleports/bloat table, recipes R1–R5 untested) + 88 (mechanism-only: author's regime = axis agreement < 0.436 + low coincidence footprint at true seat; S24base in-regime, crest out) + float audit 2026-10-17 (110/129 fresh outlines FLOAT; the perfect split is coverage <50% vs >=50%) + 80 (swap census) + 74 (coincidence mechanism).
 
-**Status:** landed (lead 2026-10-18 — overlays eye-checked by lead; login-node only, no sacct needed)
+**Status:** resolved (lead 2026-10-18 — overlays eye-checked by lead; login-node only, no sacct needed)
 
 **Starting position:** Read 46 Results + artifacts/pota46/ first (do NOT redo the fingerprint tables — extend them). Known same: uniform 1.8mm spacing, zero teleports, segment gaps ≤2mm on author side. Known different: segflags (76 ORIG isrim=1 vs all-zero fresh), fresh teleports/bloat, float-vs-track coverage split, axis/coincidence regime on C02/C04. Missing and wanted: (a) author's TRUE-EDGE regime numbers per pot (axis disagreement + coincidence footprint at GT seats — evidence-only distances, never copy points); (b) MESH-MAPPED comparison (author trace drawn on OUR mesh beside our trace on our mesh — the floating-in-space gap); (c) which of R1–R5 (or what new recipe) predicts the author's rim START/END choices, selection among candidate loops, and flag ranges — each claim must predict an unchecked property BEFORE checking it. pristine mesh_processing.cpp + edgeline_extraction.cpp are reference for method family only.
 

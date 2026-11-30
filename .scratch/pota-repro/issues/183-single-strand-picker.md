@@ -1,6 +1,6 @@
 # 183 - Single-strand picker (arm 1 of 3-way shootout)
 
-Status: DONE (mixed, loses shootout)
+Status: resolved (mixed, loses shootout)
 
 ## Lead verdict (2026-10-20)
 - 202 dots / closure 0.85 PASS bar, but arc +9pc, D-alphabet 28 (fragmented spacing).

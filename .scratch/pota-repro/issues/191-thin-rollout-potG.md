@@ -1,6 +1,6 @@
 # 191 - Thin-loop roll-out: Pot G
 
-Status: landed (lead 2026-10-20: 5/7+3/10 x3 verified, controls green, +1 sherd over fresh bar -- first transfer win beyond C)
+Status: resolved (lead 2026-10-20: 5/7+3/10 x3 verified, controls green, +1 sherd over fresh bar -- first transfer win beyond C)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

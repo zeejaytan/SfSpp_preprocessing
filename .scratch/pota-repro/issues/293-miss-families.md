@@ -1,7 +1,6 @@
 # 293 — The two miss families the corpus re-score exposed
 
-Status: done (accepted: three partition-mismatch lanes, eight lanes in three causes; no walk fix)
-Working in: main (worktree closed 2026-10-25)
+Status: resolved (accepted: three partition-mismatch lanes, eight lanes in three causes; no walk fix)
 Branch: 293-miss-families (merged 87583e6, worktree closed)
 Answers: E1
 Created: 2026-10-25

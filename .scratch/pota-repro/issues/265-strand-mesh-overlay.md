@@ -5,7 +5,6 @@
 **Needs-eye:** conservator to confirm whether the two strands sit on opposite faces of the break (two lips) or on one folded face.
 
 **Status:** results-in
-**Working in:**
 
 - [x] Split the P03-Bl1 bag into its TWO strands — **but not inside the 1045**: the G3 filter's 76 dropped dots ARE the second strand (see Comments)
 - [x] Stage mesh + strand A + strand B (+ author lane) + export ONE PNG for the chat (visual-qa staging skipped per lead steer 2026-10-23)

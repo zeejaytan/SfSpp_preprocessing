@@ -10,8 +10,7 @@ crossing permits.
 
 **Answers:** U19 (worn-edge regime as an explicit, named variable)
 
-**Status:** done — merged 0724e5d, binary reproduced, ledger row 12
-**Working in:** chat on Thinkbook16 (2026-11-01)
+**Status:** resolved — merged 0724e5d, binary reproduced, ledger row 12
 
 ## Result (lead, 2026-11-01) — MERGED, binary reproduced, ledger row 12
 

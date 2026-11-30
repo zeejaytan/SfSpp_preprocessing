@@ -2,8 +2,7 @@
 
 Answers: E1
 Blocked by: none (310 landed; the rule is reachable with `--union` + `SFS_AXES_CONVERGE_BEFORE_RANK=1`)
-Status: ready-to-land
-Working in: landed on main (2026-11-06)
+Status: results-in
 Branch: 311-pot-e-why-the-rule-loses, in /c/PR/worktrees/sfs/311
 Worker: sfs311
 Budget: large 8

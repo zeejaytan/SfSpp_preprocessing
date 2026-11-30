@@ -1,8 +1,7 @@
 # 285 — Pot C 01 and Pot J 01 are known-defective inputs (scan gap)
 
-Status: recorded (no fix, no code change — the pieces are flagged, not repaired)
+Status: resolved (no fix, no code change — the pieces are flagged, not repaired)
 Answers: none
-Working in: none
 
 ## What was said
 

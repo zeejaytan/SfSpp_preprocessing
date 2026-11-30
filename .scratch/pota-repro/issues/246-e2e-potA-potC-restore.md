@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 Lead verdict (R6 2026-10-22): PASS -- Pot A 8/8+15/15 (strict 7/8, P5 +1.9mm threshold jitter; ORIG control itself 6/8 marginal, not a regression), Pot C 2/4+1/5 = bar ex 197 (C_orig 4/4; C_fresh strict 0/4 is the known assembly-side floor per 34, not lanes -- all 12 lanes STRAIGHT). Jobs 33669861/33670678/33670885/33673764 COMPLETED 0:0; binaries byte-identical (mesh b8eb3759, edge dc472b0e). Pot A render eye-checked (8 on shell, coherent vessel); Pot C render zoomed-partial, numbers carry. Restore holds whole pots end to end on main.
 

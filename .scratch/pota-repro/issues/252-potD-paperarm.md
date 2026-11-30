@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in
-Working in: C:/PR/SfSpp_preprocessing-252 (detached worktree @ 1a7c68d, clean)
 
 ## Goal
 First paper-arm-ON look at Pot D: run the standard preprocessing pipe (surface split

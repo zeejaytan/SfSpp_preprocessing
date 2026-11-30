@@ -1,7 +1,6 @@
 # Ticket 298 - assemble all ten pots with our own input, and with the authors' input
 
-Status: done (accepted: ten pots assembled both ways; eight match the paper exactly, H and J are better with our bundle, F is one piece short through a silent 50-point floor, D reproduces the paper's raw counts)
-Working in: chat on Thinkbook16 (2026-10-26)
+Status: resolved (accepted: ten pots assembled both ways; eight match the paper exactly, H and J are better with our bundle, F is one piece short through a silent 50-point floor, D reproduces the paper's raw counts)
 Branch: 298-assemble-all-pots, in /c/PR/worktrees/sfs/298
 Answers: E1
 Created: 2026-10-26 by the coordinating session, on the conservator's instruction

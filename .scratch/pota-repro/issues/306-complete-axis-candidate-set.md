@@ -10,8 +10,7 @@ axes we compare against.
 
 **Blocked by:** none. 304 (under-5,000 rule, default ON, 646a387) and 305 (sweep, landed) are on main.
 
-**Status:** landed (lead 2026-11-05) — C1 failed; the candidate set was not the limit
-**Working in:** chat on Thinkbook16 (2026-11-05)
+**Status:** resolved (lead 2026-11-05) — C1 failed; the candidate set was not the limit
 **Branch:** 306-complete-axis-candidate-set, in /c/PR/worktrees/sfs/306
 
 **Worker:** sfs306

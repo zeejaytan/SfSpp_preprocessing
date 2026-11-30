@@ -8,7 +8,6 @@
 
 **Status:** results-in
 
-**Working in:** `/data/gpfs/projects/punim2657/pota48_repro/` (build_t48.py, gate_t48.py, run_pota48_stage_{A,B}.sbatch, pota48_bundle_B{a,b}/, t48_lip_check_{a,b}.png); E2E run dirs `/data/gpfs/projects/punim2657/sfs_main/pota48_run_33239830,33239917,33239918` (T48a) `{,33239919,33239920,33239921}` (T48b)
 
 **Starting position:** the matcher compares quantized Lanczos/Gaussian derivative runs, not raw shapes. SFS-T45's lip is geometrically right (gate 1-2: 17/18, render eye-checked) but its derivative signature scores half the frontier. Untested options scoped in 45: (a) decimation-variant (resample the honest lip at ORIG-like 1.8mm uniform step — 46 H1 — so derivative quantization matches); (b) S1 re-walk (re-walk the S1 lip region with the ordering walk so the point sequence, not just the set, mirrors ORIG structure). Texture/smoothing is NOT the cause (probe-killed).
 

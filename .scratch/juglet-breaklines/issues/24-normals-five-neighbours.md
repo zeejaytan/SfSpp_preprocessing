@@ -2,8 +2,7 @@
 
 **Answers:** U19 (vessel level), E1 (preprocessing half)
 **Blocked by:** 23
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-27)
+**Status:** resolved
 **Branch:** 24-normals-five-neighbours, in /c/PR/worktrees/sfs/24
 
 A ticket on the *method*. It changes how the surface normals are estimated — behind switches whose

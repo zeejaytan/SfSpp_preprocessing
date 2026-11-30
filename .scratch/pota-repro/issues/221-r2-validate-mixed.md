@@ -1,6 +1,6 @@
 # 221 - R2 validation on the 5 MIXED pieces + P16 re-baseline (220 follow-up)
 
-Status: done
+Status: resolved
 Answers: none (splitter-method trial; context 220, rulers 214/217)
 
 ## Goal

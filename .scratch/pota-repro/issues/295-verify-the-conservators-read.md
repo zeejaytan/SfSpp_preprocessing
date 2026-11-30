@@ -1,7 +1,6 @@
 # 295 — Verify the conservator's reading of the eleven below-bar lanes
 
-Status: done (accepted: six claims adjudicated; partition owns the eleven, no welded facet, the gate cannot fix it)
-Working in: chat on Thinkbook16 (2026-10-25)
+Status: resolved (accepted: six claims adjudicated; partition owns the eleven, no welded facet, the gate cannot fix it)
 Branch: 295-verify-the-conservators-read, in /c/PR/worktrees/sfs/295
 Answers: E1
 Created: 2026-10-25

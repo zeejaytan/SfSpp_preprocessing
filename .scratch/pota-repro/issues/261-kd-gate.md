@@ -7,7 +7,6 @@
 **Blocked by:** Tickets 247 (vote arm) + 248 (KDF filter; vote248-filter.diff is the base).
 
 **Status:** results-in
-**Working in:** subagent session-61c820f6 (2026-10-22/23)
 
 - [x] Retune sweep first (lead steer 2026-10-22): ROR radius/min, COMP gap, largest-vs-keep-all, per-setting P03-Bl1+Bl0 scores reported
 - [x] Gate built only after retune verdict (no single point holds both) — pre-filter diagnostic gate, edge stage ONLY, greedy intact, default OFF (SFS_KD_GATE OFF default; KDF still behind SFS_KD_FILTER)

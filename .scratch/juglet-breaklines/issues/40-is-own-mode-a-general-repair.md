@@ -1,7 +1,6 @@
 # 40: is own mode a general repair, or a two-piece coincidence?
 
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-29)
+**Status:** resolved
 **Branch:** 40-is-own-mode-a-general-repair, in /c/PR/worktrees/sfs/40
 **Answers:** U19
 **Blocked by:** none

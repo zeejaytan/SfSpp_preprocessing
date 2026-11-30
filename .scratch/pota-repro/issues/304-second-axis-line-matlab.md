@@ -22,7 +22,7 @@ Piece 08's shipped surfaces, dumping **every candidate at every stage**, not onl
 
 **Blocked by:** none. Ticket 303 is landed (merged 6ab14c4); its evidence is the starting point.
 
-**Status:** landed (lead 2026-11-05) — Piece 08's second line is reproducible from the shipped surfaces under `run_potsac.m:19-20`; the `< 5,000`-point rule is now the default (`SFS_AXES_ADAPTIVE_UNDER_5K=0` opts out), Pot A reassembles 8/8 15/15 with our axes alone, and the `truncate=True` CLI default is left for ticket 305 to measure.
+**Status:** resolved (lead 2026-11-05) — Piece 08's second line is reproducible from the shipped surfaces under `run_potsac.m:19-20`; the `< 5,000`-point rule is now the default (`SFS_AXES_ADAPTIVE_UNDER_5K=0` opts out), Pot A reassembles 8/8 15/15 with our axes alone, and the `truncate=True` CLI default is left for ticket 305 to measure.
 
 **Worker:** sfs304
 

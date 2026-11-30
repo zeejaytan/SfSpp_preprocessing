@@ -1,6 +1,6 @@
 # 216 - Class test: P16 strip recipe on the five slid sherds (215 follow-up)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

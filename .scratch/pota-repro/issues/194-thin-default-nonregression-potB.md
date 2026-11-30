@@ -1,6 +1,6 @@
 # 194 - Thin-then-walk as default: non-regression on clean Pot B
 
-Status: landed (lead 2026-10-20: REGRESSION verified -- 2/9+1/15 x3, controls reproduce, NOT void; blanket default REFUTED)
+Status: resolved (lead 2026-10-20: REGRESSION verified -- 2/9+1/15 x3, controls reproduce, NOT void; blanket default REFUTED)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

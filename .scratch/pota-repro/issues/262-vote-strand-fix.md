@@ -7,7 +7,6 @@
 **Blocked by:** Tickets 247 (vote arm SPLIT) + 248 (KDF filter) + 261 (gated K-D filter; vote261 gate is the base).
 
 **Status:** results-in
-**Working in:** subagent session-262 (2026-10-23)
 
 - [x] Diagnose 3-jump blocker across the three mechanisms with numbers (strand L/turnSum/corners vs ballot stability vs angular-sort chords)
 - [x] Order-of-visit fix ported in edge stage ONLY (2-opt chord repair behind SFS_VOTE_REPAIR, greedy intact, default OFF)

@@ -2,7 +2,6 @@
 
 Status: results-in
 Answers: none
-Working in: none
 
 ## Why this ticket
 

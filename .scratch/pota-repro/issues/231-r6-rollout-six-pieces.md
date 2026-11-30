@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Lead verdict (2026-10-21)
 TABLE-COMPLETE accepted + P25 slot correction. R6: r6_table.csv on disk (6 rows, zero divergence claimed -- spot values match 227 record); 231 Comments verified; only this ticket touched among tracked. AMENDMENT to worker's P25 row: the '85.9/91.2 appears nowhere' challenge is resolved BOTH-WAYS -- straight slots on the fetched 214 pipe lanes give 7.07/0.0 + 6.96/0.0 (== gate_table.csv EXACT), matched slots give 0.81/85.9 + 0.79/91.2 (lead p25_slots.py). The gate_table recorded the straight-slot misread; P25 fresh lanes are SWAPPED + near-miss (Pot A P02-P08 analogue). P25 legs-vs-lanes: DISAGREE (faces UN 39.52% FAIL, lanes near-miss when slot-corrected) -- milder P27, not bridge. P22 stands: NONE + stub lanes. Net per-piece: P15/P16 solved, P12 answered, P25 swapped-near-miss, P27 sharpness-story, P22 bridge.

@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Goal
 Decide the third-share retune (8% -> 10%) on evidence: confirm the retuned rule's selections for P25/P27 from existing logs, trace + score ONLY confirmed selections, and deliver the rule verdict (write R5 or drop it). P12 needs no run (223 lanes ARE the @4.5 answer). User orders m03515/m03519; lead questions m03518 answered.

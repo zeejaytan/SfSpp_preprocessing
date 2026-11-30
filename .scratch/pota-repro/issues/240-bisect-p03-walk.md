@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 240: bisect edge-source change that broke P03-Bl0
 

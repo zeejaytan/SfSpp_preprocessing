@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in (verdict (i): their surfaces contain the base; no base pass to port)
-Working in: C:/PR/worktrees/sfs/279 — analysis scripts + ticket only
 Needs-eye: no
 
 ## Why

@@ -10,7 +10,7 @@ behaviour. Bring the two live files back to author behaviour with the same keeps
 **Blocked by:** none. Base is pristine-dchain@6da985d. dchain-port (206, done) touches
 disjoint .scratch-only paths and rebases trivially afterwards.
 
-**Status:** done
+**Status:** resolved
 
 ## Why these two files
 

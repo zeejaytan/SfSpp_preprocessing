@@ -7,7 +7,6 @@
 **Blocked by:** 246 (Pot A 8/8+15/15 + Pot C 2/4+1/5 bar on restored-density main), 249 (Pot C tracer diagnosis + lane/pose guards).
 
 **Status:** results-in
-**Working in:** subagent session-61c820f6 (2026-10-22/23)
 
 - [ ] All 8 Pot A pieces mesh (paper default ON, no env override) + edge (vote OFF, KD-filter OFF) lanes extracted
 - [ ] Author score per lane (med/cov<2mm, jumps>10mm, lengths, reverse coverage) with guards vs 246/249 cited, drift or no-drift stated

@@ -3,7 +3,6 @@
 **Answers:** E1
 **Blocked by:** none
 **Status:** wontfix (lead 2026-11-05) — superseded by ticket 310; this ticket's premise was the lead's mis-framing
-**Working in:** chat on Thinkbook16 (2026-11-05)
 **Branch:** 309-where-the-extra-axis-lines-come-from, in /c/PR/worktrees/sfs/309
 **Worker:** sfs309
 **Budget:** large 8

@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in
-Working in: C:/PR/worktrees/sfs/273 (worktree at e060f87) + Spartan run trees; main source read-only, NO main commits
 Needs-eye: no
 
 ## Why

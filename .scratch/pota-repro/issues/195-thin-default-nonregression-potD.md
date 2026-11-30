@@ -1,6 +1,6 @@
 # 195 - Thin-then-walk as default: non-regression on clean Pot D
 
-Status: landed (lead 2026-10-20: REGRESSION verified -- D_195 10-11/27+8-11/66 x3 vs 84 bar 21-22/27+47-49/66, controls green, deterministic Total 4970; blanket thin-then-walk rejected for clean singles, third pot after B and A)
+Status: resolved (lead 2026-10-20: REGRESSION verified -- D_195 10-11/27+8-11/66 x3 vs 84 bar 21-22/27+47-49/66, controls green, deterministic Total 4970; blanket thin-then-walk rejected for clean singles, third pot after B and A)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

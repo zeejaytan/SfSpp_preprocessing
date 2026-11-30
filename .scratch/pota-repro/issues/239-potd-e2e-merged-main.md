@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 239: full Pot D E2E on merged main (paper path, tree-built chain)
 

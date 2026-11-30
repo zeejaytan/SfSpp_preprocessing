@@ -9,7 +9,7 @@ on author behaviour plus the proven chain and nothing else.
 
 **Blocked by:** none (base surgery landed: 3095064 + 0da8891 edgeline + 6da985d mesh).
 
-**Status:** done
+**Status:** resolved
 
 **Starting position:** base branch `pristine-dchain` @ 6da985d (= upstream
 3095064 + edgeline B1-B10 revert + mesh M1/M2/M4/M5/M6/boundary/dyn-reg

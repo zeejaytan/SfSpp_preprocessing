@@ -11,7 +11,7 @@ the paper's method. The released axis files are a scoring reference, never a thi
 **Blocked by:** none. 302 (per-point cost), 304 (under-5,000 rule, default ON), 305 (sweep), 306 (no
 equal-count cut; paper chain default) are all on main.
 
-**Status:** landed (lead 2026-11-05) — the paper's set is the default; C1 not met, blocker named
+**Status:** resolved (lead 2026-11-05) — the paper's set is the default; C1 not met, blocker named
 **Worker:** sfs307
 
 **Budget:** large 12

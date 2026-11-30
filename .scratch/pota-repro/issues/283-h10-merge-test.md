@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in (rejected on rho_n: 21.33 deg at the seam against 18.19 deg; every other test passes, so H10 closes as class K and no merge change is proposed)
-Working in: C:/PR/worktrees/sfs/283 (one mesh run; no C++, no default changed)
 Needs-eye: no
 
 ## What ticket 281 established

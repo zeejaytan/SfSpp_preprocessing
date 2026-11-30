@@ -1,7 +1,6 @@
 # 35: What are sherds 2 and 9 really? Look at the meshes, and measure the shape
 
-**Status:** done
-**Working in:** closed 2026-10-28
+**Status:** resolved
 **Branch:** 35-what-are-sherds-2-and-9, in /c/PR/worktrees/sfs/35
 **Answers:** U19, E1
 **Blocked by:** none

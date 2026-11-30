@@ -1,6 +1,6 @@
 # 210 - Swap P02-P08 Bl0/Bl1 to the author convention + fresh re-seat (209 follow-up)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

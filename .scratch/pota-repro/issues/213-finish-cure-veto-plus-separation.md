@@ -1,6 +1,6 @@
 # 213 - Finish the cure: veto recalibration + per-surface loop separation (212 follow-up)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

@@ -130,8 +130,7 @@ property of the sherd — it is a property of the point set.
 
 - none (44 closed)
 
-**Status:** done
-**Working in:** closed 2026-10-31 — see the Closed section below
+**Status:** resolved
 **Branch:** 45-adopt-the-curvature-formula-as-the-default-growth-angle (merged into main via ticket 46's merge)
 **Worker:** lead — both workers died mid-run; the lead verified the run, diagnosed the corpus, and gated the default
 

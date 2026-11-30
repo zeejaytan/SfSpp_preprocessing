@@ -1,8 +1,7 @@
 # 277 — The mesh stage must not silently keep size order when it has no axis file
 
 Answers: E1
-Status: done (accepted: exit 42 on four no-axis paths, normal run inside its own draw spread)
-Working in: chat on Thinkbook16 (2026-10-25)
+Status: resolved (accepted: exit 42 on four no-axis paths, normal run inside its own draw spread)
 Branch: 277-axis-file-must-shout, in /c/PR/worktrees/sfs/277
 Needs-eye: no
 

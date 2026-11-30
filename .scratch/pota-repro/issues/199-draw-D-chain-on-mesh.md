@@ -1,6 +1,6 @@
 # 199 - Draw the D chain on the mesh: before / after / author
 
-Status: landed (lead 2026-10-20: all 8 panels eye-checked incl. side-by-side -- (b) AFTER traces the same ring as (c) AUTHOR; per-step overlays complete, no missing step)
+Status: resolved (lead 2026-10-20: all 8 panels eye-checked incl. side-by-side -- (b) AFTER traces the same ring as (c) AUTHOR; per-step overlays complete, no missing step)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

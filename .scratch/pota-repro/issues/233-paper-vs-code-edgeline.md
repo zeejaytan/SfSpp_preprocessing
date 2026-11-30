@@ -1,6 +1,6 @@
 # Ticket 233: paper-vs-code edgeline method
 
-Status: done
+Status: resolved
 
 ## Lead verdict (2026-10-22)
 CONTRADICTS-4 accepted. R6: spot-verified the load-bearing claims on origin/pristine-splitwalk (zero vot/ccw/counter-clockwise/ballot tokens; GUARD_GATE_MM=6.0 with 'guard starved... records a cut' -- the P22 starvation engine verbatim); report internally coherent across all five stages. The paper never described P22's corner: the fork's greedy seed-arbitrary walk with log-only cuts IS the P12-teleport / P27-flip / P22-starvation engine. Repair order stands: walk continuity first, rim-gate second, input-split last. Only this ticket touched among tracked.

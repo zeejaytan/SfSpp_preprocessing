@@ -1,6 +1,6 @@
 # 193 - Thin-loop roll-out: Pot J
 
-Status: landed (lead 2026-10-20: bar-HOLD verified -- 7/10+13/18 x3 exact bit-identical set; J03-seating hypothesis REFUTED, J03 placed-but-wrong -> unplaced; J needs no further rim work)
+Status: resolved (lead 2026-10-20: bar-HOLD verified -- 7/10+13/18 x3 exact bit-identical set; J03-seating hypothesis REFUTED, J03 placed-but-wrong -> unplaced; J needs no further rim work)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

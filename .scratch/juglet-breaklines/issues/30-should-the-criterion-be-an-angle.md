@@ -1,6 +1,6 @@
 # 30 — Should the growth's criterion be an angle at all?
 
-**Status:** done — every measurement below was taken in this ticket's own runs; no verdict recorded here (the lead's call).
+**Status:** resolved — every measurement below was taken in this ticket's own runs; no verdict recorded here (the lead's call).
 **Branch:** 30-should-the-criterion-be-an-angle, in /c/PR/worktrees/sfs/30
 **Answers:** U19
 **Blocked by:** none (ticket 29 merged as 8a50992; this ticket edits no C++)

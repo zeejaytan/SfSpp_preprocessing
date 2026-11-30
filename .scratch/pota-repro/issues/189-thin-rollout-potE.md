@@ -1,6 +1,6 @@
 # 189 - Thin-loop roll-out: Pot E
 
-Status: landed (lead 2026-10-20: HONEST NEGATIVE verified -- 13 gated loops ship, E2E below bar x3, only E23 converts; generation fixed, placement fails downstream)
+Status: resolved (lead 2026-10-20: HONEST NEGATIVE verified -- 13 gated loops ship, E2E below bar x3, only E23 converts; generation fixed, placement fails downstream)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

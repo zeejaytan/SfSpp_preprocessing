@@ -7,7 +7,6 @@
 **Blocked by:** 246 (Pot A 8/8+15/15 + Pot C 2/4+1/5 bar on restored-density main), 197 (D-only 2/4+1/5 bar), 98 (SXC 2/3+1/3, C01 placed-but-wrong signature), 34 (assembly-side floor).
 
 **Status:** results-in
-**Working in:** subagent session-61c820f6 (2026-10-22)
 
 - [ ] C01: lane coverage/length vs author per lane + pose error (rot deg, offset mm/cm) vs GT with physical reading
 - [ ] C03-Bl1: ridge-lock evidence (which points lock, where on rim)

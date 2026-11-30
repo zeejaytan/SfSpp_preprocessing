@@ -1,6 +1,6 @@
 # 204 - D-chain-only whole-pot Pot C (staged, pristine)
 
-Status: open (lead 2026-10-20: cut per user's m04774 intent + m04778 answers Q1b/Q2a/Q3a; 197 was C01-only ablation, this is all-pieces)
+Status: needs-triage (lead 2026-10-20: cut per user's m04774 intent + m04778 answers Q1b/Q2a/Q3a; 197 was C01-only ablation, this is all-pieces)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

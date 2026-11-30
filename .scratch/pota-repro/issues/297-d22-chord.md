@@ -1,8 +1,7 @@
 # 297 — Is the authors' chord on Pot D 22 Bl0 the better break edge?
 
 Answers: E1
-Status: done (accepted: the conservator's reading holds -- OUR line is the 18 mm shortcut round a rounded corner)
-Working in: chat on Thinkbook16 (2026-10-25)
+Status: resolved (accepted: the conservator's reading holds -- OUR line is the 18 mm shortcut round a rounded corner)
 Branch: 297-d22-chord, in /c/PR/worktrees/sfs/297
 Needs-eye: yes (the conservator has already looked at this mesh and read it against our record)
 

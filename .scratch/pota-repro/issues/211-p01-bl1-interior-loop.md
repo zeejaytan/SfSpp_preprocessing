@@ -1,6 +1,6 @@
 # 211 - P01 fresh-Bl1 is an interior loop, not the second rim (209 follow-up)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

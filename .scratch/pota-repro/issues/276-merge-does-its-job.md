@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in (Phase 0b reported and accepted; Phase 1 split control done — 2 PASS / 2 FAIL, see below; Phases 2 and 3 held pending the lead)
-Working in: C:/PR/worktrees/sfs/276 + Spartan runs/ directory; main source read-only
 Needs-eye: no
 
 ## Why

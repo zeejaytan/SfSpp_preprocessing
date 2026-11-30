@@ -1,6 +1,6 @@
 # 218 - Three-way shootout for the face-misfiled-as-edge fix (217 follow-up)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

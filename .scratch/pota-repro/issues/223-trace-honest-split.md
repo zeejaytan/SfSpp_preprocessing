@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Goal
 Trace the HONEST split: run the edgeline extraction on P12's @4.5 faces (thr_4p5, gap-clean, 18 clusters, top2 62.5%) and score vs the author lanes. User correction (m03281): the @4.5 fragmentation is not destruction -- the tight threshold correctly refused the false @8 bridge join; the surviving faces fit the author 100% (med 0.24/0.25, lead-measured). Question: does plane-correct give trace-correct? Bar decides whether 222's R3-NONE verdict and R1's balance gate stand.

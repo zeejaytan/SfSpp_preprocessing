@@ -32,7 +32,6 @@ verdict refuted by a direct test (lead verification at the end). **Part C's mech
 re-opened and corrected the same day** after the conservator challenged the wording: the
 "patch wraps past the other face" reading is withdrawn (C.4 carries the correction and the
 re-measurement).
-**Working in:** chat on Thinkbook16 (2026-11-01)
 **Branch:** 56-corner-window-seating-and-breakline-header-count (merged 357e4b0; worktree and branch closed 2026-11-02)
 
 **Worker:** subagent 9adb2fce-a866-4810-8dc1-7868409a3280

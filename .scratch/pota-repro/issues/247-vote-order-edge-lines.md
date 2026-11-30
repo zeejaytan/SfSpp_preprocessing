@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 Lead verdict (R6 2026-10-22): SPLIT stands. 4/4 jobs COMPLETED 0:0. CTL reproduces all six lanes exactly (greedy intact, guards hold). VOTE wins clean loops (P03-Bl0 0.58/100.0, P01 both match-or-better) but fails braid bags (P03-Bl1 exam, P22 both). Conviction accepted: NN-chain braids (turnSum 44-65 vs 4-9); missing stage is the paper's K-D tree filter, not ported. Vote arm stays OFF by default; NOT merged. Follow-up is the filter stage.
 

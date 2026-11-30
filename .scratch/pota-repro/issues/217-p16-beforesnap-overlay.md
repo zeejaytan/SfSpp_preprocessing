@@ -1,6 +1,6 @@
 # 217 - P16 before/after-snap dots on the mesh (user hypothesis test)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

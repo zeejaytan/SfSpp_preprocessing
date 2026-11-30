@@ -6,8 +6,7 @@
 
 **Blocked by:** 302 (landed 2026-11-04, merge 3d55af5)
 
-**Status:** landed (lead 2026-11-04) — diagnosis complete, **no blind fix exists**; Pot A Piece 08 needs a reference axis line our estimator never proposes (closest approach 20.73 deg over 100 candidates). Follow-up: ticket 304.
-**Working in:** chat on Thinkbook16 (2026-11-04)
+**Status:** resolved (lead 2026-11-04) — diagnosis complete, **no blind fix exists**; Pot A Piece 08 needs a reference axis line our estimator never proposes (closest approach 20.73 deg over 100 candidates). Follow-up: ticket 304.
 **Branch:** 303-pota-8of8-axes, in /c/PR/worktrees/sfs/303
 
 **Worker:** sfs303

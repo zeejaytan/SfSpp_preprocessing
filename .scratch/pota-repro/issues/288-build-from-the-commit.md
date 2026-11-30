@@ -2,7 +2,6 @@
 
 Status: results-in
 Answers: E1
-Working in: C:/PR/worktrees/sfs/288
 
 ## Why
 

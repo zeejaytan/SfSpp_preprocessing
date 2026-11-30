@@ -1,7 +1,6 @@
 # 33: Can the normals the scan already carries — and a merge of the fragments — give sherds 2 and 9 a face?
 
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-27)
+**Status:** resolved
 **Branch:** 33-keep-the-input-normals-and-merge-the-fragments, in /c/PR/worktrees/sfs/33
 **Answers:** U19, E1
 **Blocked by:** none

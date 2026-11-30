@@ -1,6 +1,6 @@
 # 205 - Draw 204's D-loops: per-piece triplets vs ORIG
 
-Status: landed (lead 2026-10-20: 4 triplets + 4 overlays + C03 strip eye-checked, verdicts confirmed -- C01 HOLDS, C02 CURED, C03 REGRESSED with mechanism visible, C04 CURED)
+Status: resolved (lead 2026-10-20: 4 triplets + 4 overlays + C03 strip eye-checked, verdicts confirmed -- C01 HOLDS, C02 CURED, C03 REGRESSED with mechanism visible, C04 CURED)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

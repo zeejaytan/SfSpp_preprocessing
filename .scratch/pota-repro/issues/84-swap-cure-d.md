@@ -6,7 +6,7 @@
 
 **Blocked by:** 80 (SLOT SWAP bound ~94/129; D 26/29 surfaces agree swap; whole-pot 5-9mm systematic shifts first) + 81 (SXCD recipe, F 6/6+9/9 x3) + 83 (G roll-out: measure-your-own-census — ticket-listed controls G02/G05 turned out swapped; swapped = G01-G06, sole control G07; pure SXC, gate green 0.53-0.61mm, E2E 4/7+2/10 x3 vs bar 4/7+3/10; forest flags that track the author exterior loop are NOT forest pieces) + 63 (D best-fresh reference 15/27+17/66 x3 via veto trio on the unswapped base) + 78 (D forest flags: D03,D08,D10,D12,D14,D15,D16,D19,D21,D26 fire).
 
-**Status:** landed (lead 2026-10-18 — renders eye-checked by lead; sacct-verified) (worker 2026-10-18 — LANDS; renders eye-checked; sacct-verified)
+**Status:** resolved (lead 2026-10-18 — renders eye-checked by lead; sacct-verified) (worker 2026-10-18 — LANDS; renders eye-checked; sacct-verified)
 
 **Starting position:** Pot D (29 pieces) is the next roll-out: systematic whole-pot shifts, mostly clean loops — same profile as proven F/G. Recipe = 81/83: (a) measure your own swap census FIRST (fresh S0 vs ORIG S0/S1 + Bl_0 vs ORIG Bl_0/Bl_1 distances, ORIG evidence-only) — do not trust any ticket's listed control set; (b) scratch slot-exchange S0<->S1 + Bl_0<->Bl_1 on swapped pieces only, controls untouched; (c) 50-pt densify check per exchanged piece (same-loop resample only, zero ORIG points). Pieces with the forest signature (r>=1.4+j>=1 tracking NEITHER author loop — candidates D12,D14 per 80) are NOT forced: leave them out and hand them to 78 with numbers. Flags that track the author exterior loop get the exchange like 83's G02/G05. Zero ORIG points in any fix; ORIG evidence-only (gate ruler).
 

@@ -2,7 +2,6 @@
 
 Status: results-in
 Answers: E1
-Working in: C:/PR/worktrees/sfs/287 (one C++ change in the edge stage; laptop worktree, Spartan run dir for the build and the gate)
 Needs-eye: no
 
 ## Why this ticket exists

@@ -1,7 +1,6 @@
 # 37: Make the adaptive step the default, take the floor away, and look at the regions
 
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-28)
+**Status:** resolved
 **Branch:** 37-adaptive-default-and-the-regions-under-the-floor, in /c/PR/worktrees/sfs/37
 **Answers:** U19, E1
 **Blocked by:** none

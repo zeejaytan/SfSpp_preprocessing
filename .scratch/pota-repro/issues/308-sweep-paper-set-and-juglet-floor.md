@@ -11,7 +11,7 @@ for the authors' own, so sweep the floor instead of reporting a single zero.
 **Blocked by:** none. 302 (per-point cost), 304 (under-5,000 rule), 305 (the grid to beat), 306 (no
 equal-count cut, paper chain default), 307 (cost prune OFF by default) are all on main at `eb14046`.
 
-**Status:** landed (lead 2026-11-05) — the paper's set is better on A, E and J; Pot A 3 of 8 seeds at 8/8; the Juglet is not an axes or floor problem
+**Status:** resolved (lead 2026-11-05) — the paper's set is better on A, E and J; Pot A 3 of 8 seeds at 8/8; the Juglet is not an axes or floor problem
 **Worker:** sfs308
 
 **Budget:** large 12

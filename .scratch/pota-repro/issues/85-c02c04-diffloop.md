@@ -6,7 +6,7 @@
 
 **Blocked by:** 79 (NULL: guard re-walk reproduces the same off-lip loop — re-walking cannot correct this shape; render eye-checked) + 74 (slide BOUND as content-shifted overlap valley: fresh 24.3% at GT vs 45.2% at the 17.37mm seat; frame exonerated, search sound, C01-independent) + 77/76 (reweighting EXHAUSTED over 21+12 runs — search stays untouched) + 72 (clean lip walks on the S1 branch: C02 Bl_1 0.78mm/98.5%, C04 0.73mm/93% — the true lip exists in OUR data, just not in the loaded slot) + 73 (S24 base: Bl_1 into loaded slot seats 2/3+1/3 x3) + 80 (C02 fused surface — swap alone will not cure it; C04 marginally swapped+doubled).
 
-**Status:** landed-NULL (lead 2026-10-18 — crest family closed raw + smoothed; renders eye-checked by lead; sacct-verified)
+**Status:** resolved — NULL (lead 2026-10-18 — crest family closed raw + smoothed; renders eye-checked by lead; sacct-verified)
 
 **Starting position:** Base = S24base bundles (73/74, read-only). The defect is rim SHAPE: our C02/C04 loops run ~5-6mm off-lip, so the beam's overlap hill peaks at the 17mm slide. Candidate arms, one variable each: (a) lip-face-constrained loop build anchored on the S1-branch lip content (72's clean Bl_1 as the face witness — witness distances only, zero ORIG-style copying: the loop must be built from OUR points); (b) S24base + lip-face-constrained densification toward ORIG spacing (1.8mm uniform, zero teleports — 46 H1 recipe, no ORIG points); (c) your own shape correction that emits a different loop. What is EXCLUDED: re-walking the same walk (79 NULL), search-gate/threshold changes (76/77 exhausted), ORIG points anywhere in a fix. C02's axle is finder-caused and orthogonal (66) — note it, do not chase it unless it blocks seating. Prep-side scratch copies only.
 

@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Goal
 Test the repaired stopping rule (R4, frozen below) on the five 214-MIXED pieces (P12/P15/P22/P25/P27): does it select a stop whose lanes score at bar, with no new segmentation? Controls P16/P01 (existing lanes) must keep their good stops. User order m03448.

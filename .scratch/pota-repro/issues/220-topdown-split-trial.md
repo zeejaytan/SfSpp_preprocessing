@@ -1,6 +1,6 @@
 # 220 - Top-down split trial (user idea m02896): loose-to-tight on P16
 
-Status: done
+Status: resolved
 Answers: none (splitter-method trial; context from 219, ruler from 214/217)
 
 ## Goal

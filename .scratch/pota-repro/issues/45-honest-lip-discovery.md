@@ -8,7 +8,6 @@
 
 **Status:** results-in
 
-**Working in:** `/data/gpfs/projects/punim2657/pota45_repro/` (build_t45_honest.py, gate_t45.py, probe_texture.py, run_t45_*.sbatch, pota45_bundle_B/, t45_lip_check.png); E2E run dirs `/data/gpfs/projects/punim2657/sfs_main/pota45_run_3323923{0,1,2}/`
 
 **Starting position:** v2's winning lip was traced from shipped ORIG Bl0 (gap-clean ≤1.8mm) — reference geometry, not discovery. Our chain's own p2 Bl0 (149 pts, T42) lacks the lower lip entirely: asc-bottom rows 0–21 + desc-bottom rows 122–149 exist in ORIG but not in fresh. v1 showed S0 (= wall face after T21 split) cannot be walked into a lip. Open hypotheses: (a) walk terminates early at the T21 split boundary — the lip points may sit in S1 or in the discarded fused region; (b) the ordering walk never descends to the lip rows (termination condition); (c) the points are genuinely absent from our surfaces (extraction-stage loss — check S0/S1 clouds at the lip location against ORIG surface points).
 

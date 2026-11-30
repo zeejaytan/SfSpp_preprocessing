@@ -9,8 +9,7 @@ again at that single step to see whether their break thresholds converge.
 
 **Blocked by:** None (can start immediately)
 
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-31)
+**Status:** resolved
 **Branch:** 50-make-the-growth-step-independent-of-piece-size, in /c/PR/worktrees/sfs/50
 
 **Worker:** 1a8d9ef2-f346-479a-a838-524f62059a5c

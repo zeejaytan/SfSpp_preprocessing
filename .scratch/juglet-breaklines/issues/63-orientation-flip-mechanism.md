@@ -12,7 +12,6 @@ adopt-or-park decision on radius 1.0 mm is the conservator's and is NOT part of 
 baseline)
 
 **Status:** resolved
-**Working in:** chat on Thinkbook16 (2026-11-03)
 **Branch:** 63-orientation-flip-mechanism, in /c/PR/worktrees/sfs/63
 **Worker:** cursor_code session t63 (grok-4.7), phases 1-5, 2026-11-03
 

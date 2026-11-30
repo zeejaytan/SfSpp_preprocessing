@@ -1,6 +1,6 @@
 # 212 - Port the 154 split-walk cure to the pristine line (211 follow-up)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

@@ -1,6 +1,6 @@
 # 202 - Score J03\u2019s true pairs: thin vs ORIG duet (laptop leg)
 
-Status: landed (lead 2026-10-20: INPUT EXONERATED TO SEARCH -- all 3 true pairs SAME thin-vs-ORIG, no killing gate; J03 dies in generation/pruning)
+Status: resolved (lead 2026-10-20: INPUT EXONERATED TO SEARCH -- all 3 true pairs SAME thin-vs-ORIG, no killing gate; J03 dies in generation/pruning)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

@@ -5,7 +5,6 @@
 **Blocked by:** none. 265 LANDED df178ca (analysis only, no tracked source touched, 248 worktree source still == 263+264 patches).
 
 **Status:** results-in
-**Working in:**
 
 - [x] Instrument FIRST (no source change): dump the FULL_WALK chain on the unfiltered 1121-dot P03-Bl1 bag with per-step gap, locate the 122.846/124.59 mm leap, classify it as MID-WALK DEPARTURE vs FINAL CLOSURE step — **CLOSURE** (see Comments)
 - [x] Report the dots immediately before/after the leap, the local spacing distribution, and how many candidates the K=50 heading-guarded search had at that step — 0 fresh, exhaustive-NN path

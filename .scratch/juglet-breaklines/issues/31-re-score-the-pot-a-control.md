@@ -1,6 +1,6 @@
 # 31 — Re-score the Pot A control on a compute node
 
-**Status:** done
+**Status:** resolved
 **Branch:** 31-re-score-the-pot-a-control, in /c/PR/worktrees/sfs/31
 **Answers:** none (a verification debt, not a research question)
 **Blocked by:** none

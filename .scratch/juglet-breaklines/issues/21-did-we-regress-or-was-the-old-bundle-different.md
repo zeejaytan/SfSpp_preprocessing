@@ -10,7 +10,7 @@ is described.
 
 **Blocked by:** none
 
-**Status:** done — the September code writes surfaces for all nine pieces from clouds that
+**Status:** resolved — the September code writes surfaces for all nine pieces from clouds that
 regenerate byte-identically; today's code writes four. The difference is the density step
 added on 2026-10-22 (`93c33bc`, ticket 245). Lead reading, verified first-hand 2026-10-27.
 **Branch:** 21-did-we-regress-or-was-the-old-bundle-different

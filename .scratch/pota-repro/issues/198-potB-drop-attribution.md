@@ -1,6 +1,6 @@
 # 198 - Which Pot B pieces did thinning drop (194 follow-up)
 
-Status: landed (lead 2026-10-20: GLOBAL-collapse attribution verified -- untouched B01 drops 3/3, surviving edge = beam chance; no per-rim repairs)
+Status: resolved (lead 2026-10-20: GLOBAL-collapse attribution verified -- untouched B01 drops 3/3, surviving edge = beam chance; no per-rim repairs)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

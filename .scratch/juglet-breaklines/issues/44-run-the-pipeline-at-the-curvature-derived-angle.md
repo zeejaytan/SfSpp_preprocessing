@@ -15,7 +15,6 @@ becomes geometry in, angle out.
 is the input)
 
 **Status:** results-in
-**Working in:** run 20261030-1511_fa92002_t44-formula, job 34028966, COMPLETED 0:0 at
 2026-10-30T15:29:01+11:00 (lead chat, 2026-10-30)
 **Branch:** 44-run-the-pipeline-at-the-curvature-derived-angle, in /c/PR/worktrees/sfs/44
 

@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 238: restore working root-edge source to main
 

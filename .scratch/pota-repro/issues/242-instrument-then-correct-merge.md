@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 242: instrument the merge gate, then correct it (P03)
 

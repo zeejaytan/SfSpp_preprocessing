@@ -31,7 +31,6 @@ piece? match the gap, so axis step generate same axises as sample and then test 
 **Blocked by:** none (t69 merged be5980c; sfs_axes port landed ticket 05)
 
 **Status:** ready-for-human
-**Working in:** chat on Thinkbook16 (2026-11-03)
 **Branch:** 70-multi-axis-potsac from main
 **Worker:** (assigned on dispatch)
 

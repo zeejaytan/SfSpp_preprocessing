@@ -7,7 +7,6 @@
 **Blocked by:** Ticket 247 (vote arm + SPLIT verdict; vote247.diff is the base).
 
 **Status:** ready-for-human
-**Working in:** subagent session-61c820f6 (2026-10-22)
 
 - [ ] Paper K-D tree filter + corner criteria quoted with file:line before any build
 - [ ] Filter ported in edge stage ONLY (edgeline_extraction_headless.cpp + call sites), greedy intact, default OFF (SFS_VOTE_ORDER OFF default; new SFS_KD_FILTER OFF default)

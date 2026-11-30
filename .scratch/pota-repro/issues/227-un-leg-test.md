@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Goal
 Test the UN-share leg (candidate R6) mechanically on all five 214-MIXED pieces + controls P16/P01: does balance + gap-clean + UN<=12% (loosest-first, NO third-share, NO top2 leg) select stops whose lanes score at bar? P01@8's UN share is the leg's first validity check (confirm it from 220 logs before anything else). User order m03551; reasoning m03550.

@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 # Ticket 237: merge paper-split-chain to main (option 1) + prove
 

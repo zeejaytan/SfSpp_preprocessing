@@ -1,6 +1,6 @@
 # 203 - Pot C all pieces: our trace vs author on mesh (197 follow-up)
 
-Status: landed (lead 2026-10-20: 4 triplets + 4 overlays eye-checked; C04 rides a visibly WIDER ring than ORIG + chord -- genuine rim-level suspect for unseated C04; C01/C02/C03 share the ring)
+Status: resolved (lead 2026-10-20: 4 triplets + 4 overlays eye-checked; C04 rides a visibly WIDER ring than ORIG + chord -- genuine rim-level suspect for unseated C04; C01/C02/C03 share the ring)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

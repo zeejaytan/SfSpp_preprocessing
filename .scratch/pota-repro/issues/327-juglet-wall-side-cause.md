@@ -1,7 +1,6 @@
 # Ticket 327 — Bind why three Juglet pieces draw the crack line on the outer wall, and prove the cure direction
 
 **Status:** results-in
-**Working in:** C:/PR/worktrees/sfs/327-juglet-wall-side-cause
 **Branch:** 327-juglet-wall-side-cause
 **Answers:** E1
 **Depends on:** none (326's bar-1 diagnosis is input; it lives in the 326 worktree)

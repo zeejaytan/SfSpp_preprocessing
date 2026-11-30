@@ -1,6 +1,6 @@
 # 184 - Heading rule in greedy walker (arm 2 of 3-way shootout)
 
-Status: DONE (honest negative)
+Status: resolved (honest negative)
 
 ## Lead verdict (2026-10-20)
 - 24 configs x 6 seeds, all miss bar. Closest: 327 dots / closure 45.1 (bar: <=240 / <=2.0).

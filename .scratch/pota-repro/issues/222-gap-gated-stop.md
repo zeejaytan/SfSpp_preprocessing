@@ -1,6 +1,6 @@
 # 222 - Gap-gated stopping rule (user rule m03059, 221 follow-up)
 
-Status: done
+Status: resolved
 Answers: none (splitter-method trial; context 220/221, rulers 214/217)
 
 ## Goal

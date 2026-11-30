@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Lead verdict (2026-10-21)
 OURS-AT-EDGE accepted. R6: numbers EXACT (baseline 1.294, control 41.63/41.47 PASS, line 16.29, disputed 39.22/1.35); Comments + instrument + provenance caveat verified; profile PNG on disk; only this ticket touched among tracked (.scratch/pota229/ + gitignored artifacts/pota229/ new). User's read confirmed with a working instrument: in the disputed stretch ours rides the crease at control level, author sits at smooth-face baseline. Changes: RULER CAVEAT ONLY (author P27-Bl1 locally off-edge in idx 0-13/52-64); lane bar unchanged (cov counts the whole lane; P27 still fails). Provenance: no full-res P27 mesh exists anywhere (Spartan copies all byte-identical _DS); measured on dense ORIG cloud as documented.

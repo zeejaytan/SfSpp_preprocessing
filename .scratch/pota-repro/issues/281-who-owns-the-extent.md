@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in (H02 Bl1 = growth owns it; H10 Bl1 = the merge never kept its cluster)
-Working in: C:/PR/worktrees/sfs/281 (read-only on existing dumps; no build, no C++)
 Needs-eye: no
 
 ## Background

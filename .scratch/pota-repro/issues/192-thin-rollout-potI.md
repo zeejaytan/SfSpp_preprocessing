@@ -1,6 +1,6 @@
 # 192 - Thin-loop roll-out: Pot I
 
-Status: landed (lead 2026-10-20: 0/30 rim loops doubled verified, 60/60 manifest live, E2E decline accepted -- rerun would re-print 94; rim-truth-before-thinning lesson banked)
+Status: resolved (lead 2026-10-20: 0/30 rim loops doubled verified, 60/60 manifest live, E2E decline accepted -- rerun would re-print 94; rim-truth-before-thinning lesson banked)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

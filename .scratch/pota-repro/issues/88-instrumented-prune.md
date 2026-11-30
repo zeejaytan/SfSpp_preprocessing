@@ -6,7 +6,7 @@
 
 **Blocked by:** 87 (FLIP-BOUND at +0.5mm: flip in (0,0.5mm], third loop ruled out by construction; recommends 86 §4(ii)) + 86 (PARTIAL: three literal sub-gates — axis 0.436 / basket-score 1.5 + area-50 overlap / MergeSimPair 0.175,20; binary logs print totals only) + 85 (vehicle pattern, controls, bit-identical x3 discipline).
 
-**Status:** landed-GATE-NAMED-MECHANISM-ONLY (lead 2026-10-18 — user decision: matcher stays untouched; fix recipe rejected, mechanism kept as input-side criteria)
+**Status:** resolved — GATE-NAMED-MECHANISM-ONLY (lead 2026-10-18 — user decision: matcher stays untouched; fix recipe rejected, mechanism kept as input-side criteria)
 
 **Starting position:** Read 86 Comments §2 (sub-gate code sites + thresholds) and 87 Comments §2 (E2E table, prune totals to reproduce) before touching anything. Bundles under /data/gpfs/projects/punim2657/pota85_repro/ are READ-ONLY (md5-guarded). New scratch /data/gpfs/projects/punim2657/pota88_repro/ for the instrumented source copy, build, logs. Fidelity gate FIRST: the instrumented binary must reproduce the known prune totals (S24base 17/212, 85B 27/267) exactly before its per-edge logs mean anything — if it does not, stop and report, do not interpret.
 

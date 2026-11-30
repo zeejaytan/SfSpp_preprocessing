@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in
-Working in: C:/PR/SfSpp_preprocessing-259 (detached worktree @ 0650111, clean)
 
 ## Goal
 First paper-arm look at Pot J: standard preprocessing pipe (surface split with paper arm ON by default, edge lanes legacy defaults) over all available Pot J pieces (01-12 with sampled PCDs; 13-19 have Mesh/BL/Axes but no sampled PCD and no POT block per 39, not run) with sampled ORIG inputs, and score every fresh lane against the author breaklines (median/2mm-coverage/jumps>10mm, lengths, reverse coverage), with overlay PNGs.

@@ -1,6 +1,6 @@
 # 187 - Thin-loop roll-out: Pot B
 
-Status: landed (lead 2026-10-20: census verified, vacuous close accepted -- zero doubled Bl_0, falsifier daylight on all axes; E2E decline accepted, rerun would byte-repeat 93)
+Status: resolved (lead 2026-10-20: census verified, vacuous close accepted -- zero doubled Bl_0, falsifier daylight on all axes; E2E decline accepted, rerun would byte-repeat 93)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

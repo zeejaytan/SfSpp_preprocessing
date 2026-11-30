@@ -184,8 +184,7 @@ that fails a correct implementation is itself the defect.
 - `artifacts/t51-cap/t51_xsec.png` — along-the-wall vs across-the-wall sections. Read this one
   with the caveat above: it misled me once.
 
-Status: done
-Working in: chat on Thinkbook16 (2026-11-01)
+Status: resolved
 Branch: 51-cap-the-growth-angle-by-the-measured-cheapest-crossing, in /c/PR/worktrees/sfs/51
 Worker: 304e201f-d2cb-4251-92c5-b7519507d910 - built the C++ cap, the stage51 instruments and
         submitted the run; lead verified, wrote the verdict and corrected the pair-quality

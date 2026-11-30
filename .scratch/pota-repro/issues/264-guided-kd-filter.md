@@ -5,7 +5,6 @@
 **Blocked by:** Ticket 263 LANDED 2026-10-23 (satellite judged removable noise; lead verdict in 263 ticket). 264 runs in the 248 worktree next, same sequential rule.
 
 **Status:** results-in
-**Working in:**
 
 - [ ] Replace the blind density filter with the paper's guided filter, edge stage ONLY, default OFF
 - [ ] Clean lanes keep ~100% cov (no real rim eaten) in the same job

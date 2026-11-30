@@ -1,6 +1,6 @@
 # 190 - Thin-loop roll-out: Pot F
 
-Status: landed (lead 2026-10-20: PASS bar-neutral verified -- 6/6+9/9 x3, F01 seated x3, controls green; gated thin (doubled edge only) holds)
+Status: resolved (lead 2026-10-20: PASS bar-neutral verified -- 6/6+9/9 x3, F01 seated x3, controls green; gated thin (doubled edge only) holds)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

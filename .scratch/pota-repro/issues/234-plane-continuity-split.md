@@ -1,6 +1,6 @@
 # Ticket 234: plane-continuity split rule (user-specified)
 
-Status: done
+Status: resolved
 Answers: none (splitter repair; P22 bridge class; curvature-gate candidate from ledger)
 
 ## Goal

@@ -1,6 +1,6 @@
 # 197 - D-only ablation: is the walk chain sufficient without the swap?
 
-Status: landed (lead 2026-10-20: MIXED verified -- D-only recovers C01-C03 true join x3 deterministic, pot-level falsifier fires 2/4 vs 4/4; side-finding: landed sections added ~270 rim pts)
+Status: resolved (lead 2026-10-20: MIXED verified -- D-only recovers C01-C03 true join x3 deterministic, pot-level falsifier fires 2/4 vs 4/4; side-finding: landed sections added ~270 rim pts)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

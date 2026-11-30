@@ -6,8 +6,7 @@
 
 **Blocked by:** none — the diagnosis is complete (lead session 2026-11-04); this ticket only lands and extends it.
 
-**Status:** landed (lead 2026-11-04) — code on main; gate 4 result says do not swap Pot A axes; renders seen by the conservator 2026-11-04 (no correctness conclusion drawn)
-Working in: DSH worker session sfs302 (2026-11-04); landed by lead session 2026-11-04
+**Status:** resolved (lead 2026-11-04) — code on main; gate 4 result says do not swap Pot A axes; renders seen by the conservator 2026-11-04 (no correctness conclusion drawn)
 Branch: 302-per-point-cost-landing — merged into main (9b2fdef), worktree removed, branch deleted locally and on GitHub (lead 2026-11-04)
 
 

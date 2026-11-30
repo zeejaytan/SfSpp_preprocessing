@@ -14,7 +14,6 @@ This is a **measurement ticket**. Do not tune thresholds, do not edit `sfs_axes/
 
 **Worker:** sfs319
 
-**Working in:** DSH worker session sfs319 (dispatched 2026-11-04)
 
 **Budget:** large 8
 

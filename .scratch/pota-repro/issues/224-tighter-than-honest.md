@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 
 ## Goal
 Find the tightness where P12's faces fit the author's lines (the overshoot trimmed, no new holes), and record the full author-free formation statistics at every stage so the lead + user can draw up a general rule from them. Phase 1 = facts only; the rule itself is a later ticket. User direction m03398.

@@ -1,8 +1,7 @@
 # 294 — Eleven pictures: our line and the authors' line, on the mesh and on the surface
 
-Status: done (accepted: eleven figures, one mechanism, two symptoms)
+Status: resolved (accepted: eleven figures, one mechanism, two symptoms)
 Answers: E1
-Working in: `C:/PR/worktrees/sfs/294` (branch `294-eleven-pictures`, HEAD `0f8a4a4`)
 Created: 2026-10-25
 Follows: 292 (the baseline), 293 (the two families this illustrates), 289 (the on-mesh overlay that worked)
 

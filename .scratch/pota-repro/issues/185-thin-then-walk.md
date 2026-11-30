@@ -1,6 +1,6 @@
 # 185 - Thin band to centreline, then walk (arm 3 of 3-way shootout)
 
-Status: DONE (WINS shootout)
+Status: resolved (WINS shootout)
 
 ## Lead verdict (2026-10-20)
 - 204 dots / arc 365.0 / closure 1.79 / gaps 0 / D-tokens 2 (run 131) / rim-med 0.64.

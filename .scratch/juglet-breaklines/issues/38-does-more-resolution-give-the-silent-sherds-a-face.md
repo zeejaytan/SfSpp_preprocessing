@@ -1,7 +1,6 @@
 # 38: Does more resolution give the two silent sherds a face?
 
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-28)
+**Status:** resolved
 **Branch:** 38-does-more-resolution-give-the-silent-sherds-a-face, in /c/PR/worktrees/sfs/38
 **Answers:** U19
 **Blocked by:** none

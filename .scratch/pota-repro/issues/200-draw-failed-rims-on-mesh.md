@@ -1,6 +1,6 @@
 # 200 - Draw what the chain broke: failed pieces before/after on mesh
 
-Status: landed (lead 2026-10-20: 5 triplets eye-checked -- B01/B09/B04 UNCHANGED-global, A07 improved-yet-fails, J03 cured-yet-unseated; B01 fresh==thinned pixel-identical)
+Status: resolved (lead 2026-10-20: 5 triplets eye-checked -- B01/B09/B04 UNCHANGED-global, A07 improved-yet-fails, J03 cured-yet-unseated; B01 fresh==thinned pixel-identical)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

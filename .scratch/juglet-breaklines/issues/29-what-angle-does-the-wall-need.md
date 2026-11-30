@@ -1,6 +1,6 @@
 # 29 — What angle does each vessel's wall actually need?
 
-**Status:** done
+**Status:** resolved
 **Branch:** 29-what-angle-does-the-wall-need, in /c/PR/worktrees/sfs/29
 **Answers:** U19
 **Blocked by:** none (read-only measurement; the replica instrument is on main at

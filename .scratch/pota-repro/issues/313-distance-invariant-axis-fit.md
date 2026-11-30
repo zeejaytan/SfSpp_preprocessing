@@ -6,8 +6,7 @@
 
 **Blocked by:** none (ticket 312 landed; root cause proven to be Cao/Mumford distance lever-arm bias)
 
-**Status:** ready-to-land
-**Working in:** landed on main (2026-11-07)
+**Status:** results-in
 **Branch:** 313-distance-invariant-axis-fit, in /c/PR/worktrees/sfs/313
 
 **Worker:** sfs313

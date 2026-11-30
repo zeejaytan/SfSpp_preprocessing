@@ -1,4 +1,4 @@
-Status: done
+Status: resolved
 Answers: E1
 
 # Ticket 236: strip the 27-skip on paper-split-chain, prove Pot A without it

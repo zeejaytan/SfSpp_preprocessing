@@ -1,6 +1,6 @@
 # 39: Does the own-mode admission keep the two faces apart?
 
-**Status:** done
+**Status:** resolved
 **Branch:** 39-does-own-mode-keep-the-two-faces-apart, in /c/PR/worktrees/sfs/39
 **Answers:** U19
 **Blocked by:** none

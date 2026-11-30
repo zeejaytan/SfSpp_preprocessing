@@ -2,7 +2,6 @@
 
 Answers: E1
 Status: results-in
-Working in: C:/PR/SfSpp_preprocessing-248 (diagnosis only: NO C++ change, NO build, NO main commits)
 Needs-eye: no
 
 ## Why

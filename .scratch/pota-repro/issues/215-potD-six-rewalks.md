@@ -1,6 +1,6 @@
 # 215 - Pot D P16 re-walk + re-score (214 follow-up; narrowed 2026-10-20)
 
-Status: done
+Status: resolved
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

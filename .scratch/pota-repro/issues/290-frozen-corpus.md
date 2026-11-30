@@ -1,8 +1,7 @@
 # 290 — the frozen input corpus, and one piece run from it
 
-Status: done (accepted as DROP-IN, Bl1 draw limit disclosed)
+Status: resolved (accepted as DROP-IN, Bl1 draw limit disclosed)
 Answers: E1
-Working in: C:/PR/worktrees/sfs/290
 
 ## Why this ticket exists
 

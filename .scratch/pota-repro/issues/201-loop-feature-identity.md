@@ -1,6 +1,6 @@
 # 201 - Do our thinned loops speak the author\u2019s words (laptop leg)
 
-Status: landed (lead 2026-10-20: B09/A07 INTRINSIC -- thin halved word agreement; B04/J03 exonerated -- downstream; thickness leg inconclusive)
+Status: resolved (lead 2026-10-20: B09/A07 INTRINSIC -- thin halved word agreement; B04/J03 exonerated -- downstream; thickness leg inconclusive)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

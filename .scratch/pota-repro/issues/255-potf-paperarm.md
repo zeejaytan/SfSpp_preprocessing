@@ -7,7 +7,6 @@
 **Blocked by:** 252 (Pot D paper-arm-ON 51/58, P03 single-lane miss), 251 (Pot C no drift), 250 (Pot A all 16 lanes at bar).
 
 **Status:** results-in
-**Working in:** subagent of session-61c820f6 (2026-10-22/23)
 
 - [x] All 7 Pot F pieces mesh (paper default ON, no env override) + edge (vote OFF, KD-filter OFF) lanes extracted
 - [x] Author score per matched lane (med/cov<2mm, jumps>10mm, lengths, reverse coverage) + cross-lane slot check

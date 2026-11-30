@@ -2,8 +2,7 @@
 
 Answers: E1
 Blocked by: none (ticket 311 landed; Pot E failure mechanism isolated to objective bias on small sherds)
-Status: ready-to-land
-Working in: landed on main (2026-11-06)
+Status: results-in
 Branch: 312-reverse-engineer-author-axes, in /c/PR/worktrees/sfs/312
 Worker: sfs312
 Budget: large 8

@@ -8,7 +8,6 @@
 
 **Status:** results-in — interior-first verified p1/p3-8, p2 guard-kept (designed); E1 write-back still to do
 
-**Working in:** `%TEMP%\t04verify\` (48 xyz + `t04compare.py`; outside repo, kept for re-run)
 
 - [x] Spike: state chosen mechanism (fork `ticket04_interior_first.cpp` + `surface_classify.cpp` direction, or refutation with measurement)
 - [x] Fix in fork; ORIG arm rides along; fresh-vs-ORIG per-piece medians reported (target p2–8 ≈0.5mm, normals −Z on S0)

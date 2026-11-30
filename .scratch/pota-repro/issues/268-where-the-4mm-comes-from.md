@@ -1,8 +1,7 @@
 # 268 — Where does P03-Bl1's 4 mm come from: the wood, the walk, or the reference?
 
 Answers: E1
-Status: ready
-Working in: C:/PR/SfSpp_preprocessing-248 (diagnostic scripts only; NO build, NO pipeline run, NO commits)
+Status: ready-for-agent
 Needs-eye: no
 
 ## Why

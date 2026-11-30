@@ -7,7 +7,6 @@
 **Blocked by:** 249 (Pot C diagnosis: C01 tails, C03-Bl1 runaway), 246 (restored-density E2E bar), 250 (rebuild at 1a7c68d: mesh a51e7c1c3, edge dc472b0e, bm172).
 
 **Status:** results-in
-**Working in:** subagent session-61c820f6 (2026-10-22)
 
 - [x] All 4 Pot C pieces (C01/C02/C03/C04) both lanes extracted with default-ON binary
 - [x] Scored vs author (med/cov<2mm, jumps>10mm, lengths, reverse coverage)

@@ -1,6 +1,6 @@
 # 196 - Default chain on Pot A: control must hold
 
-Status: landed (lead 2026-10-20: REGRESSION verified -- thinned A_196 5/8+3/15, 4/8+1/15 x2 vs 8/8+15/15 bar, controls green; GLOBAL scramble incl. untouched pieces)
+Status: resolved (lead 2026-10-20: REGRESSION verified -- thinned A_196 5/8+3/15, 4/8+1/15 x2 vs 8/8+15/15 bar, controls green; GLOBAL scramble incl. untouched pieces)
 Answers: E1-do-our-breaklines-let-sfs-find-joins
 
 ## Goal

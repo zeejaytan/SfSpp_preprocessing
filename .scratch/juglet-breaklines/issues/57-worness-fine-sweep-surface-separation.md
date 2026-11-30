@@ -19,7 +19,6 @@ let SfS find joins)
 **Blocked by:** none (56 resolved; 55's run of record is the baseline arm)
 
 **Status:** resolved
-**Working in:** chat on Thinkbook16 (2026-11-02)
 **Branch:** 57-worness-fine-sweep-surface-separation, in /c/PR/worktrees/sfs/57
 **Worker:** delegated worker session (2026-11-02); lead verifies
 

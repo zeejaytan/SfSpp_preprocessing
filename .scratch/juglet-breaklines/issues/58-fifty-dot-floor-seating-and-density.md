@@ -18,7 +18,6 @@ let SfS find joins)
 repo; do NOT write inside the t55 run dir)
 
 **Status:** resolved — worker measurements verified by the lead (see "### Lead verification (2026-11-02)"); the conservator chooses the cure (Table 4)
-**Working in:** the t58 panel run, /data/gpfs/projects/punim2657/SfSpp/runs/20261101-1913_d8f716f_t58-floor-density-panel
 **Branch:** 58-fifty-dot-floor-seating-and-density, in /c/PR/worktrees/sfs/58
 **Worker:** DSH subagent (ticket-58 worker; parent session-c0abfc6a-6cd6-4e92-b125-08490211931c) — wrote the instruments, ran the 7-arm panel (job 34175117), scored and rendered it, appended ## Results; nothing committed (the lead commits)
 

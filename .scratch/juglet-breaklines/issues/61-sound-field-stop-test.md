@@ -16,7 +16,6 @@ find joins)
 **Blocked by:** none
 
 **Status:** resolved
-**Working in:** chat on Thinkbook16 (2026-11-02)
 **Branch:** 61-sound-field-stop-test, in /c/PR/worktrees/sfs/61
 **Worker:** cursor_code (grok-4.7), three phases; jobs 34211858 / 34211859 / 34212470 all COMPLETED 0:0
 

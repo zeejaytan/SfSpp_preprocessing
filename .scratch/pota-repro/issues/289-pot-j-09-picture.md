@@ -1,8 +1,7 @@
 # 289 — Pot J 09: show the surface, our edge line and the authors' edge line
 
-Status: done -- reference defect recorded, J09 unscorable (both lanes excluded from the bar)
+Status: resolved -- reference defect recorded, J09 unscorable (both lanes excluded from the bar)
 Answers: none
-Working in: C:/PR/worktrees/sfs/289
 
 ## Why
 

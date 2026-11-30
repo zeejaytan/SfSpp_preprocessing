@@ -8,7 +8,6 @@
 
 **Status:** results-in
 
-**Working in:** `/data/gpfs/projects/punim2657/pota50_repro/` (build_t50.py, gate_t50.py, render_t50_check.py, run_pota50_stage_B.sbatch, pota50_bundle_B/, t50_lip_check.png — read-only ref: Spartan pota48_repro/ T48b bundle + exp4 S1 Surface_1); E2E run dirs `/data/gpfs/projects/punim2657/sfs_main/pota50_run_3324124{1,3,5}/`
 
 **Starting position:** 48's direction result says SEQUENCE not SET holds the signal — but T48b only re-sequenced the existing 149+35 rows. A full re-walk of OUR S1 surface (Spartan exp4 dirs / pota48 T48b bundle as read-only reference; T48b work dir pota48_repro/) may recover a denser/longer desc branch the greedy walk dropped. Zero ORIG points (44-asterisk rule); ORIG diagnosis-only.
 

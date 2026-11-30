@@ -1,7 +1,6 @@
 # 36: The adaptive spacing without the count scaling, on the honest normals
 
-**Status:** done
-**Working in:** chat on Thinkbook16 (2026-10-27)
+**Status:** resolved
 **Branch:** 36-adaptive-spacing-with-the-honest-normals, in /c/PR/worktrees/sfs/36
 **Answers:** U19, E1
 **Blocked by:** none
