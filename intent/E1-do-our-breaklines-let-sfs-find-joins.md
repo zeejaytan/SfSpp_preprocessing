@@ -441,8 +441,8 @@ I and J ran only OO + MM, so their attribution is inference from two arms, not a
 the strict per-piece angle column is frame-dependent and is not a measurement; and the renders
 (`artifacts/pota305/`) have not been eye-checked by the lead — this session has no image input.
 
-Correction to the ticket's own spec: 48 pieces are under 5,000 points on our surfaces (A2 B1 C1 D10
-E8 F4 G1 H2 I7 J12), not 44, and the rule fired on all 48 and none of the 115 larger ones.
+The rule fired on all 48 sherds under 5,000 points on our surfaces (A2 B1 C1 D10
+E8 F4 G1 H2 I7 J12). The rule fired on none of the 115 larger sherds.
 
 The question E1 poses is now answerable in two halves: **do our breaklines let SfS find joins — yes, on
 Pot A and cleanly on B, F and G except F06; on E and I they do not yet.** What stops our AXES is that
@@ -690,6 +690,10 @@ here, by what we hand over: a breakline that a 2 mm / agreeing-normal
 test cannot fail is a breakline nobody can assemble from.
 
 ## Where it stands
+
+Pot A reproduction tickets 223–231 record the threshold and stopping-rule sequence. Use those records to trace which inputs, lane scores and scoring exclusions belong to each comparison under `.scratch/pota-repro/issues/`.
+
+Pot A ticket 297 preserves the conservator’s witnessed reading beside the later measurement check.
 
 - 2026-11-24, [axis-parity Ticket 19](../.scratch/axis-parity/issues/19-trace-e28-search-decisions.md) resolved. **Pot E loses three joins when only the axis inputs change.** With identical breaklines and assembler, the axes estimated from our surfaces scored 59/62 twice, and axes estimated from the authors' surfaces scored 62/62 twice. Our E28 file also scored 62/62 twice among the author-surface axes. The corrected trace found no candidate interval for 27–28 in either repeat, overlap rejection at 28–31 in both, and different failure stages at 13–28. No target loss was observed at duplicate removal or top-k. [E2](E2-which-surface-differences-cost-joins.md) now owns the question of which wall differences change the axes and joins.
 

@@ -1,5 +1,7 @@
 # 51 — cap the growth angle by the measured cheapest crossing
 
+**Answers:** U19
+
 ## Why
 
 The curvature formula (`theta = k * S/R_fold`, k = 3.3573, ticket 43/45) sets the growth

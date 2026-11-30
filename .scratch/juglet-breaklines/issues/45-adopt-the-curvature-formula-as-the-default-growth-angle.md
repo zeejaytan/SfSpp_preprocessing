@@ -1,5 +1,7 @@
 # 45 — adopt the curvature formula as the default growth angle
 
+**Answers:** U19
+
 ## What to build
 
 Make the pipeline compute the growth angle from each piece's own curvature by default, replacing the tuned

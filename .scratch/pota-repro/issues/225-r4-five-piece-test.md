@@ -69,4 +69,6 @@ ACCEPT. R6: gap job 33592310 + edge job 33592413 both COMPLETED 0:0; P27 lanes r
 - Laptop: .scratch/pota225/ (lanes/4 P27 files, P27 author pair, rescore225.py). sacct: 33592310 + 33592413 both COMPLETED 0:0.
 
 
+**Answers:** E1
+
 **Evidence-path note (2026-10-23):** paths under .scratch/pota1xx_repro/ and .scratch/pota22x/ cited above were removed by the scratch cleanup of this date (untracked intermediates; not recoverable). The numbers, quotes and verdicts in this ticket stand as recorded -- do not chase those paths or re-derive from them.

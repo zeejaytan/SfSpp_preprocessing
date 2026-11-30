@@ -5,7 +5,7 @@ Status: resolved (accepted: the conservator's reading holds -- OUR line is the 1
 Branch: 297-d22-chord, in /c/PR/worktrees/sfs/297
 Needs-eye: yes (the conservator has already looked at this mesh and read it against our record)
 
-## The conservator's reading — recorded first, then tested
+## The conservator's witnessed reading — recorded first, then tested
 
 He said (2026-10-25, verbatim): **"i have seen the mesh for D22, i think in this case, author's
 edgeline might be more accurate than ours."**

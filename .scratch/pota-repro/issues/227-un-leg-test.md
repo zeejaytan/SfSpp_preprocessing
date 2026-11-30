@@ -63,4 +63,6 @@ R6-DROP as a complete rule, R6-KEPT as the stopping rule. R6: job 33593416 COMPL
 
 
 
+**Answers:** E1
+
 **Evidence-path note (2026-10-23):** paths under .scratch/pota1xx_repro/ and .scratch/pota22x/ cited above were removed by the scratch cleanup of this date (untracked intermediates; not recoverable). The numbers, quotes and verdicts in this ticket stand as recorded -- do not chase those paths or re-derive from them.

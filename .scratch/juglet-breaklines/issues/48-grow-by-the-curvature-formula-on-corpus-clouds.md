@@ -13,7 +13,7 @@ paper-compliance story simplifies with it.
 
 **Blocked by:** 47 (needs the corpus-conforming Juglet clouds installed).
 
-**Status:** resolved
+**Status:** ready-for-human — confirm the grown-surface panel
 **Branch:** 48-grow-by-the-curvature-formula-on-corpus-clouds, in /c/PR/worktrees/sfs/48
 
 **Worker:** 5c312d24-cbe9-4678-acc8-68b0a1043c5e (DSH subagent; rate-limited mid-build at the sbatch template, resumed, finished part 1; the lead verified its return and wrote this record)
