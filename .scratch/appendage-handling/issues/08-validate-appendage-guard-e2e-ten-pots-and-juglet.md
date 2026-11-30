@@ -1,9 +1,9 @@
 # 08: Validate appendage guard E2E across all 10 pots and `def_3x` Juglet
 
-**What to build:** Run the full end-to-end reassembly validation gate across all `10` paper pots (`Pot A..J`, `2` repeats each on canonical `t09` own surfaces and breaklines) plus `def_3x` Juglet (`4` repeats) using the landed `sfs_axes` appendage guard (`Tickets 06 + 07`), verify `--no-appendage-trim` reproduces `t09` axes `DIFFER 0`, inspect a posed 3D Pot J assembly render showing `Pot_J_Piece_01` seated with its intact spout, and prove `Pot J >= 8/11 sherds, >= 16/21 joins` with zero regressions elsewhere.
+**What to build:** Run the full end-to-end reassembly validation gate across all `10` paper pots (`Pot A..J`, `2` repeats each on canonical `t09` own surfaces and breaklines) plus `def_3x` Juglet (`4` repeats) using the landed `sfs_axes` appendage guard (`Tickets 06 + 07`), verify `--no-appendage-trim` reproduces `t09` axes `157/157` (`DIFFER 0`), inspect a posed 3D/orthogonal Pot J assembly render showing `Pot_J_Piece_01` seated with its `48.4 mm` spout intact, and prove `Pot J >= 8/11 sherds, >= 16/21 joins` (`5/5` `J01` seams) with zero regressions elsewhere.
 
 **Answers:** E3
-**Blocked by:** 06, 07 (validates the combined landed Stage 4 implementation; promotes once `06` and `07` merge)
+**Blocked by:** 06, 07 (validates the combined landed Stage 4 implementation; promotes to `ready-for-agent` once `06` and `07` merge; [Spec §3 Seam 3](../spec.md))
 **Status:** needs-info
 **Worker:** unassigned
 **Budget:** large 8
@@ -11,26 +11,73 @@
 
 ---
 
-## 1. Exact Spartan E2E Gate
+## 1. Exact Read-Only Inputs, Templates & Layout (Spartan)
 
-1. **Axis extraction + opt-out parity:**
-   - Extract axes on canonical `t09` own surfaces (`20261125-1340_a50f8cc_t09-own-surfaces`: `148` `Pot A..J` + `9` `Juglet_def3x`) with landed `sfs_axes` defaults (`SFS_AXES_APPENDAGE_TRIM` ON) and `--flag-out` enabled -> record `evidence/appendage_flags_157.tsv`.
-   - Extract opt-out control (`--no-appendage-trim` / `SFS_AXES_APPENDAGE_TRIM=0`) -> assert `157/157` files `cmp -s` (`DIFFER 0`) against `t09`'s saved `axes09_own_regen` / `axes09_juglet_def3x_regen`.
-2. **Full E2E assembly (`structure-from-sherds-pp`, frozen `t09` launch pattern):**
-   - `Pot A..J`: `2` repeats each (`20` pot runs) alongside `MOR1/MOR2` controls. Pass bar: every pot meets/beats `t323` floors, and **`Pot J >= 8/11 sherds, >= 16/21 joins`** (`Pot_J_Piece_01` `5/5` seams seated without manual mesh or surface trimming).
-   - `def_3x` Juglet (`4` repeats, native 3x frame): **`9/9` sherds, `>= 10/18` edges, cluster `<= 0.50 mm`**.
-   - Strictly `CORPUS-UNCHANGED` across MD5 checks.
-3. **Posed visual render (`>= 150 DPI`, `> 20 KB`, `20 mm` scale bar):**
-   - `renders/Pot_J_E2E_seated_with_intact_spout.png`: render the best assembled `Pot J` pose showing all seated sherds and highlighting `Pot_J_Piece_01` in place with its `48.4 mm` spout intact on the exterior mesh (`20 mm` scale bar).
-   - Fetch deliverables into `<worktree>/artifacts/appendage-handling-08/`, verify `sacct` `COMPLETED 0:0` (`logs/run_status.txt`), visually inspect render via `read_file`, run mandatory in-DSH `t08-auditor` audit, and commit/push `Status: ready-for-review`.
+All scripts live under `.scratch/appendage-handling/t08/` in this worktree (`0` edits to `sfs_axes/`, C++ sources, or corpus/frozen runs).
+
+- **Read-only upstream paths:**
+  - `RUN09=/data/gpfs/projects/punim2657/SfSpp/runs/20261125-1340_a50f8cc_t09-own-surfaces` (canonical own surfaces & breaklines + saved `axes09_own_regen` & `axes09_juglet_def3x_regen`)
+  - `CORP=/data/gpfs/projects/punim2657/sfs_main/original_samples/SfS_pp` (`CORPUS-UNCHANGED`: record MD5 tree before and after)
+  - `JUG_GT=/data/gpfs/projects/punim2657/Dataset/Juglet_GT` (`Juglet_simple_graph.txt`, `Juglet_Piece_{1..9}_T.txt`)
+  - Frozen Pot E2E templates: `/data/gpfs/projects/punim2657/SfSpp/runs/20261109-1426_ecd5bb8_t319-pot{A..J}`
+  - Frozen Juglet E2E templates: `/data/gpfs/projects/punim2657/SfSpp/runs/20261120-1106_9e0fe6a_t05-juglet` and `/data/gpfs/projects/punim2657/SfSpp/runs/20261121-1319_2e951d9_t03-ship/work/submit_t03_jugsum.sbatch` (reusing `.scratch/surface-parity/t09/launch_e2e09.sh` launch pattern)
+  - `PY=/data/gpfs/projects/punim2657/TORA/envs/tora/bin/python3`
+- **Spartan run directories:**
+  - Main validation run: `/data/gpfs/projects/punim2657/SfSpp/runs/<YYYYMMDD-HHMM>_<git7>_t08-appendage-e2e`
+  - Child E2E runs: `*_t08-pot{A..J}` and `*_t08-juglet`, appended to `/data/gpfs/projects/punim2657/SfSpp/runs/index.tsv` with blank `verdict` and `human_note` columns.
 
 ---
 
-## Acceptance
+## 2. Three-Stage Execution Plan
 
-- [ ] Opt-out `--no-appendage-trim` matches `t09` canonical axes `157/157` byte-for-byte (`DIFFER 0`).
-- [ ] All `20/20` `Pot A..J` repeats pass floors (`Pot J >= 8/11, >= 16/21`, `5/5` `J01` seams, `CORPUS-UNCHANGED`); `def_3x` Juglet passes (`9/9 <= 0.50 mm`, `>= 10/18` edges).
-- [ ] Advisory flag summary on canonical `157` pieces archived (`evidence/appendage_flags_157.tsv`) with `0` silent drops.
-- [ ] `renders/Pot_J_E2E_seated_with_intact_spout.png` (`20 mm` scale bar) fetched and visually inspected showing `Pot_J_Piece_01` seated with spout intact.
-- [ ] All Spartan jobs `COMPLETED 0:0` (`logs/run_status.txt`), mandatory in-DSH read-only `t08-auditor` passed, commit with `Worker:` trailer pushed to `origin HEAD`.
-- [ ] Ticket & results ready for lead to update `intent/E3` (`Done when` #3) and close `E3`.
+### Stage 1 — Axis Extraction & Byte-Identical Opt-Out Gate (`extract08_app.sbatch`, `sapphire`, `8` CPUs, `32G`, `01:30:00`)
+1. Record `logs/corpus_md5_before.txt` over `CORP`.
+2. Run `python -m pytest tests -q` on Spartan (`0` failures).
+3. Extract axes across all `157` canonical `t09` pieces (`148` `Pot A..J` -> `out/axes08_app_own/`, `9` `Juglet_def3x` -> `out/axes08_app_juglet_def3x/`) using the landed `sfs_axes` defaults (`SFS_AXES_APPENDAGE_TRIM` ON, `seeds=range(10), step=10, max_candidates=6, normalized=True, tri_select=True`) with `--flag-out` / `SFS_AXES_APPENDAGE_FLAG_OUT` writing `evidence/appendage_flags_157.tsv` (`158` lines = header + `157` rows, `0` silent drops).
+   - **Juglet frame & sign guards:** `Juglet_def3x` `.xyz` files stay in native `3x` tree units (NO `/ 3.0` on written files, NO `canonicalize()`); assert `Juglet_Piece_1 |pos| > 300`, `Juglet_Piece_7 dir_z < 0`, `is_base_fragment == ["Juglet_Piece_7"]`, and 18-pair `SignAxisGuard == 0/18` (`Juglet_simple_graph.txt` + `Juglet_Piece_{1..9}_T.txt`).
+4. Extract the opt-out control (`SFS_AXES_APPENDAGE_TRIM=0` / `--no-appendage-trim`) into `out/axes08_optout_own/` and `out/axes08_optout_juglet_def3x/`, run `cmp -s` on every one of the `157` files against `RUN09/out/axes09_own_regen/` and `RUN09/out/axes09_juglet_def3x_regen/`, and write `evidence/optout_cmp.tsv` (`158` lines = header + `157` rows, asserting `157/157 IDENT, DIFFER 0`).
+
+### Stage 2 — Full 10-Pot + `def_3x` Juglet E2E Assembly (`launch_e2e08.sh`)
+Follow the `.scratch/surface-parity/t09/launch_e2e09.sh` pattern, re-aiming ONLY `AX_318` -> `out/axes08_app_own` (pots) and `OWN` -> `out/axes08_app_juglet_def3x` (Juglet), launched in two waves (`2A`: `Pot E G D J + def_3x Juglet + jugsum`; `2B`: `Pot A B C F H I`):
+- `Pot A..J`: `4` arms per pot (`<P>_MOR1`, `<P>_MOR2`, `<P>_K3R1`, `<P>_K3R2` = `40` pot arms; `K3R1`/`K3R2` are the two repeats using `out/axes08_app_own`, `MOR1`/`MOR2` are the frozen MOR controls).
+- `def_3x` Juglet: `4` repeats (`juglet_own_xy_r1..r4`) + `jugsum`.
+- **Pass bars (report best-of-N with how many repeats reached it AND every individual repeat):**
+
+| Vessel | Sherd floor | Join / edge floor | Extra gate |
+|---|---:|---:|---|
+| `Pot A` | `8/8` | `15/15` | Zero regression vs `t09` |
+| `Pot B` | `9/9` | `15/15` | Zero regression vs `t09` |
+| `Pot C` | `4/4` | `5/5` | Zero regression vs `t09` |
+| `Pot D` | `23/28` | `55/69` | Zero regression vs `t09` |
+| `Pot E` | `31/31` | `62/62` | Zero regression vs `t09` |
+| `Pot F` | `5/5` | `7/7` | Zero regression vs `t09` |
+| `Pot G` | `7/7` | `10/10` | Zero regression vs `t09` (`K=1` on all `7`) |
+| `Pot H` | `11/11` | `17/17` | Zero regression vs `t09` |
+| `Pot I` | `25/26` | `59/62` | Zero regression vs `t09` |
+| **`Pot J`** | **`>= 8/11`** | **`>= 16/21`** | **`Pot_J_Piece_01` `5/5` GT seams seated without manual trimming** |
+| **`def_3x` Juglet** | **`9/9`** | **`>= 10/18`** | **`4/4` `Juglet_Piece_7` edges, cluster max chamfer `<= 0.50 mm`** |
+
+### Stage 3 — Reporting, Posed Visual Render & Gate (`report08.py`, `render_potj08.py`, `check08.py`)
+Poll every submitted job ID (including child `t08-pot*`, `t08-juglet`, `jugsum`) to terminal `sacct` `COMPLETED 0:0`, verify `CORPUS-UNCHANGED` (`logs/corpus_md5_after.txt`), and fetch all deliverables into `<worktree>/artifacts/appendage-handling-08/`:
+1. `evidence/pots_e2e.tsv` (`41` lines = header + `40` pot arms; `wall_secs` verified against each child run's `logs/panel.tsv`).
+2. `evidence/potj_seams.tsv`: per-seam breakdown for `Pot_J_Piece_01`'s `5` GT edges across both `J_K3R1` and `J_K3R2` (edge pair, seated status, rotation error `deg`, translation error `mm`).
+3. `evidence/juglet_e2e.tsv` (`5` lines = header + `4` repeats).
+4. `evidence/comparison_vs_t09.tsv` (`12` lines = header + `Pot A..J` + `JUGLET`, showing `t09` best vs `t08` best, `reached_by`, and `floor_pass`).
+5. `evidence/appendage_flags_157.tsv` (`158` lines, `0` silent drops).
+6. `evidence/optout_cmp.tsv` (`158` lines, `157/157 IDENT, DIFFER 0`).
+7. `evidence/jobs.tsv` (every job ID, state `COMPLETED`, exit `0:0`) + `logs/run_status.txt` + `logs/corpus_md5_{before,after}.txt`.
+8. `renders/Pot_J_E2E_seated_with_intact_spout.png` (`>= 180 DPI`, `> 50 KB`, `20 mm` scale bars on every panel) + `evidence/renders.tsv` (`2` lines, `scale_bar_mm = 20`):
+   - `3D`, `XY`, and `XZ` `(0, 2)` views of the best assembled `Pot J` pose built from unmodified OBJ meshes (`CORP/Mesh/Pot_J_Piece_*_Mesh*.obj`) transformed by the assembler's output `*_T.txt`.
+   - Highlight `Pot_J_Piece_01` seated in place with its `48.4 mm` exterior spout visibly intact, and annotate `X/11` sherds, `Y/21` joins, and `5/5` `J01` seams.
+9. Run `check08.py` asserting all file shapes, `157/157` opt-out `DIFFER 0`, all `11` vessel floors, `5/5` `J01` seams, `CORPUS-UNCHANGED`, `COMPLETED 0:0` on every job, and PNG `> 50 KB`; visually inspect `Pot_J_E2E_seated_with_intact_spout.png` via `read_file`.
+
+---
+
+## 3. Acceptance Checklist & Mandatory Audit
+
+- [ ] Opt-out `--no-appendage-trim` / `SFS_AXES_APPENDAGE_TRIM=0` matches `t09` canonical axes `157/157` byte-for-byte (`DIFFER 0`, `evidence/optout_cmp.tsv`).
+- [ ] All `20/20` `Pot A..J` repeats pass floors (`Pot J >= 8/11` sherds, `>= 16/21` joins, `5/5` `J01` seams, zero regressions vs `t09`, `CORPUS-UNCHANGED`); `def_3x` Juglet passes (`9/9 <= 0.50 mm`, `>= 10/18` edges, `4/4` Piece 7 edges, `0/18` `SignAxisGuard`).
+- [ ] Advisory flag summary on canonical `157` pieces archived (`evidence/appendage_flags_157.tsv`, `158` lines) with `0` silent drops.
+- [ ] `renders/Pot_J_E2E_seated_with_intact_spout.png` (`>= 180 DPI`, `> 50 KB`, `20 mm` scale bars across `3D / XY / XZ`) fetched and visually inspected via `read_file` showing `Pot_J_Piece_01` seated with spout intact.
+- [ ] Every Spartan job `COMPLETED 0:0` (`logs/run_status.txt` & `evidence/jobs.tsv`), `check08.py` passes, mandatory in-DSH read-only `t08-auditor` passed, defects fixed, zero `__pycache__`/`.pyc` under `.scratch/appendage-handling/t08/`, commit with `Worker:` trailer pushed to `origin HEAD` (`Status: ready-for-review`, `End state: ready`).
+- [ ] Ticket merged into `main`, worktree removed, `intent/E3` (`Done when` #3) updated and closed by lead.
