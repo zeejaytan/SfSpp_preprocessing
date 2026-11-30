@@ -38,6 +38,31 @@ SUM_HEADER = [
 ARMS = (("baseline", False, 3.0), ("mult_3p0", True, 3.0),
         ("mult_2p5", True, 2.5))
 GT_TOL_DEG = 10.0
+JUG_GT = "/data/gpfs/projects/punim2657/Dataset/Juglet_GT"
+
+
+def juglet_pairs(directory=JUG_GT):
+    """18 undirected pairs from the 9x9 Juglet adjacency matrix."""
+    g = np.loadtxt(os.path.join(directory, "Juglet_simple_graph.txt"), dtype=int)
+    assert g.shape == (9, 9), g.shape
+    pairs = [(i, j) for i in range(9) for j in range(i + 1, 9) if g[i, j] == 1]
+    assert len(pairs) == 18, (len(pairs), pairs)
+    return pairs
+
+
+def juglet_rotations(directory=JUG_GT):
+    """R_k = T_k[:3,:3] from the nine row-major 4x4 keys."""
+    out = []
+    for k in range(1, 10):
+        t = np.loadtxt(os.path.join(directory, "Juglet_Piece_%d_T.txt" % k))
+        out.append(np.asarray(t, dtype=float).reshape(4, 4)[:3, :3])
+    return out
+
+
+def sign_axis_guard(directions, pairs):
+    """Count adjacent Juglet pairs whose rank-0 axes oppose each other."""
+    assert len(directions) == 9, len(directions)
+    return sum(1 for i, j in pairs if float(np.dot(directions[i], directions[j])) < 0.0)
 
 
 def wall_path(stem, which):
@@ -65,13 +90,22 @@ def one_stem_arm(stem, arm, trim, mult):
                    for i in range(min(3, vt.shape[1])))
         pos = vt[3:6, 0] / (tc.JUG_ROWS if tc.is_jug(stem) else 1.0)
         dmm = float(radial_axial_errors(gt[3:6], vt[0:3, 0], pos)[0])
+    if trim:
+        kept, dropped = info.n_kept, info.n_dropped
+        frac = info.frac_dropped
+        applied, floor_blocked = int(info.applied), int(info.floor_blocked)
+    else:  # baseline reports the untouched S1 and zero trim
+        kept, dropped = info.n_in, 0
+        frac = 0.0
+        applied, floor_blocked = 0, 0
+    med_mm = info.med_thick_units / (tc.JUG_ROWS if tc.is_jug(stem) else 1.0)
     row = dict(stem=stem, vessel="JUG" if tc.is_jug(stem) else tc.pot_of(stem),
                arm=arm, s0_pts=C0.shape[1], s1_in_pts=info.n_in,
-               s1_kept_pts=info.n_kept, s1_dropped_pts=info.n_dropped,
-               frac_dropped=info.frac_dropped,
-               med_thick_mm=info.med_thick_units, max_ratio=info.max_ratio,
-               p95_ratio=info.p95_ratio, applied=int(bool(trim) and info.applied),
-               floor_blocked=int(info.floor_blocked), k_axes=vt.shape[1],
+               s1_kept_pts=kept, s1_dropped_pts=dropped,
+               frac_dropped=frac,
+               med_thick_mm=med_mm, max_ratio=info.max_ratio,
+               p95_ratio=info.p95_ratio, applied=applied,
+               floor_blocked=floor_blocked, k_axes=vt.shape[1],
                gt_rank0_deg=rank0, gt_best_deg=best, d_gt_mm=dmm)
     exact = 1
     if not trim:
@@ -80,21 +114,26 @@ def one_stem_arm(stem, arm, trim, mult):
             exact = 0
         else:
             exact = int(float(np.max(np.abs(ax - vt))) < 1e-12)
-    return row, exact, int(tc.is_jug(stem) and bool(trim) and vt.shape[1] > 0 and vt[2, 0] < 0)
+    w = np.zeros(3)
+    if vt.shape[1] > 0:
+        n = float(np.linalg.norm(vt[0:3, 0]))
+        if n > 1e-12:
+            w = vt[0:3, 0] / n
+    return row, exact, (tc.is_jug(stem), w)
 
 
 def summarise(rows, exacts, signs):
     out = []
     for arm, trim, mult in ARMS:
         sub = [r for r in rows if r["arm"] == arm]
-        gt = [r for r in sub if r["gt_rank0_deg"] >= 0.0]
+        gt = [r for r in sub if r["gt_rank0_deg"] >= 0.0 and r["vessel"] != "JUG"]
         k1 = sum(1 for r in gt if r["gt_rank0_deg"] <= GT_TOL_DEG)
         k3 = sum(1 for r in gt if r["gt_best_deg"] <= GT_TOL_DEG)
         med = float(np.median([r["gt_rank0_deg"] for r in gt]))
         pj = next((r for r in sub if r["stem"] == "Pot_J_Piece_01"), None)
         pg = [r for r in gt if r["vessel"] == "G"]
-        jug = [r for r in gt if r["vessel"] == "JUG"]
-        sign_bad = sum(1 for a, bad in signs if a == arm and bad)
+        jug = [r for r in sub if r["vessel"] == "JUG"]
+        sign_bad = next((bad for a, bad in signs if a == arm), 0)
         out.append(dict(
             arm=arm, gt_141_k1=k1, gt_141_k3=k3, gt_141_med_r0_deg=med,
             potj_01_rank0_deg=pj["gt_rank0_deg"] if pj else -1.0,
@@ -118,13 +157,13 @@ def main():
     a = ap.parse_args()
     stems = tc.stems()
     tasks = [(s, arm, tr, m) for s in stems for arm, tr, m in ARMS]
-    rows, exacts, signs, errors, mismatch = [], [], [], [], []
+    rows, exacts, jug_vectors, errors, mismatch = [], [], [], [], []
     with ProcessPoolExecutor(max_workers=a.jobs) as pool:
         fut = {pool.submit(one_stem_arm, *t): t for t in tasks}
         for n, f in enumerate(as_completed(fut), 1):
             t = fut[f]
             try:
-                row, exact, sb = f.result()
+                row, exact, jug = f.result()
             except Exception as exc:  # keep the ticket honest
                 errors.append("%s %s: %s" % (t[0], t[1], exc))
                 continue
@@ -133,11 +172,24 @@ def main():
                 mismatch.append(t[0])
             if not t[2]:
                 exacts.append(exact)
-            signs.append((t[1], sb))
+            jug_vectors.append((t[1], t[0], jug[0], jug[1]))
             if n % 50 == 0:
                 print("calibrated %d/%d" % (n, len(tasks)), flush=True)
-    rows.sort(key=lambda r: ([x[0] for x in ARMS].index(r["arm"]),
-                             stems.index(r["stem"])))
+    rows.sort(key=lambda r: (r["arm"], r["stem"]))
+    pairs, rotations = juglet_pairs(), juglet_rotations()
+    sign_bad = {}
+    for arm, _, _ in ARMS:
+        ws = []
+        for stem in stems:
+            if not tc.is_jug(stem):
+                continue
+            hit = next((v for a, s, is_jug, v in jug_vectors
+                        if a == arm and s == stem and is_jug), None)
+            if hit is not None:
+                ws.append(rotations[tc.piece_no(stem) - 1] @ hit)
+        assert len(ws) == 9, (arm, len(ws))
+        sign_bad[arm] = sign_axis_guard(ws, pairs)
+    signs = [(arm, sign_bad[arm]) for arm, _, _ in ARMS]
     tc.write_tsv(a.out, CAL_HEADER, [[r[k] for k in CAL_HEADER] for r in rows])
     summary = summarise(rows, exacts, signs)
     tc.write_tsv(a.summary, SUM_HEADER, [[r[k] for k in SUM_HEADER] for r in summary])
@@ -149,6 +201,9 @@ def main():
         print(json.dumps(s, sort_keys=True), flush=True)
     print("errors=%d exact=%d/%d" % (len(errors), sum(exacts), len(exacts)),
           flush=True)
+    if errors or mismatch:
+        print("FAIL: errors=%d mismatch=%s" % (len(errors), mismatch), flush=True)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

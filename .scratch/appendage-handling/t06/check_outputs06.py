@@ -22,21 +22,28 @@ def main():
                  "med_thick_mm", "max_ratio", "p95_ratio", "applied",
                  "floor_blocked", "k_axes", "gt_rank0_deg", "gt_best_deg",
                  "d_gt_mm"], h
-    arms = ("baseline", "mult_3p0", "mult_2p5")
-    assert [x["arm"] for x in r] == [a for a in arms for _ in range(157)], "arm-then-stem sort"
-    assert [x["stem"] for x in r[:157]] == sorted(x["stem"] for x in r[:157]), "stem sort"
+    arms = ("baseline", "mult_2p5", "mult_3p0")
+    keys = [(x["arm"], x["stem"]) for x in r]
+    assert keys == sorted(keys), "lexicographic (arm, stem) sort"
+    counts = {a: sum(1 for x in r if x["arm"] == a) for a in arms}
+    assert counts == {a: 157 for a in arms}, counts
     for x in r:
         for k in ("frac_dropped", "med_thick_mm", "max_ratio", "p95_ratio",
                   "gt_rank0_deg", "gt_best_deg", "d_gt_mm"):
             v = float(x[k])
             assert math.isfinite(v), (x["stem"], x["arm"], k, v)
             assert v >= -1.0, (x["stem"], x["arm"], k, v)
+        assert int(x["s1_in_pts"]) == int(x["s1_kept_pts"]) + int(x["s1_dropped_pts"]), x
     sh, sr = rows("evidence/arm_summary.tsv")
     assert len(sr) == 3, len(sr)
     assert sh == ["arm", "gt_141_k1", "gt_141_k3", "gt_141_med_r0_deg",
                   "potj_01_rank0_deg", "potj_01_best_deg", "potg_k1_pass",
                   "juglet_k1", "juglet_k3", "juglet_sign_guard",
                   "sherds_trimmed_gt1pct", "baseline_exact_match"], sh
+    assert [x["arm"] for x in sr] == ["baseline", "mult_3p0", "mult_2p5"], sr
+    base = next(x for x in sr if x["arm"] == "baseline")
+    assert base["sherds_trimmed_gt1pct"] == "0", base
+    assert base["baseline_exact_match"] == "1", base
     with open("evidence/renders.tsv") as fh:
         lines = [ln.rstrip("\n").split("\t") for ln in fh if ln.strip()]
     assert len(lines) == 3, len(lines)

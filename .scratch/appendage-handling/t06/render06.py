@@ -52,7 +52,9 @@ def scale_bar(ax):
 
 def gallery(outdir, cal_rows):
     by = {(r["stem"], r["arm"]): r for r in cal_rows}
-    stems = sorted({r["stem"] for r in cal_rows if float(r["frac_dropped"]) > 0.01})
+    stems = sorted({r["stem"] for r in cal_rows
+                    if r["arm"] in ("mult_3p0", "mult_2p5")
+                    and float(r["frac_dropped"]) > 0.01})
     assert stems, "no sherd exceeded the 1% trim floor"
     ncol, cols = 3, 6
     nrows = int(math.ceil(float(len(stems)) / ncol))
@@ -104,12 +106,25 @@ def detail(outdir):
                 (S1[0:3, keep].T / native, C_KEEP, 0.6),
                 (S1[0:3, ~keep].T / native, C_DROP, 1.3)]
         gt = tc.gt_axis(stem)
-        ang = {}
+        ang, axes = {}, {}
         for label, tr in (("before", False), ("after", True)):
             vt = run_potsac_union(C0, S1, seeds=range(10), step=10,
                                   max_candidates=6, normalized=True, tri_select=True,
                                   appendage_trim=tr, appendage_mult=3.0)
             ang[label] = tc.line_angle_deg(vt[0:3, 0], gt[0:3])
+            axes[label] = vt[:, 0].copy()
+
+        def segment(vt):
+            v = np.asarray(vt, dtype=float).reshape(-1)
+            w = v[0:3] / np.linalg.norm(v[0:3])
+            p0 = v[3:6] / native
+            ts = [np.dot(p[:, :3] - p0, w) for p, _, _ in data if len(p)]
+            assert ts, "no points to span the rank-0 line"
+            lo = min(float(np.min(t)) for t in ts)
+            hi = max(float(np.max(t)) for t in ts)
+            return p0 + lo * w, p0 + hi * w
+
+        seg = {label: segment(vt) for label, vt in axes.items()}
         for j, view in enumerate(("3D", "XY", "XZ")):
             if view == "3D":
                 ax = fig.add_subplot(2, 3, 3 * i + j + 1, projection="3d")
@@ -121,12 +136,22 @@ def detail(outdir):
                 bx = x0 + 0.05 * (x1 - x0); by = y0 + 0.05 * (y1 - y0); bz = z0 + 0.05 * (z1 - z0)
                 ax.plot([bx, bx + 20.0], [by, by], [bz, bz], color="black", lw=2.2)
                 ax.text(bx + 10.0, by, bz + 0.03 * (z1 - z0), "20 mm", fontsize=7)
+                for label, col, ls in (("before", "#9467bd", "--"),
+                                       ("after", "#8c564b", "-.")):
+                    a, b = seg[label]
+                    ax.plot([a[0], b[0]], [a[1], b[1]], [a[2], b[2]],
+                            color=col, ls=ls, lw=2.2)
             else:
                 ax = fig.add_subplot(2, 3, 3 * i + j + 1)
-                k = 1 if view == "XY" else 2
+                cols = (0, 1) if view == "XY" else (0, 2)
                 for pts, col, s in data:
-                    ax.scatter(pts[:, k - 1], pts[:, k], s=s, c=col, linewidths=0, rasterized=True)
-                Q = np.vstack([p[0][:, [k - 1, k]] for p in data])
+                    ax.scatter(pts[:, cols[0]], pts[:, cols[1]], s=s, c=col, linewidths=0, rasterized=True)
+                Q = np.vstack([p[0][:, cols] for p in data])
+                for label, col, ls in (("before", "#9467bd", "--"),
+                                       ("after", "#8c564b", "-.")):
+                    a, b = seg[label]
+                    ax.plot([a[cols[0]], b[cols[0]]], [a[cols[1]], b[cols[1]]],
+                            color=col, ls=ls, lw=2.2)
                 ax.set_xlim(Q[:, 0].min(), Q[:, 0].max())
                 ax.set_ylim(Q[:, 1].min(), Q[:, 1].max())
                 ax.set_aspect("equal", adjustable="box")
@@ -134,6 +159,9 @@ def detail(outdir):
                 ax.set_title("%s %s | rank0 %.2f -> %.2f deg" % (
                     stem, view, ang["before"], ang["after"]), fontsize=9)
     fig.suptitle("Ticket 06: kept vs trimmed outer wall at 3.0x; before/after rank-0 angle to the geometric-truth axis; 20 mm bar; blue S0, teal kept, orange-red trimmed", fontsize=12)
+    handles = [plt.Line2D([], [], color="#9467bd", ls="--", lw=2.2, label="before rank0"),
+               plt.Line2D([], [], color="#8c564b", ls="-.", lw=2.2, label="after rank0")]
+    fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=9, frameon=False)
     p = os.path.join(outdir, DETAIL)
     fig.savefig(p, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
@@ -146,7 +174,9 @@ def main():
     cal = rows("evidence/trim_cal_157.tsv")
     p1 = gallery(outdir, cal)
     p2 = detail(outdir)
-    n = len({r["stem"] for r in cal if float(r["frac_dropped"]) > 0.01})
+    n = len({r["stem"] for r in cal
+             if r["arm"] in ("mult_3p0", "mult_2p5")
+             and float(r["frac_dropped"]) > 0.01})
     with open("evidence/renders.tsv", "w") as fh:
         fh.write("view\tpath\tnote\n")
         fh.write("gallery\t%s\t%d sherds trimmed >1%%, 3.0x vs 2.5x\n" % (p1, n))
