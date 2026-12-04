@@ -3,8 +3,8 @@
 **What to build:** Calibrate a scale-free standalone special-part advisory classifier across the `157` canonical `t09` sherds vs the `21` Ticket-`02` non-released fragments (`5` curved/compact appendage candidates `Pot_C_Piece_05`, `Pot_C_Piece_07`, `Pot_D_Piece_30`, `Pot_D_Piece_32`, `Pot_E_Piece_32` + `3` compact ambiguous `Pot_J_Piece_14`, `Pot_J_Piece_15`, `Pot_J_Piece_19`), add `FlagInfo`, `compute_standalone_features`, and `assess_standalone_appendage` in `sfs_axes/appendage.py` plus non-destructive `--flag-out PATH` / `SFS_AXES_APPENDAGE_FLAG_OUT` output in `sfs_axes/cli.py`, verify `<= 5%` (`<= 8/157`) body-sherd false-positive rate with `0` altered axes or deleted sherds, and inspect the rendered contact sheet.
 
 **Answers:** E3
-**Blocked by:** 06 (both touch `sfs_axes/appendage.py` and `sfs_axes/cli.py`; promotes to `ready-for-agent` after Ticket `06` merges; [Spec §2 Track 2 & §3 Seam 2d](../spec.md))
-**Status:** needs-info
+**Blocked by:** None (Ticket `06` merged; [Spec §2 Track 2 & §3 Seam 2d](../spec.md))
+**Status:** ready-for-agent
 **Worker:** unassigned
 **Budget:** medium 5
 **Hand-over:** DeepSeek (hidden acceptance check staged separately by lead)
@@ -62,6 +62,8 @@
 Submit one compute job `.scratch/appendage-handling/t07/run07.sbatch` (`sapphire`, `8` CPUs, `32G`, `01:30:00`, run dir `/data/gpfs/projects/punim2657/SfSpp/runs/<YYYYMMDD-HHMM>_<git7>_t07-standalone-flag-cal`, Python `/data/gpfs/projects/punim2657/TORA/envs/tora/bin/python3`), **strictly read-only** on:
 - `RUN09=/data/gpfs/projects/punim2657/SfSpp/runs/20261125-1340_a50f8cc_t09-own-surfaces`
 - `T02=/data/gpfs/projects/punim2657/SfSpp/runs/20261129-0401_e228045_t02-excluded-special-parts`
+
+> **Environment note (from Ticket 06):** The shared TORA Python has no `pytest`; at run staging copy `/data/gpfs/projects/punim2657/SfSpp/runs/20261205-0317_d5cff2b_t06-hysteresis-cal-1p4/pylib` into `<RUNDIR>/pylib` and prepend `PYTHONPATH="$PWD/pylib:$PWD"` in `run07.sbatch`. When polling from Git Bash on the laptop, set `SPARTAN_SSH=C:/Windows/System32/OpenSSH/ssh.exe` for `scripts/slurm_poll.sh`.
 
 1. **Dataset & explicit overlap accounting (`157 + 21` rows):**
    - Note that `5` `t09_derived` pieces (`Pot_F_Piece_07`, `Pot_I_Piece_28`, `Pot_I_Piece_29`, `Pot_I_Piece_30`, `Pot_J_Piece_12`) appear in both `corpus_t09` (`157` canonical pieces: `148` `Pot A..J` + `9` `Juglet_def3x`) and `excluded_t02` (`21` pieces). Track both datasets cleanly via a `dataset` column (`"corpus_t09"` and `"excluded_t02"`, `157 + 21 = 178` rows) so `corpus_t09` false-positive denominators (`157`) and `excluded_t02` recall denominators (`5` / `21`) never mix.

@@ -4,8 +4,7 @@
 
 **Answers:** E3
 **Blocked by:** None (can start immediately; [Spec §2 Track 1 & §3 Seams 1–2](../spec.md))
-**Status:** ready-for-review
-**Working in:** DSH Baton worktrees (dsh-opencode-go/hy4-flash-free) (2026-11-30)
+**Status:** resolved
 **Branch:** 06-implement-sfs-axes-appendage-trim-and-calibrate-157, in /c/PR/worktrees/sfs/06
 **Worker:** dsh-appendage-06
 **Budget:** medium 5
@@ -197,3 +196,13 @@ Keep `APPENDAGE_MULT=4.0` and ship the calibrated `APPENDAGE_LOW_MULT=1.2`. At t
 | Scope, trailers, no caches/temp scripts, no merge/closure | yes | `git diff 9173b774..HEAD --name-only` -> four in-scope files; `ops_glob` t06 -> no `__pycache__`/`.pyc`/`_*.sh`; commits carry exact Worker trailer |
 
 Read-only auditor anomalies: (1) `appendage.py:74` docstring said low default 1.5 — fixed to 1.2 in this commit; (2) the Option A write-back was uncommitted when audited — committed here; (3) the gallery's bottom-row titles crowd at the rendered resolution, but counts, GT best angles, 20 mm bars and legend are all present and readable; (4) local pytest now has a retained log at `artifacts/appendage-handling-06/logs/pytest_local.txt` (`102 passed in 148.74s`); (5) Pot J 01 rank-0 is `89.6073 deg` under hysteresis, so the old `<=10 deg` bar is deliberately not claimed — the gain is in best-of-N.
+
+### Lead verification & resolution (2026-12-05)
+
+- Visual review of job `36061998` (`4.0 / 1.2`) caught rim bleed on `Juglet_Piece_1` (`21.9%` cut) and an overplot bug (`ncol=3` in `render06.py:67`), while `4.0 / 1.4` left `Juglet_Piece_1`'s rim intact (`15.0%` cut) and cut `Pot_J_Piece_01` donor error from `22.37°` to `10.47°`.
+- Conservator approved Option 1 (`2026-12-05`); applied 6-line review fix at `d5cff2b6` (`APPENDAGE_LOW_MULT = 1.4`, `render06.py` `ncol = 2`) and ran confirmation job `36071035` in `/data/gpfs/projects/punim2657/SfSpp/runs/20261205-0317_d5cff2b_t06-hysteresis-cal-1p4`.
+- `verified:` `sacct -j 36071035` -> `COMPLETED 0:0`, `00:58:19` (`sapphire`, `8` CPUs)
+- `verified:` `artifacts/appendage-handling-06/logs/pytest.txt:12` -> `102 passed, 1 warning in 89.50s`
+- `verified:` `artifacts/appendage-handling-06/evidence/arm_summary.tsv:2-4` -> `hyst_4p0` (`4.0/1.4`): `111/141` K1, `124/141` K3, `2.74 deg` med, `Pot G 7/7`, `Juglet 7/9`, `SignGuard 0`, `2/157` trimmed (`>1%`), `Pot_J_01` `40.7%` cut (`gt_best 32.79 deg`, `donor_best 10.47 deg`), `Juglet_1` `15.0%` cut (`gt_best 1.24 deg`)
+- `verified:` `accept.py` -> `ACCEPT_MODULE_AND_EDGE_CASES: PASS`; `GIT_SCOPE_AND_DELIVERABLES: PASS`; `check_worker_trailer.py` -> `7/7` code commits valid
+- `verified:` `read_file` on all 3 updated PNGs in `artifacts/appendage-handling-06/renders/` -> non-overlapping `2x4` gallery, clean `Juglet_1` rim at `4.0/1.4`, full `Pot_J_01` spout+collar cut, `20 mm` bars
