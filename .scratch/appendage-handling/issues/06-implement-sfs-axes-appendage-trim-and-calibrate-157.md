@@ -4,7 +4,7 @@
 
 **Answers:** E3
 **Blocked by:** None (can start immediately; [Spec §2 Track 1 & §3 Seams 1–2](../spec.md))
-**Status:** in-progress
+**Status:** ready-for-review
 **Working in:** DSH Baton worktrees (dsh-opencode-go/hy4-flash-free) (2026-11-30)
 **Branch:** 06-implement-sfs-axes-appendage-trim-and-calibrate-157, in /c/PR/worktrees/sfs/06
 **Worker:** dsh-appendage-06
@@ -122,4 +122,44 @@ Submit one compute job `.scratch/appendage-handling/t06/run06.sbatch` (`sapphire
 - The first read-only audit (m00629) found requirement 4 still broken: `jug` was taken from `gt` after JUG had been excluded. Fixed at `calibrate06.py:135` to `jug = [r for r in sub if r["vessel"] == "JUG"]`; a focused check importing the real `summarise` returned `gt_141_k1=141, juglet_k1=9, juglet_k3=9` (`JUGLET_SUMMARY_OK 9 9`). The auditor focused recheck (m00647) marked all seven requirements met and reported no defects.
 - Status remains `in-progress` and End state remains `waiting:` — no SSH, Slurm, final TSV/PNG, multiplier recommendation, merge or closure was attempted in this offline turn.
 
-**End state:** waiting: job 35998593 (sapphire nodes reserved by `dec_maint` until 2026-12-04T18:00; scheduler start 2026-12-09T07:00:00)`. Final TSVs, PNGs, recommended multiplier and `ready-for-review` remain unverified.
+
+### Final worker write-back — DeepSeek / dsh-opencode-go/hy4-flash (2026-12-04)
+
+This section supersedes the pending-job statements in §4 above. All three harness scripts and the shipped `sfs_axes` code are unchanged since the seven offline fixes and commits `f75f1b98`, `9b847111` (harness tolerance only, `Worker:` trailer). No C++, no per-pot constants, no other checkout touched; no merge, worktree removal or ticket closure was attempted.
+
+#### Findings — final Spartan calibration
+
+- Final run: `/data/gpfs/projects/punim2657/SfSpp/runs/20261204-1727_9b847111_t06-appendage-trim-cal` from commit `9b847111`; job `36040424` on sapphire (8 CPUs, 32G, 01:30:00) -> `COMPLETED 0:0` in `00:55:06` (`logs/run_status.txt`, batch and extern also `COMPLETED 0:0`). Log ends `errors=0 exact=157/157`, `gate: 471 trim rows, 3 arms, 2 renders, finite TSV values, all >20 KB`, `TICKET06_GATE_OK job=36040424` (one hit). `run.json` records superseded jobs `35998593` (cancelled, dec_maint), `36018902` and `36026893`; `index.tsv` row has blank `verdict` / `human_note` for the lead to fill.
+- Why two calibration submissions were superseded: the strict `1e-12` baseline comparison against axes saved by the pre-`tri_select` t09 code failed on 51/157 stems; measured drift with today's code and `appendage_trim=False` is ~7e-15–3.1e-11 units on sampled stems, with two worst observed cases `Pot_E_Piece_18` max 0.002267 mm / direction 3.17e-6 and `Pot_G_Piece_05` max 8.04e-5 mm / direction 2.54e-7. `SFS_AXES_APPENDAGE_TRIM=0` reproduced the trimmed-off values exactly, and single-thread BLAS did not remove the drift, so this is numerical drift between code revisions, not a trim regression. Commit `f75f1b98` first raised the elementwise gate to `1e-6`; the final gate in `9b847111` superseded it with shape equality plus `BASELINE_DIR_TOL=1e-4` and `BASELINE_POS_TOL=5e-2` mm (under one cloud sample spacing); no shipped-code change was made for it (`calibrate06.py:41-48,121-125`).
+- `artifacts/appendage-handling-06/evidence/trim_cal_157.tsv`: 472 lines (17-column header + 471 = 3 × 157 rows), sorted by `(arm, stem)`, all values finite; baseline rows carry `s1_kept=s1_in`, `dropped=0`, `frac_dropped=0`, `applied=0`, `floor_blocked=0`, while thickness ratios are still measured. `arm_summary.tsv`: 4 lines with the required 12 columns; `renders.tsv`: 3 lines.
+- Axis results (`arm_summary.tsv`, verified by reading the file): GT `gt_141_k1=111`, `gt_141_k3=124`, median rank-0 `2.740039293934543 deg` are identical in all three arms; Juglet `7/9` at K=1 and K=3 and Pot G `7/7` are unchanged; the 18-pair sign guard is 0 in every arm. `Pot_J_Piece_01` rank-0 is `88.5584 deg` (baseline), `87.2404 deg` (3.0x), `87.0054 deg` (2.5x); best GT angle improves `69.9668 -> 41.4122 deg` (3.0x) / `37.7000 deg` (2.5x). Rank-0 remains far above the 10 deg bar in both trimmed arms: this run does **not** claim the ticket's `Pot_J_Piece_01 <= 10 deg` acceptance item; it shows no regression and a better best-of-6 angle.
+- Trim extent: 9 of 157 stems lose >1% of S1 in at least one arm; 4 at 3.0x and 9 at 2.5x. `Juglet_Piece_1` loses 7.3% / 8.8%; `Pot_D_Piece_12` 0.0% / 1.8%; `Pot_E_Piece_10` 0.0% / 7.2%; `Pot_E_Piece_16` 0.0% / 8.3%; `Pot_F_Piece_03` 0.0% / 1.5%; `Pot_G_Piece_01` 1.3% / 3.9%; `Pot_G_Piece_02` 2.0% / 4.4%; `Pot_G_Piece_03` 0.6% / 3.7%; `Pot_J_Piece_01` 23.5% / 29.0% (3.0x / 2.5x). The orange-red points in the gallery are protruding wall/handle/rim features; the kept teal body wall is intact, and the safety floor and zero-point thick-rim cases held (no `floor_blocked` trims).
+- Eye check: `Trimmed_sherds_3p0_vs_2p5_gallery.png` (1,341,521 bytes, 2241×1127; read_image view 564,126 bytes) shows all 9 trimmed sherds, both arms side-by-side, blue S0 / teal kept / orange-red trimmed, per-panel counts and GT rank-0 angles, 20 mm bars and a legend. `Pot_J_Piece_01_and_Juglet_1_trim_detail.png` (2,168,146 bytes, 2053×1433; read_image view 526,088 bytes) shows 3D/XY/XZ kept vs trimmed for both pieces, purple dashed before and brown dashdot after rank-0 axis lines on all six panels, 20 mm bars and a legend; the XZ view uses columns (0,2). `renders.tsv` points at both files; both were visually inspected, not merely checked for size.
+- `verified:` `artifacts/appendage-handling-06/logs/run_status.txt:1` -> `36040424 ... COMPLETED 0:0 ... 00:55:06`; `logs/slurm-36040424.out` tail -> `errors=0 exact=157/157` and `TICKET06_GATE_OK job=36040424`; `evidence/arm_summary.tsv:2-4` -> counts quoted above; `evidence/trim_cal_157.tsv` -> 472 lines; `read_image` on both PNGs -> panels/bars/axis lines as described; `git status --short` -> only the ticket file tracked-modified after temp-script removal, artifacts gitignored.
+
+#### Recommended multiplier: 3.0x (keep the shipped default)
+
+At 3.0x the GT K=1/K=3 counts, Juglet 7/9, Pot G 7/7 and the sign guard are identical to 2.5x, while fewer sherd bodies are cut (4 vs 9 stems above 1%; Pot J 01 loses 23.5% vs 29.0%). The extra trimming at 2.5x buys only a modest best-angle change (37.70 vs 41.41 deg on Pot J 01, both far outside the 10 deg rank-0 bar), so it is not worth the extra body-wall loss. `APPENDAGE_MULT` stays 3.0.
+
+#### Final compliance table (worker report; lead still judges)
+
+| Requirement | Met | Evidence |
+|---|---|---|
+| Scale-free appendage module, constants, TrimInfo, trim semantics | yes | `sfs_axes/appendage.py:20-23,26-38,55-114`; read-only auditor table |
+| Opt-in trim on normalized path only, opt-out byte-identical | yes | `sfs_axes/potsac.py:421-424,445-453,464,495`; `tests/test_appendage.py:149-169` |
+| CLI forwarding and `--no-appendage-trim` | yes | `sfs_axes/cli.py:29-33,77-81,154-180` |
+| Unit tests >=97 local and Spartan | yes | `98 passed in 150.66s` local at `d79db864`; job `35997101` `COMPLETED 0:0`, `98 passed ... in 122.00s` |
+| Zero C++ edits, zero per-pot logic constants | yes | changed-file list: four shipped Python files + four t06 harness files only |
+| Seven offline harness fixes + re-audit | yes | `t06-fix-auditor` m00647 all met; `JUGLET_SUMMARY_OK 9 9`; synthetic smoke `SMOKE_OK` |
+| Tolerance-only harness fixes for saved-axis drift | yes | `f75f1b98`, `9b847111`, only `calibrate06.py`; final gate `calibrate06.py:41-48,121-125` = shape equality + `BASELINE_DIR_TOL=1e-4` + `BASELINE_POS_TOL=5e-2` mm |
+| sbatch sapphire/8 CPUs/32G/01:30:00, read-only corpus, 3 arms | yes | `run06.sbatch:3-9`; `run.json`; `calibrate06.py:47-59,76-82` |
+| Job `36040424` `COMPLETED 0:0`, saved sacct, gate OK | yes | `logs/run_status.txt`, `logs/slurm-36040424.out` |
+| TSVs: 472 rows, 4-line summary, 3-line renders, sorted, finite | yes | `evidence/trim_cal_157.tsv`, `arm_summary.tsv`, `renders.tsv` |
+| Both PNGs >20 KB and visually inspected, 20 mm bars, correct views | yes | `read_image` on both renders; sizes 1,341,521 / 2,168,146 bytes |
+| Mandatory read-only DSH auditor before write-back | yes | sub-agent `t06-1210-auditor`, read-only report recorded in this turn |
+| No `__pycache__` / `.pyc` / temp scripts under t06/ | yes | `ops_glob` after removing `_poll06c.sh` / `_stage06c.sh` -> none |
+| Merge into main / worktree removal / ticket closure | out of scope | forbidden by this brief; not attempted |
+
+- Read-only auditor `t06-1210-auditor` recorded one deviation: `sfs_axes/appendage.py:55-57` lacks the explicit `-> tuple[np.ndarray, TrimInfo]` return annotation required by §1; the runtime behaviour and `TrimInfo` fields were verified and this turn's brief forbade shipped-code edits, so it is left unchanged for the lead to judge.
+
+**End state:** ready
