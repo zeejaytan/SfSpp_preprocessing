@@ -4,7 +4,7 @@
 
 **Answers:** E3
 **Blocked by:** None (Ticket `06` merged; [Spec §2 Track 2 & §3 Seam 2d](../spec.md))
-**Status:** in-progress
+**Status:** ready-for-review
 **Working in:** chat on Thinkbook16 (2026-12-05)
 **Branch:** 07-calibrate-and-add-standalone-appendage-flag, in /c/PR/worktrees/sfs/07
 **Worker:** dsh-appendage-07
@@ -97,4 +97,31 @@ Submit one compute job `.scratch/appendage-handling/t07/run07.sbatch` (`sapphire
 - [ ] Spartan job completes `COMPLETED 0:0` (`logs/run_status.txt`), covering all `157 + 21` pieces (`evidence/flag_cal_178.tsv`, `179` lines; `evidence/flag_summary.tsv`, `3` lines), achieving `<= 5.0%` (`<= 8/157`) `corpus_t09` FPR and `>= 3/5` `primary_5` recall.
 - [ ] `renders/Standalone_flagged_contact_sheet.png` (`20 mm` scale bars) fetched and visually inspected via `read_file`.
 - [ ] Mandatory in-DSH read-only `t07-auditor` completed, defects fixed, ticket updated with Findings + compliance table + `Status: ready-for-review` + `End state: ready`, committed with `Worker:` trailer, zero `__pycache__`/`.pyc` under `.scratch/appendage-handling/t07/`, pushed to `origin HEAD`.
-- [ ] Code ticket merged into `main` and pushed, no job still running from it, worktree removed, branch deleted locally and on GitHub.
+- [ ] Code ticket merged into `main` and pushed, no job still running from it, worktree removed, branch deleted locally and on GitHub. (Post-review lead action; explicitly not done by this worker - user instruction forbids merge/worktree removal.)
+
+---
+
+## 4. Worker write-back (2026-12-05, DeepSeek hy4-flash)
+
+**Findings**
+
+- Stage A (job 36072944, COMPLETED 0:0) computed 178 scale-free feature rows (157 corpus_t09 + 21 excluded_t02, 5 stems overlap accounted in both). Per-feature AUC (primary_5 vs corpus): med_norm_res 0.9363, l3_over_l2 0.7949, thick_over_l2 0.7885, l2_over_l1 0.7159, arm_spread_deg 0.4293, wrap_deg 0.2318. The 45,360-rule grid produced winners=0 because its compound rule could not express the residual-only gate; initial shipped thresholds gave 16/157 FPR and 1/5 recall.
+- Froze the simple dimensionless gate med_norm_res >= 0.052 (0/157 body FPR, 3/5 primary recall, 1/3 ambiguous flagged). Ratios remain in the feature table and now only add reasons to an already-flagged piece. No per-pot, per-piece or millimetre constant and no C++ change.
+- Stage B (job 36073502, COMPLETED 0:0): 107 tests passed on Spartan; 179-line flag_cal_178.tsv, 3-line flag_summary.tsv, 2-line renders.tsv. Flagged excluded pieces: Pot_C_Piece_05, Pot_C_Piece_07, Pot_D_Piece_30 (reason poor_normal_fit) and Pot_J_Piece_14 (poor_normal_fit,weak_wall_support,axis_disagreement); missed primary_5: Pot_D_Piece_32, Pot_E_Piece_32. Corpus FPR 0/157 (0.0000%), primary recall 3/5. Contact sheet inspected: 6 pieces x 2 panels, 20 mm bar per panel, S0 blue / S1 orange / purple rank-0 axis, titles match TSV.
+- Mandatory read-only t07-auditor ran and reported one minor defect: five gitignored/untracked .pyc files under t07/__pycache__/. After check_scratch_writer.py cleared, all five (apply07, cal07_common, calibrate07, check_outputs07, render07 cp313) and the now-empty directory were removed; a fresh glob returned zero __pycache__/.pyc. Auditor found no other defect.
+- Per user instruction, no merge to main, no worktree removal and no branch deletion were performed; those remain post-review lead actions. Both jobs are terminal.
+
+**Compliance table**
+
+| Requirement | Met | Evidence |
+|---|---|---|
+| FlagInfo / features / assess / non-destructive flag-out and env; no per-pot or mm constants | yes | sfs_axes/appendage.py:27,33-38,176-190,197-275,278-326; sfs_axes/cli.py:34,91,93-120,194-197,220; git diff f848b565..HEAD: no C++ edits; local imports at appendage.py:235-238 |
+| Locally and on Spartan pytest 107 passed; bit-for-bit axis parity; 3x invariance | yes | local python -m pytest tests -q -> 107 passed; artifacts/appendage-handling-07/logs/pytest.txt:12 -> 107 passed; tests/test_appendage.py:306,324,336-351,354-380,383 |
+| Jobs COMPLETED 0:0; 179 + 3 rows; 157/21 split; FPR <= 8/157; recall >= 3/5 | yes | artifacts/appendage-handling-07/logs/run_status.txt:1-3; sacct 36072944 and 36073502 COMPLETED 0:0; evidence/flag_cal_178.tsv (179 lines); evidence/flag_summary.tsv:2-3 |
+| Contact sheet >=150 DPI, >20 KB, 20 mm bars, visually inspected | yes | artifacts/appendage-handling-07/renders/Standalone_flagged_contact_sheet.png (2117x4330, 159.99 DPI, 1,983,759 B); evidence/renders.tsv:2; read_image inspection |
+| Read-only t07-auditor done, defect fixed, ticket written back, Worker trailer, zero pycache, pushed | yes | auditor report (no other defect); pycache glob empty; git log code commits 4824447 and bcea59c carry exact Worker trailer; LOCAL=REMOTE=bcea59c on 07-calibrate-and-add-standalone-appendage-flag |
+| Merge to main / worktree removal | not done (post-review, user forbids in this ticket) | both jobs terminal; origin/main unchanged at 26cc1de |
+
+Status: ready-for-review
+End state: ready
+
