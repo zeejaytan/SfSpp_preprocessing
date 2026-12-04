@@ -22,7 +22,8 @@ from scipy.spatial import cKDTree
 # Environment toggles and constants (spec section 1 / ticket :20-22).
 APPENDAGE_TRIM = os.environ.get("SFS_AXES_APPENDAGE_TRIM", "1") not in ("", "0")
 APPENDAGE_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_MULT", "4.0"))
-APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.5"))
+APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.2"))
+# Calibrated by the 2026-12-04 two-piece 4.0x sweep (42.4% cut on the largest spout sherd).
 MIN_KEEP_FRAC = 0.40
 MIN_KEEP_PTS = 200
 
