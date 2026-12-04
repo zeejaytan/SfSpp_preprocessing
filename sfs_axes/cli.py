@@ -29,7 +29,8 @@ from .potsac import UNION_MAX, UNION_SEEDS, adaptive_step, run_potsac, run_potsa
 def extract_piece(surfaces_dir, out_dir, pot_id="A", frag_id=1, seed=0,
                   step=10, adaptive=False, truncate=False, verbose=False,
                   paper_chain=True, union_seeds=None, max_candidates=None,
-                  line_rule=None, base_orient=None, tri_select=None):
+                  line_rule=None, base_orient=None, tri_select=None,
+                  appendage_trim=None):
     """Run the full chain for one piece; write its assembly-layout axis file.
 
     Default (tickets 306 + 307): both walls whole, and the paper's candidate
@@ -56,6 +57,9 @@ def extract_piece(surfaces_dir, out_dir, pot_id="A", frag_id=1, seed=0,
     normal-consistent thickness arm and the shipped selector -- at 10 deg, at most
     three lines, and points the merged set base -> rim once. False runs the
     shipped axes335 selector alone, byte-for-byte.
+    appendage_trim: forwarded to run_potsac_union; False disables the
+    in-memory outer-wall appendage trim on the normalized path and reproduces
+    pre-change axes byte-for-byte.
     """
     t0 = time.time()
     C0, C1 = read_surfaces(surfaces_dir, pot_id, frag_id,
@@ -73,7 +77,8 @@ def extract_piece(surfaces_dir, out_dir, pot_id="A", frag_id=1, seed=0,
         vt = run_potsac_union(C0, C1, seeds=union_seeds, step=step,
                               max_candidates=max_candidates, verbose=verbose,
                               line_rule=line_rule, base_orient=base_orient,
-                              tri_select=tri_select)
+                              tri_select=tri_select,
+                              appendage_trim=appendage_trim)
         mode = "union"
         if vt.shape[1] < 1:
             raise RuntimeError("piece %02d: no axis found" % frag_id)
@@ -146,6 +151,11 @@ def main(argv=None):
                          "normal/thickness/shipped selector (ticket 03; same as "
                          "SFS_AXES_TRI_SELECT=0). The switch off reproduces "
                          "axes335 byte-for-byte.")
+    ap.add_argument("--no-appendage-trim", action="store_true",
+                    help="disable the in-memory outer-wall appendage trim on "
+                         "the normalized union path (same as "
+                         "SFS_AXES_APPENDAGE_TRIM=0); reproduces axes "
+                         "byte-for-byte")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
     if "-" in args.pieces:
@@ -166,7 +176,8 @@ def main(argv=None):
                       max_candidates=args.max_candidates,
                       line_rule=False if args.no_line_rule else None,
                       base_orient=False if args.no_base_orient else None,
-                      tri_select=False if args.no_tri_select else None)
+                      tri_select=False if args.no_tri_select else None,
+                      appendage_trim=False if args.no_appendage_trim else None)
 
 
 if __name__ == "__main__":
