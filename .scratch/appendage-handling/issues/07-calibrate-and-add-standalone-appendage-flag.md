@@ -4,8 +4,10 @@
 
 **Answers:** E3
 **Blocked by:** None (Ticket `06` merged; [Spec §2 Track 2 & §3 Seam 2d](../spec.md))
-**Status:** ready-for-agent
-**Worker:** unassigned
+**Status:** in-progress
+**Working in:** chat on Thinkbook16 (2026-12-05)
+**Branch:** 07-calibrate-and-add-standalone-appendage-flag, in /c/PR/worktrees/sfs/07
+**Worker:** dsh-appendage-07
 **Budget:** medium 5
 **Hand-over:** DeepSeek (hidden acceptance check staged separately by lead)
 
