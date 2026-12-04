@@ -91,7 +91,7 @@ def _kept_indices(C1, out):
 
 def test_default_multipliers_are_scale_free():
     assert appendage.APPENDAGE_MULT == 4.0
-    assert appendage.APPENDAGE_LOW_MULT == 1.5
+    assert appendage.APPENDAGE_LOW_MULT == 1.2
     code = ("import sfs_axes.appendage as a; "
             "print(a.APPENDAGE_MULT, a.APPENDAGE_LOW_MULT)")
     env = dict(os.environ,
@@ -99,7 +99,7 @@ def test_default_multipliers_are_scale_free():
     env.pop("SFS_AXES_APPENDAGE_MULT", None)
     env.pop("SFS_AXES_APPENDAGE_LOW_MULT", None)
     out = subprocess.check_output([sys.executable, "-c", code], env=env, text=True)
-    assert out.strip() == "4.0 1.5", out
+    assert out.strip() == "4.0 1.2", out
 
 
 def test_cylinder_spout_trim_restores_axis_and_opt_out_tilts():
@@ -238,7 +238,7 @@ def test_guards_and_no_op_records():
 
 def test_connected_collar_and_tip_are_dropped_together():
     rng = np.random.default_rng(4242)
-    C0 = wall(50.0, rng)
+    C0 = wall(50.0, rng, n=3000)
     strip = collar_points(rng, n=400)
     S1 = np.hstack([wall(55.0, rng, n=1400), strip])
     out, info = trim_outer_appendages(C0, S1)
