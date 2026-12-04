@@ -64,7 +64,7 @@ def gallery(outdir, cal_rows):
                     if r["arm"] in ("hyst_4p0", "single_3p0")
                     and float(r["frac_dropped"]) > 0.01})
     assert stems, "no sherd exceeded the 1% trim floor"
-    ncol, cols = 3, 4
+    ncol, cols = 2, 4
     nrows = int(math.ceil(float(len(stems)) / ncol))
     fig = plt.figure(figsize=(14.0, max(6.0, 2.5 * nrows)))
     for i, stem in enumerate(stems):

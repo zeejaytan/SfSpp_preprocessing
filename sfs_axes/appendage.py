@@ -22,8 +22,8 @@ from scipy.spatial import cKDTree
 # Environment toggles and constants (spec section 1 / ticket :20-22).
 APPENDAGE_TRIM = os.environ.get("SFS_AXES_APPENDAGE_TRIM", "1") not in ("", "0")
 APPENDAGE_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_MULT", "4.0"))
-APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.2"))
-# Calibrated by the 2026-12-04 two-piece 4.0x sweep (42.4% cut on the largest spout sherd).
+APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.4"))
+# Calibrated by the 2026-12-04 two-piece 4.0x sweep (40.7% cut on Pot_J_Piece_01, 10.47 deg to donor; clean rim on Juglet_Piece_1).
 MIN_KEEP_FRAC = 0.40
 MIN_KEEP_PTS = 200
 
@@ -71,7 +71,7 @@ def trim_outer_appendages(C0, C1, max_thick_mult=None, low_thick_mult=None,
         Only points farther than this times the median wall thickness seed a
         drop.  Setting low_thick_mult equal to it recovers the single-pass rule.
     low_thick_mult : float or None
-        Flood-fill threshold; None uses APPENDAGE_LOW_MULT (calibrated default 1.2).
+        Flood-fill threshold; None uses APPENDAGE_LOW_MULT (calibrated default 1.4).
         Candidate points connected to a seed are dropped even when their own
         distance is below the high threshold.
     min_keep_frac, min_keep_pts : safety floor on the retained point count.
