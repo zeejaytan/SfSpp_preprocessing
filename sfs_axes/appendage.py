@@ -25,13 +25,16 @@ APPENDAGE_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_MULT", "4.0"))
 APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.4"))
 # Ticket 07 Track 2: non-destructive standalone-appendage advisory output.
 APPENDAGE_FLAG_OUT = os.environ.get("SFS_AXES_APPENDAGE_FLAG_OUT", "").strip()
-# Scale-free decision thresholds, frozen from the 157+18 Spartan sweep (no
-# per-pot, per-piece or millimetre constants live in this module).
+# Scale-free decision thresholds, frozen from the 2026-12-05 178-piece T07
+# sweep (no per-pot, per-piece or millimetre constants live in this module).
+# The dimensionless median normalized-normal residual is the flag gate: at
+# 0.052 it recalls 3/5 primary handles at 0/157 body-sherd false positives.
+# The remaining ratios only add reasons to an already-flagged piece.
 FLAG_L2_L1_MAX = 0.55
 FLAG_L3_L2_MIN = 0.30
 FLAG_THICK_L2_MIN = 0.22
 FLAG_WRAP_MAX = 45.0
-FLAG_MED_NORM_MIN = 0.06
+FLAG_MED_NORM_MIN = 0.052
 FLAG_ARM_SPREAD_MIN = 12.0
 # Calibrated by the 2026-12-04 two-piece 4.0x sweep (40.7% cut on Pot_J_Piece_01, 10.47 deg to donor; clean rim on Juglet_Piece_1).
 MIN_KEEP_FRAC = 0.40
@@ -298,17 +301,19 @@ def assess_standalone_appendage(C0, C1, vt, trim_info=None) -> FlagInfo:
         return unusable
 
     reasons = []
-    if thick >= FLAG_THICK_L2_MIN:
-        narrow = 0.0 <= l2 <= FLAG_L2_L1_MAX
-        blocky = l3 >= FLAG_L3_L2_MIN
-        weak = 0.0 <= wrap <= FLAG_WRAP_MAX
-        if narrow and (blocky or weak):
-            reasons.append("compact_cross_section")
-        if weak:
-            reasons.append("weak_wall_support")
-    if (spread >= FLAG_ARM_SPREAD_MIN and res >= FLAG_MED_NORM_MIN
-            and 0.0 <= wrap <= FLAG_WRAP_MAX):
-        reasons.append("axis_disagreement")
+    if res >= FLAG_MED_NORM_MIN:
+        reasons.append("poor_normal_fit")
+        if thick >= FLAG_THICK_L2_MIN:
+            narrow = 0.0 <= l2 <= FLAG_L2_L1_MAX
+            blocky = l3 >= FLAG_L3_L2_MIN
+            weak = 0.0 <= wrap <= FLAG_WRAP_MAX
+            if narrow and (blocky or weak):
+                reasons.append("compact_cross_section")
+            if weak:
+                reasons.append("weak_wall_support")
+        if (spread >= FLAG_ARM_SPREAD_MIN
+                and 0.0 <= wrap <= FLAG_WRAP_MAX):
+            reasons.append("axis_disagreement")
 
     return FlagInfo(
         flagged=bool(reasons),
