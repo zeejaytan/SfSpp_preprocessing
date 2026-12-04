@@ -1,6 +1,6 @@
 #!/bin/bash
-# Ticket 06: three-arm appendage-trim calibration over 157 t09 pieces.
-#SBATCH --job-name=t06_appendage
+# Ticket 06 Option A Step B: pytest + hysteresis sweep + 157-piece 3-arm calibration.
+#SBATCH --job-name=t06_hyst_cal
 #SBATCH --account=punim2657
 #SBATCH --partition=sapphire
 #SBATCH --time=01:30:00
@@ -18,13 +18,18 @@ export PYTHONPATH="$PWD:${PYTHONPATH:-}"
 export OMP_NUM_THREADS=1
 export MPLBACKEND=Agg
 export PYTHONHASHSEED=0
+export PYTHONDONTWRITEBYTECODE=1
 mkdir -p evidence renders logs
 sha256sum "$T06"/*.py > logs/scripts.sha256
+$PY -B -m pytest tests -q > logs/pytest.txt 2>&1
+tail -3 logs/pytest.txt
+$PY "$T06/sweep06.py" --jobs 8
 $PY "$T06/calibrate06.py" --jobs 8
 $PY "$T06/render06.py"
 $PY "$T06/check_outputs06.py"
 awk -F "\t" "END{if (NR!=472) exit 1}" evidence/trim_cal_157.tsv
 awk -F "\t" "END{if (NR!=4) exit 1}" evidence/arm_summary.tsv
-test -s renders/Trimmed_sherds_3p0_vs_2p5_gallery.png
+test -s renders/Trimmed_sherds_hyst_vs_3p0_gallery.png
 test -s renders/Pot_J_Piece_01_and_Juglet_1_trim_detail.png
-echo "TICKET06_GATE_OK job=$SLURM_JOB_ID"
+test -s renders/Pot_J_01_hysteresis_sweep.png
+echo "TICKET06_HYST_GATE_OK job=$SLURM_JOB_ID"

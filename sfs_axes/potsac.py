@@ -421,7 +421,8 @@ def _cluster_union(V, cos=DEDUP_COS):
 def run_potsac_union(C0, C1=None, seeds=None, step=None, max_candidates=None,
                      verbose=False, normalized=None, line_rule=None,
                      base_orient=None, tri_select=None,
-                     appendage_trim=None, appendage_mult=None):
+                     appendage_trim=None, appendage_mult=None,
+                     appendage_low_mult=None):
     """Deterministic union of the Pottmann basins over S seeds (ticket 306).
 
     C0, C1: (6, n) surface clouds; C1 optional (single cloud scored alone).
@@ -436,7 +437,9 @@ def run_potsac_union(C0, C1=None, seeds=None, step=None, max_candidates=None,
     appendage_trim: with normalized, trim protruding outer-wall appendages in
     memory (default appendage.APPENDAGE_TRIM, set by SFS_AXES_APPENDAGE_TRIM).
     False leaves every array bit-for-bit as before this ticket.
-    appendage_mult: override the trim multiplier (default APPENDAGE_MULT).
+    appendage_mult: override the high trim multiplier (default APPENDAGE_MULT).
+    appendage_low_mult: override the collar flood-fill multiplier
+    (default APPENDAGE_LOW_MULT).
     Returns vt (6, K), 1 <= K <= max_candidates, best first.
     """
     if normalized is None:
@@ -448,8 +451,9 @@ def run_potsac_union(C0, C1=None, seeds=None, step=None, max_candidates=None,
     S1 = C0 if C1 is None else np.asarray(C1, dtype=float)
     trim_info = None
     if normalized and use_trim and C1 is not None:
-        S1, trim_info = trim_outer_appendages(C0, S1,
-                                              max_thick_mult=appendage_mult)
+        S1, trim_info = trim_outer_appendages(
+            C0, S1, max_thick_mult=appendage_mult,
+            low_thick_mult=appendage_low_mult)
     C = C0 if C1 is None else np.concatenate([C0, S1], axis=1)
     n = C.shape[1]
     if normalized and step is None:

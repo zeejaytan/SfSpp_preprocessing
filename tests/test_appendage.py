@@ -2,7 +2,7 @@
 
 Every length scale here comes from the synthetic piece itself: a 50/55 mm
 cylinder whose wall is 5 mm thick, with a protruding spout or loop handle.
-No test encodes a per-pot constant -- the production module holds none.
+No test encodes a per-object constant -- the production module holds none.
 """
 import os
 import subprocess
@@ -51,6 +51,18 @@ def appendage_points(rng, n=400, r_lo=60.0, r_hi=100.0, half_z=8.0,
     return np.vstack([P, N])
 
 
+def collar_points(rng, n=1200):
+    """A continuous radial strip: collar at 1.6-4.0x, tip beyond 4.0x."""
+    rr = rng.uniform(58.0, 100.0, n)
+    th = rng.uniform(-0.10, 0.10, n)
+    z = rng.uniform(-15.0, 15.0, n)
+    P = np.stack([rr * np.cos(th), rr * np.sin(th), z])
+    ph = rng.uniform(0.0, 2.0 * np.pi, n)
+    N = np.stack([-np.sin(th) * np.cos(ph), np.cos(th) * np.cos(ph),
+                  np.sin(ph)])
+    return np.vstack([P, N])
+
+
 def spout_sherd(seed=1207):
     rng = np.random.default_rng(seed)
     C0 = wall(50.0, rng)
@@ -66,9 +78,34 @@ def _keep_mask(C0, S1, mult):
     return d <= mult * np.median(d)
 
 
+def _kept_indices(C1, out):
+    """Positions of an ordered column subset inside the original array."""
+    j, idx = 0, []
+    for i in range(C1.shape[1]):
+        if j < out.shape[1] and np.array_equal(C1[:, i], out[:, j]):
+            idx.append(i)
+            j += 1
+    assert j == out.shape[1], (j, out.shape[1])
+    return np.asarray(idx, dtype=int)
+
+
+def test_default_multipliers_are_scale_free():
+    assert appendage.APPENDAGE_MULT == 4.0
+    assert appendage.APPENDAGE_LOW_MULT == 1.5
+    code = ("import sfs_axes.appendage as a; "
+            "print(a.APPENDAGE_MULT, a.APPENDAGE_LOW_MULT)")
+    env = dict(os.environ,
+               PYTHONPATH=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    env.pop("SFS_AXES_APPENDAGE_MULT", None)
+    env.pop("SFS_AXES_APPENDAGE_LOW_MULT", None)
+    out = subprocess.check_output([sys.executable, "-c", code], env=env, text=True)
+    assert out.strip() == "4.0 1.5", out
+
+
 def test_cylinder_spout_trim_restores_axis_and_opt_out_tilts():
     C0, S1 = spout_sherd()
-    out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0)
+    out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0,
+                                      low_thick_mult=3.0)
     assert info.applied and not info.floor_blocked
     assert info.n_in == S1.shape[1]
     assert info.n_dropped >= 300
@@ -102,7 +139,8 @@ def test_loop_handle_trim_drops_the_protrusion():
     P = np.stack([cx, np.full(n, 2.0), cz])
     N = np.stack([np.cos(th), np.zeros(n), np.sin(th)])
     S1 = np.hstack([wall(55.0, rng, n=1400), np.vstack([P, N])])
-    out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0)
+    out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0,
+                                      low_thick_mult=3.0)
     assert info.applied and info.n_dropped >= 550
     assert info.frac_dropped > 0.20
     assert out.shape == (6, info.n_kept)
@@ -117,20 +155,25 @@ def test_thick_rim_is_kept_whole():
     C0 = wall(50.0, rng, n=1400)
     # Outer wall 10 mm off the inner wall: exactly 2.0x the 5 mm median.
     S1 = np.hstack([wall(55.0, rng, n=1400), wall(60.0, rng, n=700)])
-    out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0)
+    out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0,
+                                      low_thick_mult=3.0)
     assert info.applied is True  # every point under threshold, no drop
     assert info.n_dropped == 0
     assert info.frac_dropped == 0.0
     assert 1.8 < info.max_ratio < 2.2
     assert out is S1
+    out2, info2 = trim_outer_appendages(C0, S1)
+    assert info2.n_dropped == 0 and out2 is S1
 
 
 def test_threefold_scaling_gives_identical_kept_indices():
     rng = np.random.default_rng(77)
     C0 = wall(50.0, rng)
     S1 = np.hstack([wall(55.0, rng), appendage_points(rng, n=500)])
-    a, ia = trim_outer_appendages(C0, S1, max_thick_mult=3.0)
-    b, ib = trim_outer_appendages(3.0 * C0, 3.0 * S1, max_thick_mult=3.0)
+    a, ia = trim_outer_appendages(C0, S1, max_thick_mult=3.0,
+                                  low_thick_mult=3.0)
+    b, ib = trim_outer_appendages(3.0 * C0, 3.0 * S1, max_thick_mult=3.0,
+                                  low_thick_mult=3.0)
     assert ia.applied and ib.applied
     np.testing.assert_array_equal(np.flatnonzero(_keep_mask(C0, S1, 3.0)),
                                   np.flatnonzero(_keep_mask(3.0 * C0, 3.0 * S1, 3.0)))
@@ -145,6 +188,7 @@ def test_safety_floor_blocks_a_large_trim():
     # floor needs a stricter fraction (or the 200-point minimum) to be seen.
     C0, S1 = spout_sherd(seed=1207)
     out, info = trim_outer_appendages(C0, S1, max_thick_mult=3.0,
+                                      low_thick_mult=3.0,
                                       min_keep_frac=0.95)
     assert info.floor_blocked is True
     assert info.applied is False
@@ -190,6 +234,58 @@ def test_guards_and_no_op_records():
     out, info = trim_outer_appendages(C0, flat)
     assert info.med_thick_units < 1e-9 and info.applied is False
     assert isinstance(info, TrimInfo)
+
+
+def test_connected_collar_and_tip_are_dropped_together():
+    rng = np.random.default_rng(4242)
+    C0 = wall(50.0, rng)
+    strip = collar_points(rng, n=400)
+    S1 = np.hstack([wall(55.0, rng, n=1400), strip])
+    out, info = trim_outer_appendages(C0, S1)
+    assert info.applied and not info.floor_blocked
+    assert info.n_dropped >= 200, info.n_dropped
+    assert out.shape[1] == info.n_kept == 1400
+    # The single-pass rule with low == high only removes the >4.0x tip.
+    _, single = trim_outer_appendages(C0, S1, max_thick_mult=4.0,
+                                      low_thick_mult=4.0)
+    assert 0 < single.n_dropped < info.n_dropped
+    from sfs_axes.pottmann import compute_pottmann_axis
+    err = direction_angle_deg(compute_pottmann_axis(np.hstack([C0, out]))[:3], Z)
+    err_full = direction_angle_deg(compute_pottmann_axis(np.hstack([C0, S1]))[:3], Z)
+    assert err < 2.0, err
+    assert err_full > 10.0, err_full
+
+
+def test_disconnected_thick_rim_survives_spout_trigger():
+    rng = np.random.default_rng(81)
+    C0 = wall(50.0, rng)
+    body = wall(55.0, rng, n=1400)
+    # A 2.2x rim wholly inside the inner wall's angular coverage, but far in
+    # angle from the spout trigger so its candidate component has no seed.
+    ang = np.radians(55.0)
+    th = rng.uniform(ang - 0.12, ang + 0.12, 100)
+    z = rng.uniform(-40.0, 40.0, 100)
+    rim = np.vstack([np.stack([60.0 * np.cos(th), 60.0 * np.sin(th), z]),
+                     np.stack([np.cos(th), np.sin(th), np.zeros(100)])])
+    tip = appendage_points(rng, n=400, r_lo=90.0, r_hi=110.0,
+                           tube_normals=True)
+    S1 = np.hstack([body, rim, tip])
+    out, info = trim_outer_appendages(C0, S1)
+    assert info.applied and 350 <= info.n_dropped <= 450, info.n_dropped
+    np.testing.assert_array_equal(out, np.ascontiguousarray(np.hstack([body, rim])))
+
+
+def test_hysteresis_is_invariant_under_uniform_scaling():
+    rng = np.random.default_rng(1234)
+    C0 = wall(50.0, rng)
+    S1 = np.hstack([wall(55.0, rng, n=1400), collar_points(rng, n=400)])
+    a, ia = trim_outer_appendages(C0, S1)
+    b, ib = trim_outer_appendages(3.0 * C0, 3.0 * S1)
+    np.testing.assert_array_equal(_kept_indices(S1, a), _kept_indices(3.0 * S1, b))
+    assert ia.n_kept == ib.n_kept == a.shape[1] == b.shape[1]
+    assert ia.frac_dropped == ib.frac_dropped
+    assert ia.n_dropped == ib.n_dropped
+    assert abs(3.0 * ia.med_thick_units - ib.med_thick_units) < 1e-9
 
 
 if __name__ == "__main__":
