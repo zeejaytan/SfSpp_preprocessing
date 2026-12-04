@@ -23,6 +23,16 @@ from scipy.spatial import cKDTree
 APPENDAGE_TRIM = os.environ.get("SFS_AXES_APPENDAGE_TRIM", "1") not in ("", "0")
 APPENDAGE_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_MULT", "4.0"))
 APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.4"))
+# Ticket 07 Track 2: non-destructive standalone-appendage advisory output.
+APPENDAGE_FLAG_OUT = os.environ.get("SFS_AXES_APPENDAGE_FLAG_OUT", "").strip()
+# Scale-free decision thresholds, frozen from the 157+18 Spartan sweep (no
+# per-pot, per-piece or millimetre constants live in this module).
+FLAG_L2_L1_MAX = 0.55
+FLAG_L3_L2_MIN = 0.30
+FLAG_THICK_L2_MIN = 0.22
+FLAG_WRAP_MAX = 45.0
+FLAG_MED_NORM_MIN = 0.06
+FLAG_ARM_SPREAD_MIN = 12.0
 # Calibrated by the 2026-12-04 two-piece 4.0x sweep (40.7% cut on Pot_J_Piece_01, 10.47 deg to donor; clean rim on Juglet_Piece_1).
 MIN_KEEP_FRAC = 0.40
 MIN_KEEP_PTS = 200
@@ -157,4 +167,155 @@ def trim_outer_appendages(C0, C1, max_thick_mult=None, low_thick_mult=None,
         p95_ratio=p95_ratio,
         applied=True,
         floor_blocked=False,
+    )
+
+
+@dataclass
+class FlagInfo:
+    """Advisory standalone-appendage report (appendage-handling Ticket 07).
+
+    Only reports: it never edits C0/C1/vt and never suppresses an axis file.
+    Numeric fields are finite floats; -1.0 means the input was unusable.
+    """
+
+    flagged: bool
+    reasons: tuple[str, ...]
+    l2_over_l1: float
+    thick_over_l2: float
+    wrap_deg: float
+    med_norm_res: float
+    arm_spread_deg: float
+
+
+_UNUSABLE = dict(l2_over_l1=-1.0, l3_over_l2=-1.0, thick_over_l2=-1.0,
+                 wrap_deg=-1.0, med_norm_res=-1.0, arm_spread_deg=-1.0)
+
+
+def compute_standalone_features(C0, C1, vt, trim_info=None) -> dict[str, float]:
+    """Scale-free shape/axis diagnostics for one sherd, in native units.
+
+    Every length is normalised by a length from the same piece: PCA extents of
+    the union cloud, and the median S1->S0 nearest-neighbour wall thickness.
+    Angles come from the rank-0 line and are unit-free.  No per-object or mm
+    constants are used, so 1x-mm and 3x-Juglet frames give identical numbers.
+    """
+    if C0 is None or C1 is None or vt is None:
+        return dict(_UNUSABLE)
+    C0 = np.asarray(C0, dtype=float)
+    C1 = np.asarray(C1, dtype=float)
+    vt = np.asarray(vt, dtype=float)
+    if (C0.ndim != 2 or C1.ndim != 2 or vt.ndim != 2
+            or C0.shape[0] < 3 or C1.shape[0] < 3
+            or vt.shape[0] < 6 or vt.shape[1] == 0):
+        return dict(_UNUSABLE)
+    P = np.hstack([C0[0:3], C1[0:3]])
+    if P.shape[1] < 3:
+        return dict(_UNUSABLE)
+    P_c = P - P.mean(axis=1, keepdims=True)
+    U, _, _ = np.linalg.svd(P_c, full_matrices=False)
+    proj = U.T @ P_c
+    ext = np.percentile(proj, 99, axis=1) - np.percentile(proj, 1, axis=1)
+    L1, L2, L3 = (float(v) for v in sorted((float(x) for x in ext), reverse=True))
+
+    med_thick = -1.0
+    if trim_info is not None:
+        candidate = float(getattr(trim_info, "med_thick_units", -1.0))
+        if np.isfinite(candidate) and candidate > 1e-9:
+            med_thick = candidate
+    if med_thick < 0.0:
+        d = cKDTree(np.ascontiguousarray(C0[0:3].T)).query(
+            np.ascontiguousarray(C1[0:3].T), k=1)[0]
+        med_thick = float(np.median(d))
+    if not np.isfinite(med_thick) or med_thick <= 0.0:
+        return dict(_UNUSABLE)
+
+    # Local imports: sfs_axes.potsac imports this module at module scope.
+    from .io_axes import direction_angle_deg
+    from .normalized import compute_normalized_residual
+    from .potsac import patch_gap_deg
+
+    gap = float(patch_gap_deg(vt[:, 0], C0))
+    wrap_deg = float(360.0 - gap) if np.isfinite(gap) else -1.0
+
+    X = np.zeros((6, P.shape[1]), dtype=float)
+    X[0:3, :C0.shape[1]] = C0[0:3]
+    X[3:6, :C0.shape[1]] = (C0[3:6] if C0.shape[0] >= 6
+                            else np.zeros((3, C0.shape[1])))
+    X[0:3, C0.shape[1]:] = C1[0:3]
+    X[3:6, C0.shape[1]:] = (C1[3:6] if C1.shape[0] >= 6
+                            else np.zeros((3, C1.shape[1])))
+    # Unit normals: scaling a whole wall array (positions AND normals) must
+    # not change the dimensionless residual.
+    nn = np.linalg.norm(X[3:6], axis=0)
+    good = nn > 1e-12
+    X[3:6, good] /= nn[good]
+    X[3:6, ~good] = 0.0
+    err = compute_normalized_residual(vt[:, 0], X)
+    med_norm_res = float(np.median(np.abs(err))) if err.size else -1.0
+
+    if vt.shape[1] >= 2:
+        arm_spread_deg = max(float(direction_angle_deg(vt[0:3, 0], vt[0:3, k]))
+                             for k in range(1, vt.shape[1]))
+    else:
+        arm_spread_deg = 0.0
+
+    out = dict(
+        l2_over_l1=float(L2 / max(L1, 1e-9)),
+        l3_over_l2=float(L3 / max(L2, 1e-9)),
+        thick_over_l2=float(med_thick / max(L2, 1e-9)),
+        wrap_deg=wrap_deg,
+        med_norm_res=med_norm_res,
+        arm_spread_deg=float(arm_spread_deg),
+    )
+    if not all(np.isfinite(v) for v in out.values()):
+        return dict(_UNUSABLE)
+    return out
+
+
+def assess_standalone_appendage(C0, C1, vt, trim_info=None) -> FlagInfo:
+    """Non-destructive advisory flag for a standalone handle/spout/ornament.
+
+    Thresholds are dimensionless (ratios and degrees) so the same rule applies
+    to 1x-mm vessels and 3x-Juglet clouds.  A flag is a prompt for human review,
+    not a reason to drop the sherd or change the written axis.
+    """
+    unusable = FlagInfo(False, (), -1.0, -1.0, -1.0, -1.0, -1.0)
+    if C0 is None or C1 is None or vt is None:
+        return unusable
+    C0 = np.asarray(C0, dtype=float)
+    C1 = np.asarray(C1, dtype=float)
+    vt = np.asarray(vt, dtype=float)
+    if (C0.ndim != 2 or C1.ndim != 2 or vt.ndim != 2
+            or C0.shape[1] < 10 or C1.shape[1] < 10
+            or vt.shape[0] < 6 or vt.shape[1] == 0):
+        return unusable
+
+    f = compute_standalone_features(C0, C1, vt, trim_info=trim_info)
+    l2, l3 = f["l2_over_l1"], f["l3_over_l2"]
+    thick, wrap = f["thick_over_l2"], f["wrap_deg"]
+    res, spread = f["med_norm_res"], f["arm_spread_deg"]
+    if l2 < 0.0 or thick < 0.0:
+        return unusable
+
+    reasons = []
+    if thick >= FLAG_THICK_L2_MIN:
+        narrow = 0.0 <= l2 <= FLAG_L2_L1_MAX
+        blocky = l3 >= FLAG_L3_L2_MIN
+        weak = 0.0 <= wrap <= FLAG_WRAP_MAX
+        if narrow and (blocky or weak):
+            reasons.append("compact_cross_section")
+        if weak:
+            reasons.append("weak_wall_support")
+    if (spread >= FLAG_ARM_SPREAD_MIN and res >= FLAG_MED_NORM_MIN
+            and 0.0 <= wrap <= FLAG_WRAP_MAX):
+        reasons.append("axis_disagreement")
+
+    return FlagInfo(
+        flagged=bool(reasons),
+        reasons=tuple(reasons),
+        l2_over_l1=float(l2),
+        thick_over_l2=float(thick),
+        wrap_deg=float(wrap),
+        med_norm_res=float(res),
+        arm_spread_deg=float(spread),
     )

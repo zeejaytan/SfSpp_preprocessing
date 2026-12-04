@@ -288,6 +288,109 @@ def test_hysteresis_is_invariant_under_uniform_scaling():
     assert abs(3.0 * ia.med_thick_units - ib.med_thick_units) < 1e-9
 
 
+def strap_handle(seed=71):
+    """A 60 x 12 x 6 mm closed strap: C1 is C0 shifted 6 mm along +z."""
+    rng = np.random.default_rng(seed)
+    n = 900
+    x, y = rng.uniform(-30.0, 30.0, n), rng.uniform(-6.0, 6.0, n)
+    z = np.zeros(n)
+    C0 = np.vstack([np.stack([x, y, z]),
+                    np.stack([np.zeros(n), np.zeros(n), np.ones(n)])])
+    C1 = np.vstack([np.stack([x, y, z + 6.0]),
+                    np.stack([np.zeros(n), np.zeros(n), -np.ones(n)])])
+    vt = np.zeros((6, 1), dtype=float)
+    vt[0, 0] = 1.0
+    return C0, C1, vt
+
+
+def test_standalone_flag_reports_strap_handle():
+    from sfs_axes.appendage import assess_standalone_appendage
+    C0, C1, vt = strap_handle()
+    info = assess_standalone_appendage(C0, C1, vt)
+    assert info.flagged is True
+    assert info.reasons and isinstance(info.reasons, tuple)
+    assert 0.15 < info.l2_over_l1 < 0.25, info
+    assert 0.4 < info.thick_over_l2 < 0.6, info
+    for v in (info.l2_over_l1, info.thick_over_l2, info.wrap_deg,
+              info.med_norm_res, info.arm_spread_deg):
+        assert np.isfinite(v), info
+    C0b, C1b, vtb = C0.copy(), C1.copy(), vt.copy()
+    _ = assess_standalone_appendage(C0, C1, vt)
+    np.testing.assert_array_equal(C0, C0b)
+    np.testing.assert_array_equal(C1, C1b)
+    np.testing.assert_array_equal(vt, vtb)
+
+
+def test_standalone_flag_ignores_healthy_curved_wall():
+    from sfs_axes.appendage import assess_standalone_appendage
+    rng = np.random.default_rng(913)
+    C0, C1 = wall(50.0, rng), wall(55.0, rng)
+    vt = np.zeros((6, 1), dtype=float)
+    vt[2, 0] = 1.0
+    info = assess_standalone_appendage(C0, C1, vt)
+    assert info.flagged is False
+    assert info.reasons == ()
+    assert info.thick_over_l2 < 0.2, info
+
+
+def test_threefold_scaling_preserves_flag_info():
+    from sfs_axes.appendage import (assess_standalone_appendage,
+                                    compute_standalone_features)
+    C0, C1, vt = strap_handle()
+    a, b = assess_standalone_appendage(C0, C1, vt), assess_standalone_appendage(
+        3.0 * C0, 3.0 * C1, np.vstack([vt[0:3], 3.0 * vt[3:6]]))
+    assert a.flagged == b.flagged and a.reasons == b.reasons, (a, b)
+    for name in ("l2_over_l1", "thick_over_l2", "wrap_deg",
+                 "med_norm_res", "arm_spread_deg"):
+        assert abs(getattr(a, name) - getattr(b, name)) < 1e-9, (name, a, b)
+    fa = compute_standalone_features(C0, C1, vt)
+    fb = compute_standalone_features(3.0 * C0, 3.0 * C1,
+                                     np.vstack([vt[0:3], 3.0 * vt[3:6]]))
+    assert set(fa) == set(fb)
+    for k in fa:
+        assert abs(fa[k] - fb[k]) < 1e-9, (k, fa[k], fb[k])
+
+
+def test_flag_out_cli_preserves_axis_bytes_and_writes_tsv(tmp_path, monkeypatch):
+    from sfs_axes import cli
+    C0, C1, vt = strap_handle()
+    surfaces = tmp_path / "surfaces"
+    surfaces.mkdir()
+    for k, wall_arr in enumerate((C0, C1)):
+        np.savetxt(surfaces / ("Pot_A_Piece_%02d_Surface_%d.xyz" % (1, k)),
+                   wall_arr.T, fmt="%.9f")
+    monkeypatch.setattr(cli, "run_potsac", lambda *a, **k: vt.copy())
+    out_a, out_b = tmp_path / "a", tmp_path / "b"
+    out_a.mkdir()
+    out_b.mkdir()
+    tsv = tmp_path / "nested" / "flags.tsv"
+    cli.extract_piece(str(surfaces), str(out_a), "A", 1, flag_out=str(tsv))
+    cli.extract_piece(str(surfaces), str(out_b), "A", 1, flag_out="")
+    axis = "Pot_A_Piece_01_Axis.xyz"
+    assert (out_a / axis).read_bytes() == (out_b / axis).read_bytes()
+    lines = tsv.read_text().rstrip("\n").split("\n")
+    assert len(lines) == 2, lines
+    assert lines[0] == ("stem\tflagged\treasons\tl2_over_l1\tthick_over_l2\t"
+                        "wrap_deg\tmed_norm_res\tarm_spread_deg")
+    cols = lines[1].split("\t")
+    assert len(cols) == 8, cols
+    assert cols[0] == "A_Piece_01"
+    assert cols[1] in ("0", "1")
+    np.testing.assert_allclose([float(v) for v in cols[3:]],
+                               [float(v) for v in lines[1].split("\t")[3:]])
+
+
+def test_standalone_flag_guards_are_non_destructive():
+    from sfs_axes.appendage import assess_standalone_appendage
+    C0, C1, vt = strap_handle()
+    for args in ((C0, None, vt), (C0, C1[:, :5], vt),
+                 (C0, C1, np.zeros((6, 0))), (None, C1, vt)):
+        info = assess_standalone_appendage(*args)
+        assert info.flagged is False
+        assert info.reasons == ()
+        assert info.l2_over_l1 == -1.0
+        assert info.thick_over_l2 == -1.0
+
 if __name__ == "__main__":
     names = sorted(n for n, f in sorted(globals().items())
                    if n.startswith("test_") and callable(f))
