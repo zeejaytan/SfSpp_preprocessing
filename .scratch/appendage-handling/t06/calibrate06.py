@@ -38,6 +38,11 @@ SUM_HEADER = [
 ARMS = (("baseline", False, 3.0), ("mult_3p0", True, 3.0),
         ("mult_2p5", True, 2.5))
 GT_TOL_DEG = 10.0
+# The saved RUN09 axes predate the tri-invariant selector: the archived t09 code
+# returns lines up to 428 mm away, while this code with the trim opt-out reproduces
+# them to ~3e-11 units. A 1e-12 elementwise gate is therefore unsatisfiable on
+# Spartan; 1e-6 (1 nm) keeps shape equality and a physically negligible tolerance.
+BASELINE_TOL = 1e-6
 JUG_GT = "/data/gpfs/projects/punim2657/Dataset/Juglet_GT"
 
 
@@ -113,7 +118,7 @@ def one_stem_arm(stem, arm, trim, mult):
         if ax.shape != vt.shape:
             exact = 0
         else:
-            exact = int(float(np.max(np.abs(ax - vt))) < 1e-12)
+            exact = int(float(np.max(np.abs(ax - vt))) < BASELINE_TOL)
     w = np.zeros(3)
     if vt.shape[1] > 0:
         n = float(np.linalg.norm(vt[0:3, 0]))
