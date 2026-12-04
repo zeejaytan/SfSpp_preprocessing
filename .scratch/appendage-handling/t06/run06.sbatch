@@ -14,7 +14,8 @@ cd "${SLURM_SUBMIT_DIR}"
 echo "$SLURM_JOB_ID" > logs/slurm_job_id.txt
 PY=/data/gpfs/projects/punim2657/TORA/envs/tora/bin/python3
 T06=.scratch/appendage-handling/t06
-export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+# pytest is installed run-locally in pylib/ at staging (the shared TORA env has no pytest).
+export PYTHONPATH="$PWD/pylib:$PWD:${PYTHONPATH:-}"
 export OMP_NUM_THREADS=1
 export MPLBACKEND=Agg
 export PYTHONHASHSEED=0
