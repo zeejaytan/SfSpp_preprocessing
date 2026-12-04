@@ -71,7 +71,7 @@ def trim_outer_appendages(C0, C1, max_thick_mult=None, low_thick_mult=None,
         Only points farther than this times the median wall thickness seed a
         drop.  Setting low_thick_mult equal to it recovers the single-pass rule.
     low_thick_mult : float or None
-        Flood-fill threshold; None uses APPENDAGE_LOW_MULT (default 1.5).
+        Flood-fill threshold; None uses APPENDAGE_LOW_MULT (calibrated default 1.2).
         Candidate points connected to a seed are dropped even when their own
         distance is below the high threshold.
     min_keep_frac, min_keep_pts : safety floor on the retained point count.
