@@ -2,7 +2,6 @@
 
 **Answers:** none
 **Status:** ready-for-human (worker done 2026-12-05; lead acceptance check pending)
-**Working in:** Spartan assembly replay migration (2026-12-05)
 **Branch:** 18-localize-assembly-replay-builds, in /c/PR/worktrees/sfs/18
 **Worker:** DeepSeek
 **Budget:** medium (5)
@@ -126,3 +125,11 @@ t18-t05.sbatch):
 
 - **Known nit (not a requirement):** the cleanup trap is installed after `mkdir -p "$SFS_LOCAL_BUILD"`, so a mkdir failure exits 3 leaving the empty mktemp root behind. The root lives under the job's TMPDIR, which Slurm discards with the job; a template-shape failure still exits before any directory is made.
 
+
+
+## Lead verification
+
+- verified: twelve frozen Spartan inputs -> ten T319 pot, one t320b Juglet and one T05 Juglet template transformed and passed bash syntax; unsupported input rejected before emitting a batch script.
+- verified: Slurm 36086646 COMPLETED 0:0 -> explicit nested /panel mounts with the pinned assembly SIF used node-local XFS.
+- verified: Slurm 36087520 COMPLETED 0:0, 00:01:06 -> configure and build ran successfully for T319 and T05 with the real SIF and T05 source tarball. Both used XFS at /jobtmp; neither shared panel contained compiler files; logs persisted and the two scratch roots were removed.
+- The smoke verified compilation and cleanup without rerunning geometry or scoring. Two legacy launchers were normalized to LF for execution on Spartan. The workgroup watcher reported a sibling worktree disappearing; the project reflog and resolved Ticket 07 establish that it was independently merged during the worker run. Only the five authorized implementation files and this ticket were staged.
