@@ -4,8 +4,10 @@
 
 **Answers:** E3
 **Blocked by:** None (Tickets `06` and `07` merged; [Spec §3 Seam 3](../spec.md))
-**Status:** ready-for-agent
-**Worker:** unassigned
+**Status:** in-progress
+**Working in:** chat on Thinkbook16 (2026-12-05)
+**Branch:** 08-validate-appendage-guard-e2e-ten-pots-and-juglet, in /c/PR/worktrees/sfs/08
+**Worker:** dsh-appendage-08
 **Budget:** large 8
 **Hand-over:** DeepSeek (hidden acceptance check staged separately by lead)
 
