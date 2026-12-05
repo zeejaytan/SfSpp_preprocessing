@@ -1,8 +1,7 @@
 # 17: Move SfS++ Surface Parity builds to node-local storage
 
 **Answers:** none
-**Status:** in-progress
-**Working in:** Spartan quota follow-up (2026-12-05)
+**Status:** resolved
 **Branch:** 17-build-on-node-local-storage, in /c/PR/worktrees/sfs/17
 **Worker:** DeepSeek
 **Budget:** medium (5)
@@ -125,3 +124,12 @@ No `sbatch` was run and no geometry job was submitted.
 
 **End state:** ready
 
+
+
+## Lead verification
+
+- verified: laptop acceptance check and bash syntax -> both build jobs use the pinned-commit helper, preserve the original target list, and keep work outside the run build path.
+- verified: extracted regeneration recipe selection -> durable complete exits 0, legacy complete exits 0, partially staged durable recipe exits 3.
+- verified: Spartan Slurm 36085592, COMPLETED 0:0 in 00:02:37. Run 20261205-1326_ef69d07_node-local-build-smoke, batch ef69d07, source a50f8cc. findmnt during the job placed /tmp on XFS under /jobtmp/36085592. Three targets built and SurfaceDedupeTest passed 5/5.
+- verified: run/build absent after completion. Three executable copies, run record and durable recipe present. cmp against git show from a50f8cc matched the driver and every stage55 instrument.
+- T06 has shell and configuration-contract coverage. This maintenance ticket did not rerun the research jobs that generate geometry.
