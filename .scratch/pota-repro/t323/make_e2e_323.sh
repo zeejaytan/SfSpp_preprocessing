@@ -10,6 +10,31 @@ STAMP=$(date +%Y%m%d-%H%M)
 AXRUN=$RUNS/${STAMP}_d628fc0_t323-axes
 AX323=$AXRUN/out/axes323
 HERE=$(cd "$(dirname "$0")" && pwd)
+
+# Ticket 18: the assembly build must land in node-local scratch, so every generated
+# submit script goes through the transformer published on origin/main. SFS_REPLAY_LOCALIZER
+# (absolute path) overrides it for testing before the merge.
+sfs_localizer_text() {
+  if [ -n "${SFS_REPLAY_LOCALIZER:-}" ]; then
+    case $SFS_REPLAY_LOCALIZER in
+      /*) ;;
+      *) echo "localize: SFS_REPLAY_LOCALIZER must be an absolute path" >&2; return 3 ;;
+    esac
+    cat -- "$SFS_REPLAY_LOCALIZER" || { echo "localize: cannot read $SFS_REPLAY_LOCALIZER" >&2; return 3; }
+    return 0
+  fi
+  git -C /data/gpfs/projects/punim2657/sfs_preprocessing \
+    show origin/main:scripts/remote/localize_assembly_replay.py || {
+      echo "localize: git show origin/main:scripts/remote/localize_assembly_replay.py failed in the canonical checkout" >&2
+      return 3; }
+}
+localize_replay() {
+  local mode=$1
+  local text
+  text=$(sfs_localizer_text) || return 3
+  [ -n "$text" ] || { echo "localize: transformer source is empty" >&2; return 3; }
+  python3 -c "$text" "$mode" || { echo "localize: transformer failed for mode $mode" >&2; return 3; }
+}
 mkdir -p "$AXRUN"/{logs,out,work}
 cp "$HERE/build_axes323.py" "$AXRUN/work/"
 cat > "$AXRUN/submit.sbatch" <<EOF
@@ -43,9 +68,10 @@ for P in A B C D E F G H I J; do
   sed -e "s#^AX_318=.*#AX_318=$AX323#" \
       -e "s#--job-name=t319-pot$P#--job-name=t323-pot$P#" \
       -e "s#^\# Ticket 319:.*#\# Ticket 323: pot end-to-end, MO control + axes323 (cost-ratio rule), two repeats; derived from $SRC.#" \
-      "$SRC/submit.sbatch" > "$RUN/submit.sbatch"
+      "$SRC/submit.sbatch" | localize_replay panel > "$RUN/submit.sbatch"
   grep -q "^AX_318=$AX323" "$RUN/submit.sbatch"
   grep -q '_MOR1' "$RUN/submit.sbatch"
+  bash -n "$RUN/submit.sbatch" || { echo "gate FAIL: transformed submit.sbatch does not parse in $RUN" >&2; exit 3; }
   cat > "$RUN/run.json" <<EOF
 {"runid": "$(basename "$RUN")", "ticket": 323, "pot": "$P", "tag": "t323-pot$P", "commit": "d628fc0",
  "axes": "$AX323", "arms": ["${P}_MOR1", "${P}_MOR2", "${P}_K3R1", "${P}_K3R2"], "template": "$SRC",
@@ -64,8 +90,9 @@ for f in stage67_inputs.py patch_guard67.py mk_inc.py arm67.sh; do test -e "$RUN
 sed -e "s#^AX_320=.*#AX_320=$AX323#" \
     -e "s#--job-name=t320b-juglet#--job-name=t323-juglet#" \
     -e "s#^\# Ticket 320b:.*#\# Ticket 323: Juglet E2E, F20O control vs F20K3 on axes323; derived from $SRC.#" \
-    "$SRC/submit.sbatch" > "$RUN/submit.sbatch"
+    "$SRC/submit.sbatch" | localize_replay panel > "$RUN/submit.sbatch"
 grep -q "^AX_320=$AX323" "$RUN/submit.sbatch"
+bash -n "$RUN/submit.sbatch" || { echo "gate FAIL: transformed submit.sbatch does not parse in $RUN" >&2; exit 3; }
 cat > "$RUN/run.json" <<EOF
 {"runid": "$(basename "$RUN")", "ticket": 323, "pot": "Juglet", "tag": "t323-juglet", "commit": "d628fc0",
  "axes": "$AX323", "arms": ["F20O_r1", "F20K3_r1", "F20O_r2", "F20K3_r2"], "template": "$SRC",

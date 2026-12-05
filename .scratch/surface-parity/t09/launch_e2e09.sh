@@ -18,6 +18,36 @@ AXPOT=$RUN/out/axes09_own_regen
 AXJUG=$RUN/out/axes09_juglet_def3x_regen
 W=$RUN/work/t09
 mkdir -p "$W"
+
+# Ticket 18: keep the transformer selector beside the generated make-scripts, so each of them
+# still works when run directly after generation. They are products of this launcher, not
+# ticket files; the helper itself lives on origin/main.
+cat > "$W/sfs_localize.sh" <<'SFSLOC'
+# Ticket 18: the assembly build must land in node-local scratch, so every generated
+# submit script goes through the transformer published on origin/main. SFS_REPLAY_LOCALIZER
+# (absolute path) overrides it for testing before the merge.
+sfs_localizer_text() {
+  if [ -n "${SFS_REPLAY_LOCALIZER:-}" ]; then
+    case $SFS_REPLAY_LOCALIZER in
+      /*) ;;
+      *) echo "localize: SFS_REPLAY_LOCALIZER must be an absolute path" >&2; return 3 ;;
+    esac
+    cat -- "$SFS_REPLAY_LOCALIZER" || { echo "localize: cannot read $SFS_REPLAY_LOCALIZER" >&2; return 3; }
+    return 0
+  fi
+  git -C /data/gpfs/projects/punim2657/sfs_preprocessing \
+    show origin/main:scripts/remote/localize_assembly_replay.py || {
+      echo "localize: git show origin/main:scripts/remote/localize_assembly_replay.py failed in the canonical checkout" >&2
+      return 3; }
+}
+localize_replay() {
+  local mode=$1
+  local text
+  text=$(sfs_localizer_text) || return 3
+  [ -n "$text" ] || { echo "localize: transformer source is empty" >&2; return 3; }
+  python3 -c "$text" "$mode" || { echo "localize: transformer failed for mode $mode" >&2; return 3; }
+}
+SFSLOC
 test -d "$AXPOT" || { echo "missing $AXPOT (run extract09 first)" >&2; exit 1; }
 test -d "$AXJUG" || { echo "missing $AXJUG (run extract09 first)" >&2; exit 1; }
 cp -f "$SHIP/work/submit_t03_jugsum.sbatch" "$W/submit_t09_jugsum.sbatch"
@@ -31,6 +61,8 @@ cat > "$W/make_t09_e2e.sh" <<'E2E'
 # (<POT>_MOR1, <POT>_MOR2, <POT>_K3R1, <POT>_K3R2) and two repeats.
 #   usage: T09_RUN=<regen run> make_t09_e2e.sh <STAMP> "A B C" [DEP]
 set -euo pipefail
+STAGE=$(cd "$(dirname "$0")" && pwd)
+. "$STAGE/sfs_localize.sh" || { echo "missing $STAGE/sfs_localize.sh (written by launch_e2e09.sh)" >&2; exit 3; }
 STAMP=$1
 ONLY="${2:-A B C D E F G H I J}"
 DEP="${3:-}"
@@ -60,9 +92,10 @@ for P in $ONLY; do
     G|J) SED="$SED; s|^#SBATCH --cpus-per-task=.*|#SBATCH --cpus-per-task=16|; s|^#SBATCH --mem=.*|#SBATCH --mem=32G|" ;;
     E|I) SED="$SED; s|^#SBATCH --cpus-per-task=.*|#SBATCH --cpus-per-task=32|; s|^#SBATCH --mem=.*|#SBATCH --mem=64G|" ;;
   esac
-  sed -e "$SED" "$SRC/submit.sbatch" > "$RUN/submit.sbatch"
+  sed -e "$SED" "$SRC/submit.sbatch" | localize_replay panel > "$RUN/submit.sbatch"
   grep -q "^AX_318=$AX03" "$RUN/submit.sbatch"
   grep -q '_MOR1' "$RUN/submit.sbatch"
+  bash -n "$RUN/submit.sbatch" || { echo "gate FAIL: transformed submit.sbatch does not parse in $RUN" >&2; exit 3; }
   cat > "$RUN/run.json" <<EOF
 {"runid": "$(basename "$RUN")", "ticket": 9, "pot": "$P", "tag": "t09-pot$P", "commit": "$GIT7",
  "axes": "$AX03", "arms": ["${P}_MOR1", "${P}_MOR2", "${P}_K3R1", "${P}_K3R2"], "template": "$SRC",
@@ -93,6 +126,7 @@ SRC=$RUNS/20261120-1106_9e0fe6a_t05-juglet
 RUN=$RUNS/${STAMP}_${GIT7}_t09-juglet
 AX=${T09_RUN:?set T09_RUN}/out/axes09_juglet_def3x_regen
 STAGE=$(cd "$(dirname "$0")" && pwd)
+. "$STAGE/sfs_localize.sh" || { echo "missing $STAGE/sfs_localize.sh (written by launch_e2e09.sh)" >&2; exit 3; }
 test -d "$AX" || { echo "missing $AX" >&2; exit 1; }
 N=$(ls "$AX" | grep -c 'Juglet_Piece_.*_Axis.xyz$' || true)
 echo "axes09_juglet_def3x_regen: $N piece axes"
@@ -115,8 +149,9 @@ sed -e 's#--job-name=t05-juglet#--job-name=t09-juglet#' \
     -e 's|^# submit363.sbatch -- ticket 363 Part B.*|# submit363 clone -- ticket 09 Stage 3: the four def_3x juglet repeats on axes extracted from the regenerated own surfaces (out/axes09_juglet_def3x_regen, native 3x tree units).|' \
     -e 's#RUN/out/axes05_juglet_def3x#RUN/out/axes09_juglet_def3x_regen#g' \
     -e 's#t05-juglet#t09-juglet#g' \
-    "$SRC"/submit_t05_juglet.sbatch > "$RUN"/submit_t09_juglet.sbatch
+    "$SRC"/submit_t05_juglet.sbatch | localize_replay juglet > "$RUN"/submit_t09_juglet.sbatch
 grep -q 'axes09_juglet_def3x_regen' "$RUN"/submit_t09_juglet.sbatch || { echo "juglet submit AXREF not rewritten" >&2; exit 1; }
+bash -n "$RUN"/submit_t09_juglet.sbatch || { echo "gate FAIL: transformed juglet sbatch does not parse in $RUN" >&2; exit 3; }
 cp -r "$AX" "$RUN"/out/axes09_juglet_def3x_regen
 cat > "$RUN/run.json" <<EOF
 {"runid": "$(basename "$RUN")", "ticket": 9, "tag": "t09-juglet", "commit": "$GIT7",
@@ -136,6 +171,8 @@ echo "jugsum $JID2 (afterok:$JID)"
 E2EJ
 
 chmod +x "$W/make_t09_e2e.sh" "$W/make_t09_juglet.sh"
+bash -n "$W/make_t09_e2e.sh" || { echo "[launch09] generated make_t09_e2e.sh does not parse" >&2; exit 3; }
+bash -n "$W/make_t09_juglet.sh" || { echo "[launch09] generated make_t09_juglet.sh does not parse" >&2; exit 3; }
 echo "[launch09] stage=$STAGE dep=${DEP:-none} stamp=$STAMP axes=$AXPOT"
 case "$STAGE" in
   3A) bash "$W/make_t09_e2e.sh" "$STAMP" "E G D J"

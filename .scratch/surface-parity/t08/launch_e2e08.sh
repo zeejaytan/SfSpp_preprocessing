@@ -32,6 +32,31 @@ NJUG=$(ls "$AXJ" | wc -l)
 
 record() { printf "%s\t%s\t%s\n" "$1" "$2" "$3" >> "$JOBS"; }
 
+# Ticket 18: the assembly build must land in node-local scratch, so every generated
+# submit script goes through the transformer published on origin/main. SFS_REPLAY_LOCALIZER
+# (absolute path) overrides it for testing before the merge.
+sfs_localizer_text() {
+  if [ -n "${SFS_REPLAY_LOCALIZER:-}" ]; then
+    case $SFS_REPLAY_LOCALIZER in
+      /*) ;;
+      *) echo "localize: SFS_REPLAY_LOCALIZER must be an absolute path" >&2; return 3 ;;
+    esac
+    cat -- "$SFS_REPLAY_LOCALIZER" || { echo "localize: cannot read $SFS_REPLAY_LOCALIZER" >&2; return 3; }
+    return 0
+  fi
+  git -C /data/gpfs/projects/punim2657/sfs_preprocessing \
+    show origin/main:scripts/remote/localize_assembly_replay.py || {
+      echo "localize: git show origin/main:scripts/remote/localize_assembly_replay.py failed in the canonical checkout" >&2
+      return 3; }
+}
+localize_replay() {
+  local mode=$1
+  local text
+  text=$(sfs_localizer_text) || return 3
+  [ -n "$text" ] || { echo "localize: transformer source is empty" >&2; return 3; }
+  python3 -c "$text" "$mode" || { echo "localize: transformer failed for mode $mode" >&2; return 3; }
+}
+
 make_pot() {
   local P=$1
   local SRC=$RUNS/20261109-1426_ecd5bb8_t319-pot$P
@@ -40,7 +65,7 @@ make_pot() {
   mkdir -p "$RUN"/logs "$RUN"/out "$RUN"/score "$RUN"/work/axes_k3
   cp -r "$SRC"/work/*.py "$SRC"/work/arm67.sh "$SRC"/work/shim "$SRC"/work/inc_src "$RUN"/work/
   sed -e "s#^AX_318=.*#AX_318=$AX08#" -e "s#--job-name=t319-pot$P#--job-name=t08-pot$P#" \
-      "$SRC"/submit.sbatch > "$RUN"/submit.sbatch
+      "$SRC"/submit.sbatch | localize_replay panel > "$RUN"/submit.sbatch
   cat > "$RUN"/run.json <<JSON
 {"runid": "${STAMP}_${GIT7}_t08-pot$P", "ticket": 8, "pot": "$P", "tag": "t08-pot$P",
  "commit": "$GIT7", "axes": "$AX08", "arms": ["${P}_MOR1", "${P}_MOR2", "${P}_K3R1", "${P}_K3R2"],
@@ -48,6 +73,7 @@ make_pot() {
 JSON
   grep -q "^AX_318=$AX08$" "$RUN"/submit.sbatch || { echo "gate FAIL: AX_318 not swapped in $RUN" >&2; return 3; }
   grep -q '_MOR1.*_MOR2.*_K3R1.*_K3R2' "$RUN"/submit.sbatch || { echo "gate FAIL: four arms missing in $RUN" >&2; return 3; }
+  bash -n "$RUN"/submit.sbatch || { echo "gate FAIL: transformed submit.sbatch does not parse in $RUN" >&2; return 3; }
   # K<=3 axes: the template writes these into $WORK/axes_k3 at job time, so the
   # directory must exist BEFORE submission (a missing dir silently gave the K3
   # arms an empty axis pack and zero candidates in the first 2A attempt).
@@ -87,8 +113,9 @@ make_juglet() {
       -e "s#SOURCE_COMMIT=4beb57f#SOURCE_COMMIT=2e951d9#" \
       -e "s#RUN/out/axes05_juglet_def3x#RUN/out/axes08_juglet_def3x_dedup#g" \
       -e "s#t05-juglet#t08-juglet#g" \
-      "$SRC"/submit_t05_juglet.sbatch > "$RUN"/submit_t08_juglet.sbatch
+      "$SRC"/submit_t05_juglet.sbatch | localize_replay juglet > "$RUN"/submit_t08_juglet.sbatch
   grep -q "axes08_juglet_def3x_dedup" "$RUN"/submit_t08_juglet.sbatch || { echo "gate FAIL: juglet AXREF not swapped" >&2; return 3; }
+  bash -n "$RUN"/submit_t08_juglet.sbatch || { echo "gate FAIL: transformed juglet sbatch does not parse in $RUN" >&2; return 3; }
   cat > "$RUN"/run.json <<JSON
 {"runid": "${STAMP}_${GIT7}_t08-juglet", "ticket": 8, "tag": "t08-juglet",
  "commit": "$GIT7", "axes": "$AXJ", "arms": ["juglet_own_xy_r1", "juglet_own_xy_r2", "juglet_own_xy_r3", "juglet_own_xy_r4"],
