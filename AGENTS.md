@@ -205,6 +205,12 @@ A run records itself as a directory under the shared run root:
     out/            whatever the run produced
 ```
 
+- **A build runs on node-local disk and leaves no tree behind.** Source
+  `/data/gpfs/projects/punim2657/agent/pr-workspace/scripts/run_from_commit.sh <CANON> <commit> <RUN>`
+  in the job to unpack the pushed commit into `$SRC` under `${TMPDIR:-/tmp}` (deleted when the
+  job exits), build in `$SRC/build` with `$SRC` bound into Apptainer, and never create or wipe
+  `RUN/build`. A job whose output a later job reads stages only those recipe files under
+  `RUN/work/...` and pins their hashes and the commit in `logs/` before it exits.
 - The append-only index is `/data/gpfs/projects/punim2657/SfSpp/runs/index.tsv`, header
   exactly `runid\tjobid\tcommit\ttag\tverdict\thuman_note` (tab-separated). `verdict` and
   `human_note` are written by a person or the coordinating session, never by the job.

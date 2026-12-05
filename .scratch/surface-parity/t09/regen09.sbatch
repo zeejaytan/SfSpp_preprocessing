@@ -17,6 +17,8 @@
 # of record (pots: 20261105-0445_9c5eec2_t305-lane-e2; juglet: 20261117-0430_d272313_t80-default-on
 # cell def_3x).  SFS_DEDUPE stays unset (the dedupe is the build's, not a switch) and
 # SFS_WALL_PAIR_FILTER stays unset, i.e. the Ticket 80 default ON.
+# The cell driver and stage55 instruments come from build09's durable copy in
+# work/t09/recipe; only an older already-built run falls back to its build/src recipe.
 # Submit from the run directory:  cd <RUN> && sbatch work/t09/regen09.sbatch
 set -uo pipefail
 
@@ -36,8 +38,10 @@ SHIPPED="SFS_PAPER_CHAIN=1 SFS_PAPER_THETA=3.4 SFS_PAPER_KAPPA=1.0 SFS_PAPER_NB=
 ENV3="SFS_NORMAL_MODE=radius SFS_NORMAL_RADIUS_MM=1.0 SFS_MERGE_CLUSTER_DOT=0.887 SFS_GROW_BASE_MM=1.5 SFS_GROW_BASE_THETA_DEG=25 SFS_TREE_UNITS_PER_MM=3.0"
 JUG="Juglet_Piece_1 Juglet_Piece_2 Juglet_Piece_3 Juglet_Piece_4 Juglet_Piece_5 Juglet_Piece_6 Juglet_Piece_7 Juglet_Piece_8 Juglet_Piece_9"
 LOGS=$RUN/logs
-CELLDRV=$RUN/build/src/.scratch/juglet-breaklines/stage66/run_cell66.sh
-INSTR=$RUN/build/src/.scratch/juglet-breaklines/stage55/instruments
+RECIPE=$RUN/work/t09/recipe
+CELLDRV=$RECIPE/stage66/run_cell66.sh
+INSTR=$RECIPE/stage55/instruments
+LEGACY=$RUN/build/src/.scratch/juglet-breaklines
 MESH_BIN=$RUN/bin-MeshPreprocessingHeadless
 EDGE_BIN=$RUN/bin-EdgeLineExtractionHeadless
 
@@ -54,8 +58,22 @@ fail() { local rc=$1; shift
 
 [ -x "$MESH_BIN" ] || fail 3 "binaries missing (run build09.sbatch first)"
 [ -x "$EDGE_BIN" ] || fail 3 "binaries missing (run build09.sbatch first)"
-[ -f "$CELLDRV" ] || fail 3 "run_cell66.sh missing from build/src"
-[ -d "$INSTR" ] || fail 3 "stage55 instruments missing from build/src"
+# ---- the recipe: the durable copy build09 staged, or an older run's build/src ----
+# Both components must come from the same place. One present and one missing is a partially
+# staged durable recipe: an error, never a silent mixture of the two.
+HAVE_CELL=0; [ -f "$CELLDRV" ] && HAVE_CELL=1
+HAVE_INSTR=0; [ -d "$INSTR" ] && HAVE_INSTR=1
+if [ "$HAVE_CELL" -eq 1 ] && [ "$HAVE_INSTR" -eq 1 ]; then
+  RECIPE_KIND=durable
+elif [ "$HAVE_CELL" -eq 0 ] && [ "$HAVE_INSTR" -eq 0 ]; then
+  RECIPE_KIND=legacy-build-src
+  CELLDRV=$LEGACY/stage66/run_cell66.sh
+  INSTR=$LEGACY/stage55/instruments
+  [ -f "$CELLDRV" ] || fail 3 "run_cell66.sh missing from work/t09/recipe and build/src"
+  [ -d "$INSTR" ] || fail 3 "stage55 instruments missing from work/t09/recipe and build/src"
+else
+  fail 3 "partially staged durable recipe in $RECIPE (run_cell66.sh=$HAVE_CELL instruments=$HAVE_INSTR)"
+fi
 
 mesh_of() { local stem=$1
   if [ -f "$CORP/Mesh/${stem}_Mesh_DS.obj" ]; then echo "$CORP/Mesh/${stem}_Mesh_DS.obj"
@@ -128,6 +146,7 @@ NDED=$(grep -ah "DEDUPE-27" "$OUTDIR"/pieces/*/mesh.log 2>/dev/null | wc -l)
 { echo "vessel=$VESSEL"; echo "task=$TASK"; echo "jobid=$JOBID"
   echo "pieces=$(echo $PIECES | wc -w)"; echo "cell_rc=$RC"
   echo "geom_files=$NGEOM"; echo "geom_missing_or_empty=$NMISS"; echo "dedupe27_lines=$NDED"
+  echo "recipe=$RECIPE_KIND"; echo "cell_driver=$CELLDRV"
   echo "utc=$(date -u +%FT%TZ)"; } > "$LOGS/regen_$VESSEL.txt"
 cat "$LOGS/regen_$VESSEL.txt"
 

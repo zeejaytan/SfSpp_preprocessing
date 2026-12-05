@@ -55,7 +55,7 @@ export SFS_IMPL="$SHIP/work/impl_t03"
 export PYTHONPATH="$SFS_IMPL:$SHIP/work:$WORK"
 
 cd "$RUN" || exit 1
-mkdir -p logs work/t06 pins mount build out score evidence renders \
+mkdir -p logs work/t06 pins mount out score evidence renders \
          axes/AUTHOR axes/OWN_NOV5 axes/OWN_NOV5_DEDUP axes/OWN_MAIN_T09 \
          panel/build panel/logs
 for pre in "$SHIP/work/t03_lib.py" "$T03E/trees/E_K3R1/E/MM/Ground Truth" "$CORP/Point/MANIFEST_released.tsv" "$SIF_CANON" "$OUT5/Pot_E_Piece_01.S0" "$T19/work/t19/build/Hierarchy-T19"; do
@@ -172,19 +172,29 @@ FARM="$RUN/work/mesh"; rm -rf "$FARM"; mkdir -p "$FARM"
 for p in $PIECES; do ln -sf "$(mesh_of "$p")" "$FARM/${p}_Mesh.obj"; done
 echo "[PREP] mesh farm: $(ls "$FARM" | wc -l) links"
 
-BT="$RUN/build/src"
-rm -rf "$RUN/build"; mkdir -p "$BT/build"
-git -C "$CANON" archive "$NEW_FULL" | tar -x -C "$BT" || fail 3 "git archive $NEW_FULL failed"
-[ -d "$BT/alglib" ] || cp -a "$CANON/alglib" "$BT/alglib"
-( cd "$BT/build" \
-  && "$APT" exec --bind /data:/data "$SIF_CANON" cmake -DCMAKE_BUILD_TYPE=Release .. \
-  && "$APT" exec --bind /data:/data "$SIF_CANON" make -j"$P" MeshPreprocessingHeadless EdgeLineExtractionHeadless
+# The tree is unpacked from the pushed commit by run_from_commit.sh into node-local $SRC
+# (under ${TMPDIR:-/tmp}) and deleted when the job exits, so nothing is built under RUN:
+# RUN/build is neither created nor wiped. $SRC is bound into Apptainer because /tmp is not /data.
+# The helper exits the batch shell itself when setup fails (its last line ends `|| exit 1`), so
+# the `||` on the source line cannot run. Its two refusals are checked here first, so a setup
+# failure still goes through fail 3 and writes the failure record, as the old build path did.
+git -C "$CANON" rev-parse --verify --quiet "$NEW_FULL^{commit}" >/dev/null 2>&1 \
+  || fail 3 "commit $NEW_FULL is not in $CANON; fetch it there from the login node first"
+[ -n "$(git -C "$CANON" for-each-ref --count=1 --contains "$NEW_FULL" --format='%(refname)' refs/remotes/)" ] \
+  || fail 3 "commit $NEW_FULL is on no origin/* branch: push it from the laptop or a cloud thread, then fetch"
+RFC=/data/gpfs/projects/punim2657/agent/pr-workspace/scripts/run_from_commit.sh
+source "$RFC" "$CANON" "$NEW_FULL" "$RUN" || fail 3 "run_from_commit $NEW_FULL failed"
+mkdir -p "$SRC/build"
+[ -d "$SRC/alglib" ] || cp -a "$CANON/alglib" "$SRC/alglib"
+( cd "$SRC/build" \
+  && "$APT" exec --bind "$SRC":"$SRC" --bind /data:/data "$SIF_CANON" cmake -DCMAKE_BUILD_TYPE=Release .. \
+  && "$APT" exec --bind "$SRC":"$SRC" --bind /data:/data "$SIF_CANON" make -j"$P" MeshPreprocessingHeadless EdgeLineExtractionHeadless
 ) > "$RUN/logs/build.log" 2>&1
-if [ -x "$BT/build/MeshPreprocessingHeadless" ] && [ -x "$BT/build/EdgeLineExtractionHeadless" ]; then
+if [ -x "$SRC/build/MeshPreprocessingHeadless" ] && [ -x "$SRC/build/EdgeLineExtractionHeadless" ]; then
   MESH_BIN="$RUN/bin-MeshPreprocessingHeadless"
   EDGE_BIN="$RUN/bin-EdgeLineExtractionHeadless"
-  cp -f "$BT/build/MeshPreprocessingHeadless" "$MESH_BIN"
-  cp -f "$BT/build/EdgeLineExtractionHeadless" "$EDGE_BIN"
+  cp -f "$SRC/build/MeshPreprocessingHeadless" "$MESH_BIN"
+  cp -f "$SRC/build/EdgeLineExtractionHeadless" "$EDGE_BIN"
   { echo "commit\t$NEW_FULL"; echo "MeshPreprocessingHeadless\t$(sha256sum "$MESH_BIN" | cut -d' ' -f1)";
     echo "EdgeLineExtractionHeadless\t$(sha256sum "$EDGE_BIN" | cut -d' ' -f1)"; } > "$RUN/binaries.sha256"
   cat "$RUN/binaries.sha256"
