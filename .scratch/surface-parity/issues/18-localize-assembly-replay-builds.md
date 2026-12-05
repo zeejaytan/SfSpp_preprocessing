@@ -1,8 +1,7 @@
 # 18: Build older SfS++ assembly replays on node-local storage
 
 **Answers:** none
-**Status:** ready-for-human (worker done 2026-12-05; lead acceptance check pending)
-**Branch:** 18-localize-assembly-replay-builds, in /c/PR/worktrees/sfs/18
+**Status:** resolved
 **Worker:** DeepSeek
 **Budget:** medium (5)
 **Hand-over:** DeepSeek V4.1 Flash in the laptop worktree. Lead acceptance check is outside the worktree.
