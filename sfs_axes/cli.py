@@ -21,6 +21,7 @@ import time
 
 import numpy as np
 
+from . import appendage
 from .io_axes import axis_filename, write_axes
 from .io_surfaces import read_surfaces
 from .potsac import UNION_MAX, UNION_SEEDS, adaptive_step, run_potsac, run_potsac_union
@@ -30,7 +31,7 @@ def extract_piece(surfaces_dir, out_dir, pot_id="A", frag_id=1, seed=0,
                   step=10, adaptive=False, truncate=False, verbose=False,
                   paper_chain=True, union_seeds=None, max_candidates=None,
                   line_rule=None, base_orient=None, tri_select=None,
-                  appendage_trim=None):
+                  appendage_trim=None, flag_out=None):
     """Run the full chain for one piece; write its assembly-layout axis file.
 
     Default (tickets 306 + 307): both walls whole, and the paper's candidate
@@ -60,6 +61,10 @@ def extract_piece(surfaces_dir, out_dir, pot_id="A", frag_id=1, seed=0,
     appendage_trim: forwarded to run_potsac_union; False disables the
     in-memory outer-wall appendage trim on the normalized path and reproduces
     pre-change axes byte-for-byte.
+    flag_out: optional TSV path for the non-destructive standalone-appendage
+    advisory; None uses SFS_AXES_APPENDAGE_FLAG_OUT and "" disables the output.
+    The flag is assessed only after write_axes, so axis bytes never depend on
+    this switch.
     """
     t0 = time.time()
     C0, C1 = read_surfaces(surfaces_dir, pot_id, frag_id,
@@ -84,6 +89,36 @@ def extract_piece(surfaces_dir, out_dir, pot_id="A", frag_id=1, seed=0,
             raise RuntimeError("piece %02d: no axis found" % frag_id)
     path = os.path.join(out_dir, axis_filename(pot_id, frag_id))
     write_axes(path, vt)
+
+    # Ticket 07: purely advisory, computed after the axis is on disk.  Any
+    # failure here reports -1 sentinels and never changes the axis file.
+    out_flag_path = (appendage.APPENDAGE_FLAG_OUT if flag_out is None
+                     else str(flag_out).strip())
+    if out_flag_path:
+        info = appendage.assess_standalone_appendage(C0, C1, vt)
+        reasons = ",".join(info.reasons) or "none"
+        stem = "%s_Piece_%02d" % (pot_id, frag_id)
+        print("[APPENDAGE-FLAG] stem=%s flagged=%d reasons=%s "
+              "l2_over_l1=%.4f thick_over_l2=%.4f wrap_deg=%.1f "
+              "med_norm_res=%.4f arm_spread_deg=%.2f"
+              % (stem, int(info.flagged), reasons, info.l2_over_l1,
+                 info.thick_over_l2, info.wrap_deg, info.med_norm_res,
+                 info.arm_spread_deg))
+        parent = os.path.dirname(os.path.abspath(out_flag_path))
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        header = ("stem\tflagged\treasons\tl2_over_l1\tthick_over_l2\t"
+                  "wrap_deg\tmed_norm_res\tarm_spread_deg\n")
+        fresh = (not os.path.isfile(out_flag_path)
+                 or os.path.getsize(out_flag_path) == 0)
+        with open(out_flag_path, "a") as fh:
+            if fresh:
+                fh.write(header)
+            fh.write("%s\t%d\t%s\t%.6f\t%.6f\t%.6f\t%.6f\t%.6f\n"
+                     % (stem, int(info.flagged), reasons, info.l2_over_l1,
+                        info.thick_over_l2, info.wrap_deg, info.med_norm_res,
+                        info.arm_spread_deg))
+
     dt = time.time() - t0
     d, p = vt[0:3, 0], vt[3:6, 0]
     print("piece %02d: K=%d mode=%s step=%d truncate=%s n=%d -> %s (%.1fs)"
@@ -156,6 +191,10 @@ def main(argv=None):
                          "the normalized union path (same as "
                          "SFS_AXES_APPENDAGE_TRIM=0); reproduces axes "
                          "byte-for-byte")
+    ap.add_argument("--flag-out", default=None,
+                    help="optional TSV path for non-destructive "
+                         "standalone-appendage advisory flags; overrides "
+                         "SFS_AXES_APPENDAGE_FLAG_OUT")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
     if "-" in args.pieces:
@@ -177,7 +216,8 @@ def main(argv=None):
                       line_rule=False if args.no_line_rule else None,
                       base_orient=False if args.no_base_orient else None,
                       tri_select=False if args.no_tri_select else None,
-                      appendage_trim=False if args.no_appendage_trim else None)
+                      appendage_trim=False if args.no_appendage_trim else None,
+                      flag_out=args.flag_out)
 
 
 if __name__ == "__main__":
