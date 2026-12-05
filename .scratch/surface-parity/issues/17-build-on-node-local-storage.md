@@ -1,8 +1,10 @@
 # 17: Move SfS++ Surface Parity builds to node-local storage
 
 **Answers:** none
-**Status:** ready-for-agent
-**Worker:** unassigned
+**Status:** in-progress
+**Working in:** Spartan quota follow-up (2026-12-05)
+**Branch:** 17-build-on-node-local-storage, in /c/PR/worktrees/sfs/17
+**Worker:** DeepSeek
 **Budget:** medium (5)
 **Hand-over:** DeepSeek V4.1 Flash, laptop worktree. Lead acceptance check is outside the worktree.
 
