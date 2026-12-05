@@ -4,8 +4,7 @@
 
 **Answers:** E3
 **Blocked by:** None (Ticket `06` merged; [Spec §2 Track 2 & §3 Seam 2d](../spec.md))
-**Status:** ready-for-review
-**Working in:** chat on Thinkbook16 (2026-12-05)
+**Status:** resolved
 **Branch:** 07-calibrate-and-add-standalone-appendage-flag, in /c/PR/worktrees/sfs/07
 **Worker:** dsh-appendage-07
 **Budget:** medium 5
@@ -124,4 +123,12 @@ Submit one compute job `.scratch/appendage-handling/t07/run07.sbatch` (`sapphire
 
 Status: ready-for-review
 End state: ready
+
+### Lead verification & resolution (2026-12-05)
+
+- `verified:` `sacct -j 36072944,36073502` -> both `COMPLETED 0:0` (`00:21:17` and `00:01:53`, `sapphire`, `8` CPUs)
+- `verified:` `artifacts/appendage-handling-07/logs/pytest.txt:12` -> `107 passed, 1 warning in 87.99s`
+- `verified:` `artifacts/appendage-handling-07/evidence/flag_summary.tsv:2-3` -> `corpus_t09` `0/157` FPR (`0.0%`), `excluded_t02` `4/21` flagged (`3/5` `primary_5`: `Pot_C_Piece_05`, `Pot_C_Piece_07`, `Pot_D_Piece_30`; `1/3` `ambig_3`: `Pot_J_Piece_14`; `0/13` `excl_body`)
+- `verified:` `accept.py` -> `GIT_AND_SCOPE: PASS`; `DELIVERABLES: PASS`; `MODULE_AND_EDGE_CASES: PASS`; `check_worker_trailer.py` -> `2/2` code commits valid
+- `verified:` `read_file` on `artifacts/appendage-handling-07/renders/Standalone_flagged_contact_sheet.png` -> `6` pieces × `2` panels (`3D + XZ`), `20 mm` scale bars, clean non-overlapping layout
 
