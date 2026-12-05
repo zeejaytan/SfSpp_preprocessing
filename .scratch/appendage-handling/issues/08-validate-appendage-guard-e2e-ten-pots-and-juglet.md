@@ -154,7 +154,7 @@ Best-of-4: `9/9`, `0.472 mm`, `12/18`, `4/4`, reached by 2/4 repeats.
 | Heavy work on Spartan compute nodes; poll all jobs to final `sacct` | yes | `evidence/jobs.tsv` 36 rows all terminal; `logs/run_status.txt` per-job End + UTC; `SPARTAN_SSH=C:/Windows/System32/OpenSSH/ssh.exe` |
 | Corpus unchanged | yes | `logs/corpus_md5_{before,after}.txt` byte-identical, 1803 files, `CORPUS-UNCHANGED` |
 | Stage 1 opt-out parity 157/157, active 155/157, RUN09 157/157, flags 158 lines, Juglet guards | yes | `evidence/optout_cmp.tsv`, `evidence/appendage_flags_157.tsv`, `logs/extract08_summary.json`, `logs/pytest.txt:13` |
-| `runs/index.tsv` rows appended with blank verdict/note | yes | 14 t08 rows (2 stage-1, 10 pots, 2 juglet/jugsum) + report row; verdict and human_note blank |
+| `runs/index.tsv` rows appended with blank verdict/note | yes | 20 rows with commit `431fcda` at `index.tsv:1069-1070,1073-1090` (2 stage-1, 10 pots, 8 juglet/jugsum including superseded + array retries); all verdict/human_note blank; no `t08-report` row |
 | All effective jobs `COMPLETED 0:0`; superseded failures documented | yes | `jobs.tsv`: 30 `0:0`, six superseded failed/cancelled kept; `check08.py:91-110` |
 | 20/20 K3 guard repeats at their floors | **no** | `pots_e2e.tsv`: 18/20; `J_K3R1` 6/11 8/21, `J_K3R2` 5/11 4/21 |
 | Pot J >=8/11, >=16/21, 5/5 J01 seams | **no** | `pots_e2e.tsv` J rows; `potj_seams.tsv` 0/5 on both arms |
