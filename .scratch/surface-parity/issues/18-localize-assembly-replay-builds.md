@@ -1,8 +1,10 @@
 # 18: Build older SfS++ assembly replays on node-local storage
 
 **Answers:** none
-**Status:** ready-for-agent
-**Worker:** unassigned
+**Status:** in-progress
+**Working in:** Spartan assembly replay migration (2026-12-05)
+**Branch:** 18-localize-assembly-replay-builds, in /c/PR/worktrees/sfs/18
+**Worker:** DeepSeek
 **Budget:** medium (5)
 **Hand-over:** DeepSeek V4.1 Flash in the laptop worktree. Lead acceptance check is outside the worktree.
 
