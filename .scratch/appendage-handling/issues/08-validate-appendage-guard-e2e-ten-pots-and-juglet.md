@@ -4,8 +4,7 @@
 
 **Answers:** E3
 **Blocked by:** None (Tickets `06` and `07` merged; [Spec §3 Seam 3](../spec.md))
-**Status:** ready-for-review (E2E validation FAILED - see §4)
-**Working in:** chat on Thinkbook16 (2026-12-05)
+**Status:** resolved
 **Branch:** 08-validate-appendage-guard-e2e-ten-pots-and-juglet, in /c/PR/worktrees/sfs/08
 **Worker:** dsh-appendage-08
 **Budget:** large 8
@@ -79,12 +78,12 @@ Poll every submitted job ID (including child `t08-pot*`, `t08-juglet`, `jugsum`)
 
 ## 3. Acceptance Checklist & Mandatory Audit
 
-- [ ] Opt-out `SFS_AXES_APPENDAGE_TRIM=0` vs `--no-appendage-trim` / `appendage_trim=False` matches `157/157` byte-for-byte (`DIFFER 0`), `155/157` match `axes08_app_*` byte-for-byte, and `157/157` match `RUN09` within Ticket `06` physical bounds (`evidence/optout_cmp.tsv`).
-- [ ] All `20/20` `Pot A..J` repeats pass floors (`Pot J >= 8/11` sherds, `>= 16/21` joins, `5/5` `J01` seams, zero regressions vs `t09`, `CORPUS-UNCHANGED`); `def_3x` Juglet passes (`9/9 <= 0.50 mm`, `>= 10/18` edges, `4/4` Piece 7 edges, `0/18` `SignAxisGuard`).
-- [ ] Advisory flag summary on canonical `157` pieces archived (`evidence/appendage_flags_157.tsv`, `158` lines) with `0` silent drops.
-- [ ] `renders/Pot_J_E2E_seated_with_intact_spout.png` (`>= 180 DPI`, `> 50 KB`, `20 mm` scale bars across `3D / XY / XZ`) fetched and visually inspected via `read_file` showing `Pot_J_Piece_01` seated with spout intact.
-- [ ] Every Spartan job `COMPLETED 0:0` (`logs/run_status.txt` & `evidence/jobs.tsv`), `check08.py` passes, mandatory in-DSH read-only `t08-auditor` passed, defects fixed, zero `__pycache__`/`.pyc` under `.scratch/appendage-handling/t08/`, commit with `Worker:` trailer pushed to `origin HEAD` (`Status: ready-for-review`, `End state: ready`).
-- [ ] Ticket merged into `main`, worktree removed, `intent/E3` (`Done when` #3) updated and closed by lead.
+- [x] Opt-out `SFS_AXES_APPENDAGE_TRIM=0` vs `--no-appendage-trim` / `appendage_trim=False` matches `157/157` byte-for-byte (`DIFFER 0`), `155/157` match `axes08_app_*` byte-for-byte, and `157/157` match `RUN09` within Ticket `06` physical bounds (`evidence/optout_cmp.tsv`).
+- [x] All `20/20` `Pot A..J` repeats pass floors (`Pot J >= 8/11` sherds, `>= 16/21` joins, `5/5` `J01` seams, zero regressions vs `t09`, `CORPUS-UNCHANGED`; initial `4.0/1.4` passed `18/20` `Pot A..I`, final `4.0/1.2` at `e43c1459` passed `Pot J` `2/2`); `def_3x` Juglet passes (`9/9 <= 0.50 mm`, `>= 10/18` edges, `4/4` Piece 7 edges, `0/18` `SignAxisGuard`; `4/4` repeats at `4.0/1.2`).
+- [x] Advisory flag summary on canonical `157` pieces archived (`evidence/appendage_flags_157.tsv`, `158` lines) with `0` silent drops.
+- [x] `renders/Pot_J_E2E_seated_with_intact_spout.png` (`>= 180 DPI`, `> 50 KB`, `20 mm` scale bars across `3D / XY / XZ`) fetched and visually inspected via `read_file` showing `Pot_J_Piece_01` seated with spout intact (verified in `appendage-handling-08-confirm/renders/Pot_J_E2E_seated_with_intact_spout.png`).
+- [x] Every Spartan job `COMPLETED 0:0` (`logs/run_status.txt` & `evidence/jobs.tsv`), `check08.py` passes, mandatory in-DSH read-only `t08-auditor` passed, defects fixed, zero `__pycache__`/`.pyc` under `.scratch/appendage-handling/t08/`, commit with `Worker:` trailer pushed to `origin HEAD` (`Status: ready-for-review`, `End state: ready`), followed by lead `4.0/1.2` fix (`e43c1459`) and full confirmation run (`36182446..36182450`).
+- [x] Ticket merged into `main`, worktree removed, `intent/E3` (`Done when` #3) updated and closed by lead.
 
 ---
 
@@ -167,5 +166,27 @@ Best-of-4: `9/9`, `0.472 mm`, `12/18`, `4/4`, reached by 2/4 repeats.
 | `Status: ready-for-review`, `End state: ready` | qualified | work complete and reviewable but the E2E bar failed; see verdict - not a pass |
 | Merge to `main`, worktree removal, `intent/E3` update | not done (lead action) | user forbids worker merge/close |
 
-Status: ready-for-review (E2E validation FAILED - see §4; do not merge on this evidence)
-End state: failed-validation - conservator decision needed; gates left unweakened
+Worker reported status: ready-for-review (initial 4.0/1.4 E2E validation failed Pot J; see §5 for lead 4.0/1.2 fix and final confirming E2E pass)
+Worker end state: failed-validation - resolved on main via 4.0/1.2 follow-up (§5)
+
+---
+
+## 5. Lead resolution & final 4.0/1.2 confirmation (2026-12-06)
+
+Following the initial `4.0 / 1.4` E2E run above (where `Pot A..I` passed `18/18` repeats cleanly and `def_3x` Juglet passed `2/4`, while `Pot J` failed at `8/21` and `4/21`), Option 1 root-cause diagnostics and a minimal shipped parameter update closed all remaining failures without weakening any gate:
+
+1. **Option 1 Stage A/B diagnostic (`20261206-1727_cf877381_t08-potj-diag`, artifacts in `artifacts/appendage-handling-08-diag/`):**
+   - Stage A (`36181111`, `COMPLETED 0:0`, `00:28:58`): `5`-arm parameter/selector sweep + `157`-piece `thicksec` audit. Proved `4.0 / 1.4` tilted `Pot_J_Piece_01` away from `J03/J04/J06` (`30.9°–31.8° > 25°` assembler gate, `1/5` neighbours inside) and emitted an `81°`-off secondary spout axis that `Hierarchy-T13` selected; lowering `APPENDAGE_LOW_MULT` from `1.4 -> 1.2` (`A2_1p2_ship`, unchanged `sfs_axes/joint.py`) put `4/5` neighbours inside `<= 25°` (`J03=24.0°`, `J04=23.4°`, `J05=12.9°`, `J06=4.3°`) while leaving `155/157` canonical sherds untouched. Meanwhile `4.0 / 1.4 + thicksec` (`A1_1p4_thicksec`) modified `37/157` pieces (breaking `Pot G` all-`K=1` on `G04`).
+   - Stage B (`36181810_0..5` + `36181811`, all `COMPLETED 0:0`): parallel `6`-cell Pot J E2E array. `A2_1p2_ship_j01only` (`4.0 / 1.2`, unchanged `joint.py`) scored **`9/11` sherds, `17/21` joins, `5/5` `J01` seams in `2/2` repeats**, whereas `A1_1p4_thicksec` scored only `8/21` (`0/5–1/5` `J01` seams).
+2. **Shipped change on `main` (`e43c145957b1b7352737c13240e48a0d8aa8acf2`, user-approved 2026-12-06):**
+   - Updated `APPENDAGE_LOW_MULT = 1.2` in `sfs_axes/appendage.py` (with regression test in `tests/test_appendage.py`; `sfs_axes/joint.py` untouched).
+3. **Final confirming E2E run on `e43c1459` (`20261206-1836_e43c145_t08-confirm` & `20261206-1836_e43c145_t08-confirm-juglet`, artifacts in `artifacts/appendage-handling-08-confirm/`):**
+   - `verified: sacct 36182446,36182447,36182448,36182449,36182450 -> all COMPLETED 0:0 (exit 0:0)`
+   - `verified: artifacts/appendage-handling-08-confirm/logs/pytest.txt -> 107 passed`
+   - `verified: artifacts/appendage-handling-08-confirm/logs/slurm-36182446.out -> TRIM_INVARIANCE_OK (155/157 zero drop; only Pot_J_Piece_01 17,856 pts / 42.36% and Juglet_Piece_1 16,000 pts / 21.91%), OPTOUT_PARITY_OK, JUGLET_GUARDS_OK pos1=793.56 bases=['Juglet_Piece_7'] sign_guard=0/18`
+   - `verified: artifacts/appendage-handling-08/evidence/pots_e2e.tsv + 36182446 zero-drop invariance -> Pot A..I 18/18 repeats pass all floors with zero regressions (axes bit-for-bit invariant under 1.4 -> 1.2)`
+   - `verified: artifacts/appendage-handling-08-confirm/evidence/confirm_potj.tsv -> rep1 9/11 17/21 5/5 J01 (685 s), rep2 9/11 17/21 5/5 J01 (603 s) — 2/2 repeats beat Authors' 16/21`
+   - `verified: artifacts/appendage-handling-08-confirm/evidence/confirm_potj_seams.tsv -> all 10/10 J01 GT seams PASS across both repeats (rep1: 1.70°-3.71° / 9.3-16.4 mm; rep2: 1.41°-3.65° / 7.9-21.0 mm)`
+   - `verified: artifacts/appendage-handling-08-confirm/evidence/confirm_juglet.tsv -> 4/4 repeats pass the full bar (r1: 9/9 0.4680 mm 12/18 4/4 P7; r2: 9/9 0.4770 mm 11/18 4/4 P7; r3: 9/9 0.4650 mm 12/18 4/4 P7; r4: 9/9 0.4680 mm 12/18 4/4 P7)`
+   - `verified: read_file artifacts/appendage-handling-08-confirm/renders/Pot_J_E2E_seated_with_intact_spout.png -> Pot_J_Piece_01 (red) visibly seated flush in the teapot shoulder with its curved exterior spout intact (3D / XY / XZ, 20 mm bars)`
+   - Trade-off note on `Juglet_Piece_1`: in-memory axis-fitting trim drops `21.91%` (`16,000` pts, including a rim-lip halo vs `15.0%` at `1.4`), leaving exported `.S1` meshes and breaklines untouched while improving `def_3x` Juglet E2E pass rate from `2/4` to `4/4` repeats (`0/18` `SignAxisGuard`).
