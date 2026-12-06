@@ -22,7 +22,7 @@ from scipy.spatial import cKDTree
 # Environment toggles and constants (spec section 1 / ticket :20-22).
 APPENDAGE_TRIM = os.environ.get("SFS_AXES_APPENDAGE_TRIM", "1") not in ("", "0")
 APPENDAGE_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_MULT", "4.0"))
-APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.4"))
+APPENDAGE_LOW_MULT = float(os.environ.get("SFS_AXES_APPENDAGE_LOW_MULT", "1.2"))
 # Ticket 07 Track 2: non-destructive standalone-appendage advisory output.
 APPENDAGE_FLAG_OUT = os.environ.get("SFS_AXES_APPENDAGE_FLAG_OUT", "").strip()
 # Scale-free decision thresholds, frozen from the 2026-12-05 178-piece T07
@@ -36,7 +36,7 @@ FLAG_THICK_L2_MIN = 0.22
 FLAG_WRAP_MAX = 45.0
 FLAG_MED_NORM_MIN = 0.052
 FLAG_ARM_SPREAD_MIN = 12.0
-# Calibrated by the 2026-12-04 two-piece 4.0x sweep (40.7% cut on Pot_J_Piece_01, 10.47 deg to donor; clean rim on Juglet_Piece_1).
+# Calibrated by Stage B Pot J E2E (2026-12-06): 1.2x seats Pot_J_Piece_01 5/5 seams (17/21 in 2/2 repeats) while leaving 155/157 sherds untouched.
 MIN_KEEP_FRAC = 0.40
 MIN_KEEP_PTS = 200
 
@@ -84,7 +84,7 @@ def trim_outer_appendages(C0, C1, max_thick_mult=None, low_thick_mult=None,
         Only points farther than this times the median wall thickness seed a
         drop.  Setting low_thick_mult equal to it recovers the single-pass rule.
     low_thick_mult : float or None
-        Flood-fill threshold; None uses APPENDAGE_LOW_MULT (calibrated default 1.4).
+        Flood-fill threshold; None uses APPENDAGE_LOW_MULT (calibrated default 1.2).
         Candidate points connected to a seed are dropped even when their own
         distance is below the high threshold.
     min_keep_frac, min_keep_pts : safety floor on the retained point count.
