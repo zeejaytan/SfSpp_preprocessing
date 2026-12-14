@@ -47,6 +47,27 @@ The whole OBJ-to-reassembly chain and this step's place in it:
 
 ### A reference can be the broken thing (read this before quoting any score)
 
+**Pot D 25 and 26 supply the same sherd twice** (2026-12-15, assembly S5).
+The OBJs differ in triangulation (9,204 vs 8,391 vertices). Rigidly aligning the
+entire objects, the 95th percentile distance from vertices to 100,000 independent
+surface samples on the other is 0.1622 and 0.1590 mm. The corresponding distances
+perpendicular to the surface are 0.0498 and 0.0461 mm. The same pits and all three
+fracture faces coincide. Each released Point cloud and Surface_0 matches its own
+mesh in scanner coordinates (95th percentile within 0.20 mm of 70,000 samples).
+The released poses put their area centres about 215 mm apart.
+
+At those poses, 79–83% of the sampled points within 0.6 mm of D25 on neighbours
+15, 24 and 29 have opposing normals (dot product below −0.75). For D26 on 3, 13
+and 16 the figure is 25–33%, with visible penetration on two sides. Treat D26
+as an input conflict. Keep raw scores intact, count the repeat explicitly and
+leave its intended site open. No replacement sherd has been established.
+
+Evidence in `SfSpp/runs/20261215-1048_8922de9_s5-fit-check/keep/` on Spartan,
+steps `double`, `source-crosscheck` and `sites-D`, each with a log and renders.
+See [aligned scans](../../../structure-from-sherds-pp/artifacts/mixed-tray/double/D25-D26.png)
+and [both reference sites](../../../structure-from-sherds-pp/artifacts/mixed-tray/sites-D/D-sites.png)
+on the laptop. Original data unchanged.
+
 **Pot J 09 — do not score against the authors' breaklines on this piece** (conservator's ruling, 2026-10-24,
 ticket 289). Their interior line runs 1-2 mm inside the sherd's real edge; their exterior line leaves the
 edge for about 41 mm and crosses the flat of the face, up to 10.4 mm from ours. Both of our lines follow the

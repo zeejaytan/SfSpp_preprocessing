@@ -30,6 +30,9 @@ quoting a score on any piece named here.
   295). Corpus tally: 283 of 291.
 - **Pot D 18 and 29:** their released axis files are defective, so a miss there says nothing
   about our method. Do not "fix" the corpus (ticket 301).
+- **Pot D 25 and 26:** the two released meshes represent the same sherd. D25 fits its
+  assigned neighbours. D26 overlaps two of its assigned neighbours. Flag the repeat and
+  report the full input denominator alongside any distinct-sherd count (SfS++ S5).
 - **The assembler reads only Breakline_0, the interior line,** so a wrong Bl1 cannot change a
   seating result.
 - **A wrong reference is rare, not a licence:** 265 edgelines sit within 2 mm of the authors'
