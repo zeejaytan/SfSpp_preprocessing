@@ -33,6 +33,10 @@ quoting a score on any piece named here.
 - **Pot D 25 and 26:** the two released meshes represent the same sherd. D25 fits its
   assigned neighbours. D26 overlaps two of its assigned neighbours. Flag the repeat and
   report the full input denominator alongside any distinct-sherd count (SfS++ S5).
+- **F01/F04, G03/G06, H01/H05, I01/I06:** applying the supplied poses to the released
+  meshes puts solid clay inside neighbouring pieces. Keep the published positions and
+  the scoring denominators. Do not infer millimetre accuracy from agreement with
+  these references (SfS++ S5, sections in the notes).
 - **The assembler reads only Breakline_0, the interior line,** so a wrong Bl1 cannot change a
   seating result.
 - **A wrong reference is rare, not a licence:** 265 edgelines sit within 2 mm of the authors'

@@ -47,6 +47,28 @@ The whole OBJ-to-reassembly chain and this step's place in it:
 
 ### A reference can be the broken thing (read this before quoting any score)
 
+**Overlap in four released mesh pairs at the supplied positions** (2026-12-16,
+assembly S5). Apply each released `_T.txt` to its own original OBJ. For one pair
+per inspected pot, a point lies inside both watertight meshes. The minimum
+distance from that point to either surface is 0.8521 mm for F01/F04,
+1.1175 mm for G03/G06, 1.3918 mm for H01/H05 and 1.0389 mm for I01/I06.
+These are radii of balls inside both pieces. They are lower bounds on the
+observed overlap, not measures of whole-pot accuracy. The pairs were chosen
+to illustrate overlap. They do not estimate how common it is.
+
+The solid angle test gives a winding number of 1 for each of eight meshes.
+Independent ray counts were odd for ten directions per mesh. Distances from
+the triangle and segment check agreed with a second calculation on
+non-degenerate faces to 0.000001 mm. For the same cut holding the first sherd
+fixed, the fitted second sherd no longer contains the marked point. This
+does not prove contact everywhere else. Keep all scores against the supplied
+poses. Do not use their distance alone to decide a physical fit.
+
+See [the matching cuts](../../../structure-from-sherds-pp/artifacts/mixed-tray/sections-v2/reference-sections.png).
+Spartan `SfSpp/runs/20261216-0008_c279e0f_s5-bench/keep/`, steps `sections-v2`
+and `check-raw`, assembly commit 9495055, `hpc/analysis/tray_sections.py`.
+No original files changed.
+
 **Pot D 25 and 26 supply the same sherd twice** (2026-12-15, assembly S5).
 The OBJs differ in triangulation (9,204 vs 8,391 vertices). Rigidly aligning the
 entire objects, the 95th percentile distance from vertices to 100,000 independent
