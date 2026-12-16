@@ -47,6 +47,25 @@ The whole OBJ-to-reassembly chain and this step's place in it:
 
 ### A reference can be the broken thing (read this before quoting any score)
 
+**Six vessels with overlapping clay at supplied positions** (2026-12-16,
+assembly S5). For the first 100-scan tray, the same search over all 918
+pairs within fitted groups excluded 53 pairs with open or inconsistently
+wound surfaces. Of 865 testable pairs, a ball at least 0.70 mm across was
+inside both sherds in 119 pairs at the reference poses. C contributed 1,
+E 15, F 8, G 12, H 22 and I 61. The ball diameters in C02/C03 and E13/E28
+were 1.08 and 2.88 mm. These are examples of conflict, with no conclusion
+about which member is misplaced. This sample cannot clear A or B.
+
+The test checked every triangle for distance from the centre, then
+independently verified inside/outside by 1,428 ray counts. The same probe
+found no ball that large at fitted positions. A miss cannot rule out
+smaller or unsampled intersections. The original scores stand.
+
+See [the matched sections](../../../structure-from-sherds-pp/artifacts/mixed-tray/solid-full100/overlap-reference.png)
+and [the per-pair record](../../../structure-from-sherds-pp/artifacts/mixed-tray/solid-full100/overlap.json).
+Spartan job 37045714, steps `solid-full100` and `rays-real`, using
+the frozen `full100` trial from 37032392.
+
 **Overlap in four released mesh pairs at the supplied positions** (2026-12-16,
 assembly S5). Apply each released `_T.txt` to its own original OBJ. For one pair
 per inspected pot, a point lies inside both watertight meshes. The minimum
