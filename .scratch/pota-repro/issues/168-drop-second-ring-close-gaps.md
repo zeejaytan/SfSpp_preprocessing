@@ -8,7 +8,7 @@ GOAL: THE CURATED EDGE IS THE TRUE BREAKING EDGE ONLY, AND THE WALK TRACES ALL O
 168-cut (lead-run planar section: wall stops at rim both sides, air between),
 149 (thin-line walk + honest uncovered spans), 144 (M144 recovery), 161 (mesh overlay).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User ruling (verbatim, 2026-10-20):** the mesh is not watertight -- it is an imperfect scan with unseen areas left open (not solid clay). Call the hole a special case: the mesh itself is defective. Remove the second ring (the false loop around the hole) and use what is left. Remaining problem: the walker still cannot trace the whole real breaking edge -- gaps are left. Solve that.
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 12-axle-finder-redesign (frozen finder + V5 evidence below).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-15)
 

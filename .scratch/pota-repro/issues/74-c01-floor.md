@@ -6,7 +6,7 @@
 
 **Blocked by:** 73 (S24 lands 2/3+1/3 ×3 bit-identical, jobs 33286981/33286982/33286983 COMPLETED; seated edge 02-04 rel-ang 2.52° / rel-tr 17.37mm; S2 0/3; C01 unplaced; renders eye-checked) + 72 (C01 lip shredded at segmentation — S0 toseq 39% partial arc/14 components, S1 0%; no sampling/normal knob recovers) + 39 (J's 10-18mm floor — same family? compare).
 
-**Status:** results-in (worker 2026-10-18, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-18, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-18 — COMMIT NOTHING; lead to commit)
 

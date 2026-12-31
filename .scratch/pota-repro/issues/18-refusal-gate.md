@@ -6,7 +6,7 @@
 
 **Blocked by:** 17-poth-diagnosis (mechanism + thresholds + protocol below).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position (from 17, jobs 33108716/33108743/33109148):** Pot H's collapse is a stack of three proven effects — base-type fragments (H01–H04: normals 2–25° off-axis, fragments touch the axis) with truth support 6–17% under the 10% minfrac floor; vote dilution + x1.1 dedup kills on multi-axis pieces; per-axis support below any identifiability floor (vote-best GM 1.6–1.85/pt on H vs ≤1.2 on all passing). Proposed gate (finder-observable only, no shipped key): REFUSE when BOTH (1) vote-best GM cost > 1.4/pt AND (2) round-1 peel-winner share < 0.20. Thresholds provisional — confirm on the full B–J distribution (especially J tails) in this ticket.
 

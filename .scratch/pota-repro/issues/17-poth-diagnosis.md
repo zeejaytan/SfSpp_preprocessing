@@ -6,7 +6,7 @@
 
 **Blocked by:** 10-axle-generalise (frozen cross-pot evidence below).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position (from 10, jobs 33106488–33106709):** Pot H 1/11 — only H10 direction-passes (3.03°, position 21.97 over). H01/H03/H04 return nset=0 (finder finds nothing); the rest return 1–2 modes against 2–6 shipped axes, all direction-failed (13–85° off). Point counts 276–2119 throughout — small fragments, multi-axis everywhere. Frozen finder: `.scratch/pota-repro/p15-stage/axle_finder/` (committed). Compare with the passing small pieces that DO work (e.g. G pot 7/7, D01–D16) and with the D17–D32/J tails (same small-multi signature, partial passes) to isolate what makes H wholesale rather than partial.
 

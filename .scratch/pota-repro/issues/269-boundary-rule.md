@@ -1,7 +1,7 @@
 # 269 — The boundary line sits 4 mm up the roll-over: what does the paper say it should be?
 
 Answers: E1
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

@@ -6,7 +6,7 @@
 
 **Blocked by:** 18-refusal-gate (frozen finder + shipped refusal gate below).
 
-**Status:** results-in — worker run 2026-10-16: fresh bundle rebuilt from committed sources (SFS-T13, HEAD 84ba640), gate 15/15 patched / 12/15 ablated reproduced; refusal gate admits 8/8 on fresh surfaces (0 refused); E2E at k=5/b=3 with same-binary ORIG control 8/8 + 15/15 (run valid): fresh-ablated 7/8 + 11/15 (only p2 off, 103 deg), fresh-patched 7/8 + 7/15 (p2 unseated, patch poison). No commits; Comments-only edit.
+**Status:** resolved — worker run 2026-10-16: fresh bundle rebuilt from committed sources (SFS-T13, HEAD 84ba640), gate 15/15 patched / 12/15 ablated reproduced; refusal gate admits 8/8 on fresh surfaces (0 refused); E2E at k=5/b=3 with same-binary ORIG control 8/8 + 15/15 (run valid): fresh-ablated 7/8 + 11/15 (only p2 off, 103 deg), fresh-patched 7/8 + 7/15 (p2 unseated, patch poison). No commits; Comments-only edit. — written into E1 (2026-12-31)
 
 **Starting position:**
 - Rims: fresh Pot A bundle with the SFS-T13 second-chance walk (ticket 13, committed) — gate 15/15 patched arm, 12/15 ablated arm (ticket 13 evidence). Rebuild the bundle from current sources; do not hand-assemble.

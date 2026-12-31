@@ -1,7 +1,7 @@
 # 270 — Why does the lip join the surface? (one cluster, or two merged?)
 
 Answers: E1
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

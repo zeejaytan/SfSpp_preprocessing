@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 135 (hit-list #2: R36/R46 rescan to new void-mids O36/O46; candidates UNKNOWN on file; zero-yield promotes both spans to chaining-class) + 132 (O41 license excludes these by construction; wide-license precedent) + 131 (pool-empty precedent: state pool first)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the rescan tested. Rule (ORIG-free, stated before running): ROR-6 rejects + r1 empty-sector PASS (123 verbatim) + disp<=2.5 + dmid<=5 to NEW void-mids O36 and O46 (fresh span license — 133's O41 license excludes these by construction) + dedupe + ROW40-exclusion. Candidate pool stated first (133's reject-seat list seats nothing at 36/37/46/47 — verify on the 282 bag). Test: admit survivors, walk + gate (greedy AND M134d-form recovery only if greedy lands — state choice first). Success bar: uncovered below 8 AND junk 0 AND gate at/below 4.2488 AND unique >=278. If pool empty at license or survivors strand, refute with the sequencing — both spans promote to chaining-class (C36/C46) and detection closes on the remnant.
 

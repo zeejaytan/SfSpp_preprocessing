@@ -6,7 +6,7 @@
 
 **Blocked by:** 67 (doubled-loop bound: C01 run2 152 + run3 211 each ~5.5mm off ORIG + cross-mouth spur run1 29; C04 outer loop 134 + 48-pt fold-back + 9-pt nub; C03 single arc fails via neighbours; C02 same disease + finder axle miss; guilty stage getPointsInSequence greedy K=50 no heading guard; enabler PCL BoundaryEstimation r=4mm; screening-only) + 66 (ordering-null ×3 stands) + 21 (RegionGrowing split precedent: SFS-T21 normal-sign split).
 
-**Status:** results-in — SPLIT-SELECT measured NULL (jumps→0 on both arms, gate flat, E2E 0/3+0/3 ×3 bit-identical both arms; no in-file loop sits on the shipped contour — content disease confirmed, category 1 stands)
+**Status:** resolved — SPLIT-SELECT measured NULL (jumps→0 on both arms, gate flat, E2E 0/3+0/3 ×3 bit-identical both arms; no in-file loop sits on the shipped contour — content disease confirmed, category 1 stands) — written into E1 (2026-12-31)
 
 **Starting position:** split each C Bl_0 at >5mm gaps into one-loop components, drop spurs/fold-backs, select the inner loop via Surface standoff probe (predicted: Bl_0 ≈ ORIG counts already in file as run sizes; jumps→0 with no reorder; fresh-vs-shipped med ~5.6→~1-2mm). Fresh-only scratch copies; bundle references pota67/pota66/pota39 C bundles (read-only). Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only. C02 axle still finder-side (orthogonal, per 66).
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 14-piece6-diagnosis (mechanism + protocol below).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position (from 14, job 33092580):** on P06 the vote ranks the shipped axle 1/6000 (GM cost 1477 vs 1516, +2.7%), but fixed-orient Huber-W=1 refine walks it to 8.21°/24.75mm — the selection minimum is not the refinement fixed point. Same walk-away on all four fit pieces (V1f). Frozen code: `.scratch/pota-repro/p12-stage/axle_finder/` (committed) + Spartan `potsac-p12-run/`.
 

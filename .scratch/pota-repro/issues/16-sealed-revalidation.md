@@ -6,7 +6,7 @@
 
 **Blocked by:** 15-gm-refine-align (frozen GM finder + P06 confirmation below).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position (from 15, jobs 33093376/33093867):** one-line GM change in `af_refine_raw.m` (p15-stage, committed after landing; `p12-stage/` remains the pre-fix record). Refine-from-shipped 4/4 on fit; P06 chain direction 8.19°→2.00° (position 6.07mm reported). Standing score: 6/8 under the position-conditional bar (P01–P06 direction-pass; P01/P05 at the material floor). Honest remainder: near-tie selection — peel-by-inlier-count can't split modes 26 points apart (P06 counts [6555 6540 6528]).
 

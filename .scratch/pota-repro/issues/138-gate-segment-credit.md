@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 137 (floor proof: 8 is the floor on 282 under POINT-gate; licensed C96 segment passes 2.51/2.99mm from O96/O97; forwards: gate-form ticket on crediting crossings) + all gate tickets (5mm cover standard already in use)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** a gate-form ruling with measurements. Question: the campaign's cover standard is "within 5mm" — the point-gate credits an ORIG point when the nearest walk POINT is within 5mm. A licensed bridge SEGMENT passing 2.51mm from O96 is within the same 5mm by the same standard — is crediting it moving the goalposts, or applying the standard to the walk's actual geometry (segments, not just vertices)? Rule (stated before running): segment-credited cover = min over walk SEGMENTS of segment-to-ORIG distance, same 5mm threshold, licensed segments only (unlicensed jumps never credit). Measure on the M134d walk + R137 licensed bridge: recompute uncovered-8 under segment-credit, state which spans bank (expect C96 at 2.51/2.99; check C36/C46/C165/C173 segments too — M134d already bridges all 8 per 135, so every bridging segment gets measured). Success bar: segment-credit definition stated with its principled grounding (same 5mm, vertices-vs-segments argument for/against) AND recomputed uncovered list with per-span segment distances AND an explicit statement of whether the gate change is honest measurement or goalpost-moving (falsifiable: would segment-credit also bank spans on the 279/270 walks? check at least one earlier walk — if it banks everywhere, it's inflation; if it banks only genuinely-crossed spans, it's measurement).
 

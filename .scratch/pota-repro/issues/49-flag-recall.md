@@ -6,7 +6,7 @@
 
 **Blocked by:** 47-rim-flags (paper-recipe flagger → 7/9+7/15 ×3; recall loss: 8 fresh rims hold no ≥20-pt recipe-passing arc; 3 near-miss flat arcs at 13/18/19 pts kept unflagged).
 
-**Status:** results-in (relaxed + R3 arms run; see Comments)
+**Status:** resolved (relaxed + R3 arms run; see Comments) — written into E1 (2026-12-31)
 
 **Starting position:** three follow-ups scoped in 47: (a) relaxed ≥10-pt rule (recovers +3 true rim pieces?); (b) seated piece identities (which 2 still off, and why); (c) content-side R1/R3 from 46 (order+clip Bl_0 appends; 1.8mm step + uniformity gate). Bundle: Spartan pota47_repro/pota47_bundle_B (read-only reference); flagger .scratch/pota-repro/p47_flagger.py; evidence artifacts/pota47/.
 

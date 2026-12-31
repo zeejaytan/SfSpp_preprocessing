@@ -6,7 +6,7 @@
 
 **Blocked by:** nothing (runs alongside ticket 39; read-only vs 39's lanes).
 
-**Status:** results-in — DIAGNOSED (kill site: SingleOverlapTest@100 eats 8/15 GT-true edges at GT seating on teleport-corrupted fresh Bl_0 rims; p1 Bl_0 garbage unseats piece 1; 2-4 has zero rim support; ORIG 0/15 kills through the same gate — rims are the defect, search is exonerated)
+**Status:** resolved — DIAGNOSED (kill site: SingleOverlapTest@100 eats 8/15 GT-true edges at GT seating on teleport-corrupted fresh Bl_0 rims; p1 Bl_0 garbage unseats piece 1; 2-4 has zero rim support; ORIG 0/15 kills through the same gate — rims are the defect, search is exonerated) — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-17)
 

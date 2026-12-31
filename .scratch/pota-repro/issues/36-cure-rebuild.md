@@ -6,7 +6,7 @@
 
 **Blocked by:** 35-joint-refinement (position below).
 
-**Status:** results-in — NOT reproduced as claimed (cure geometry reproduces EXACTLY, but the 15/15 was era-scored: arm-agreement misrecorded as GT-accuracy); STOP for lead bar review, no further ablation
+**Status:** resolved — NOT reproduced as claimed (cure geometry reproduces EXACTLY, but the 15/15 was era-scored: arm-agreement misrecorded as GT-accuracy); STOP for lead bar review, no further ablation — written into E1 (2026-12-31)
 
 **Starting position (tickets 29–35):** every fork-delta single is spent and joint-refinement moves nothing-or-wrong. The chase now turns around: instead of subtracting fork deltas from the fork tree, rebuild the tree that scored strict 15/15 in ticket 27 (upstream @ 9195c01 + staged files, job record in ticket 27's Comments) and test whether IT reproduces on the same bundle with today's snapshots-strict ruler.
 

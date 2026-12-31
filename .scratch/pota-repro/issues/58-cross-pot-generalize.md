@@ -6,7 +6,7 @@
 
 **Blocked by:** 49 (relaxed ≥10-pt flag rule → B 8/9+7/15; flagger p49_flagger.py) + 47 (paper-recipe flagger base, p47_flagger.py) + 48 (T48b direction-mirror pipeline) + 51 (8/9-shape ceiling doctrine: one weak contact missing is the realistic target) + 39 (ORIG-validity vehicle pattern: prove ORIG scores first per pot, then read fresh) + 40 (cure-potA vehicle @ bffefb6).
 
-**Status:** results-in (pilot Pot F done 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call)
+**Status:** resolved (pilot Pot F done 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call) — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-17 — PILOT Pot F: recipe does NOT transfer, measured)
 

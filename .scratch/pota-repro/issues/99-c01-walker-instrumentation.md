@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 97 (branch points idx 10/39/191, constrictions (38,191)/(39,401), both slots miss 5.6/46mm) + 68/69/70/71/79/85 (walk/split/radius/face/smoothing exhausted) + 89 (fused-C regime note)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** t39-pipe rim-walk sources + fresh C01 bundle + ORIG C01 loop. Read 97 Comments (branch points, constriction pairs) and 71 (face ceilings) before instrumenting. New scratch pota99_repro/; renders under laptop artifacts/pota99/.
 

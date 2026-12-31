@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 124 (grown-278 bag: 8 admitted, junk 0, gate 4.31, walk 205) + 116 (GUARD-116: heading + post-stall recovery, 195/270, gate 4.52, 0 jumps) + 117 (family closed for greedy-step, but the BAG has changed since — 8 voids filled) + 103 (cleaned-bag baseline)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** walk 124's grown-278 bag with GUARD-116 (heading cone + post-stall recovery tier, verbatim ports, one variable total = the bag). Rationale: 113-117 proved no one-step rule threads the 270-bag; but the bag has since gained 8 stepping-stones in 3 void spans — the bridges that starved 116 may now be walkable. State the GUARD-116 port + recovery trigger before running (armed point re-derived on the new bag, rule same). Success bar (all must hold): pushes >=205 AND walks through BOTH stall dots AND gate at/below 4.31mm AND zero jumps >=40mm AND leftover count below 116's 75. If the walk still strands at the same far-arc dot, report coverage delta vs 116 (progress = the 8 dots extending the road; same-dot = the stall is structural, owned by the remaining voids [25]/[32..37]/[46..50]/[165]/[173], and the ticket should say which void spans bound it).
 

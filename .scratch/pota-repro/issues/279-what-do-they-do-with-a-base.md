@@ -1,7 +1,7 @@
 # 279 — What does the authors' own pipeline do with a base face?
 
 Answers: E1
-Status: results-in (verdict (i): their surfaces contain the base; no base pass to port)
+Status: resolved (verdict (i): their surfaces contain the base; no base pass to port) — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

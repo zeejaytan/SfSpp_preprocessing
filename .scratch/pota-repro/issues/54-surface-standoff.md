@@ -6,7 +6,7 @@
 
 **Blocked by:** 53 (our p2 S1 hugs rim ~0.5mm noisy → 66% valid thickness vs 97%, med shift 1.2mm > 0.8mm Cond4 gate; p1 fine; SURFNORM destructive; trim refuted; point levers EXHAUSTED) + 21 (T21 split precedent — RegionGrowing fusion class fix) + 50 (gap corridor sheet — no new material; reshape existing).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** the wall EXISTS (8001 pts) but sits wrong: noisy contact with the rim where ORIG keeps a structured standoff. This is pipeline-side surface regeneration work, not point editing: candidates include RegionGrowing parameter/merge behaviour on B-p2 (cf. T21 cluster split), surface denoising/smoothing that preserves the rim (50 proved raw sampling is matcher signal — do NOT resample the rim), re-fitting S1 from the mesh with standoff. Render reference: artifacts/t53_p2_surfrim.png (ours crowds, ORIG stands off). Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

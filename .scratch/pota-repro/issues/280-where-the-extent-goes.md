@@ -1,7 +1,7 @@
 # 280 — Where does the extent family lose its coverage: boundary set or walk?
 
 Answers: E1
-Status: results-in (Phase 0 reproduces the 272 numbers on a d1b61cb build; class B dominates by the definition, but Phase 2 shows no detector setting recovers the arc — the reference runs through the smooth interior of the surface we kept)
+Status: resolved (Phase 0 reproduces the 272 numbers on a d1b61cb build; class B dominates by the definition, but Phase 2 shows no detector setting recovers the arc — the reference runs through the smooth interior of the surface we kept) — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

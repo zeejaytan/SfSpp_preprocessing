@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 97 (constrictions (38,191)/(39,401)) + 99 (run map, step-across points)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** Fresh C01 mesh/point cloud + ORIG C01 Bl_0 + fresh C01 Bl_0 from the t39-pipe bundles. Login-node render only (matplotlib sampler of the mesh surface or project-to-mesh colouring — no Slurm, no E2E, no gate). New scratch only for scripts; renders under laptop artifacts/pota100/.
 

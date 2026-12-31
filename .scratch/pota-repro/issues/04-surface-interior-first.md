@@ -6,7 +6,7 @@
 
 **Blocked by:** 02-swap-test (needs the swap verdict to pick the mechanism).
 
-**Status:** results-in — interior-first verified p1/p3-8, p2 guard-kept (designed); E1 write-back still to do
+**Status:** resolved — interior-first verified p1/p3-8, p2 guard-kept (designed) — written into E1 (2026-12-31)
 
 
 - [x] Spike: state chosen mechanism (fork `ticket04_interior_first.cpp` + `surface_classify.cpp` direction, or refutation with measurement)

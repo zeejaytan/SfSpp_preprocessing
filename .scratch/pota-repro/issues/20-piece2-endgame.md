@@ -6,7 +6,7 @@
 
 **Blocked by:** 19-admitted-e2e (measurements below).
 
-**Status:** results-in — worker run 2026-10-16: swap seats p2 4/4 strict, cause in our p2 rim (mesh identical, wall surface lost downstream); fresh never strict-seats (0/5). No source changes, no commits.
+**Status:** resolved — worker run 2026-10-16: swap seats p2 4/4 strict, cause in our p2 rim (mesh identical, wall surface lost downstream); fresh never strict-seats (0/5). No source changes, no commits. — written into E1 (2026-12-31)
 
 **Starting position (ticket 19, job 33113298, ORIG control valid 8/8+15/15):** everything seats except p2. Fresh-ablated arm: 7/8 + 11/15, p2 ~103°/232mm off, all other pieces within 1.3°/6.3mm of ORIG seatings. Patched arm: 7/8 + 7/15 with p2 unseated — the SFS-T13 second-chance rim poisons the search (3rd confirmation), so the fix is NOT more rim points. Per-piece rims seat cleanly (render `artifacts/pota19/pota19_orig_vs_fresh_seating.png`, lead eye-checked: closed ring both arms, p2 flung). The axle gate admits p2 (fresh 8/8 admitted) — rim shortness is invisible to it, noted as a gate-design observation, not this ticket's fix.
 

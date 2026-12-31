@@ -6,7 +6,7 @@
 
 **Blocked by:** 24-clean-rim-rerun (numbers below).
 
-**Status:** results-in — DIAGNOSED (no veto fix warranted: truth is starved upstream, not vetoed; strict still 6/8+10/15, nothing lands)
+**Status:** resolved — DIAGNOSED (no veto fix warranted: truth is starved upstream, not vetoed; strict still 6/8+10/15, nothing lands) — written into E1 (2026-12-31)
 
 **Starting position (ticket 24, job 33132499, ORIG control valid):** with the T14 patch poison skipped for p2 and the two ORIG-validated relaxations (RP ablation + CheckGraph-150), fresh E2E stands at strict 6/8+10/15 — p2 seated strict-OK (1.85°/4.43mm, attractor gone). Two pieces remain: p3 unplaced (its only non-junk graphs are orphaned 13467@250 plus the vetoed full assembly) and p8 flipped ~172° (winner is all-but-3@454 with true p2 but flipped p8; the full true assembly 12345678@363 is PC_-vetoed). Open from ticket 24: true-p8 vetoed vs outscored — the prints can't separate p8's pose, so extend the P22FIX3 rim-centroid instrumentation to p8 and p3 first, then decide.
 

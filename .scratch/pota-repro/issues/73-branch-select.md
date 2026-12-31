@@ -6,7 +6,7 @@
 
 **Blocked by:** 72 (C02 Bl_1 203 pts / 0.78mm / 98.5%<2mm / zero jumps; C04 Bl_1 115 pts / 0.73mm / 93% / one 6.9mm link; assembler reads ONLY Bl_0 per asm/class/data_path.h; DENSE/NORMK refuted per-dose; C01 shredded at segmentation; jobs 33286361/33286648 COMPLETED) + 63 (Bl0-only loading proven per data_path.h:695 — Bl_1 file edits are runtime-inert; route must go through what the binary actually loads) + 62 (index_=1 semantics — recalled spans interact with matching/veto; watch for it).
 
-**Status:** results-in (worker 2026-10-18, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-18, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-18 — COMMIT NOTHING; lead to commit)
 

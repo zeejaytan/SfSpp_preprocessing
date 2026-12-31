@@ -1,6 +1,6 @@
 # 286 — H 02 and H 10 hold both a rim and a base: where does the line go wrong?
 
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Answers: none
 
 ## Why this ticket

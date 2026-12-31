@@ -6,7 +6,7 @@
 
 **Blocked by:** float audit 2026-10-18 (110/129 fresh Bl_0 float >2mm, 19 track; floaters share coverage<50% NOT teleports; D/E/I float nearly whole-pot at uniform 5-9mm systematic offset; B01 masked subset tracks 0.73mm/100% — author position survives inside floaters; full 129-row table in parent session) + 67 (C doubled-loop bound: greedy K=50 no heading guard; enabler PCL BoundaryEstimation r=4mm) + 74 (C01 no walkable branch; frame exonerated, search sound) + 46 (ORIG recipe: uniform 1.8mm resample, zero teleports).
 
-**Status:** results-in (worker 2026-10-18 — SLOT-SWAP bound as the dominant cross-pot cause; FOREST second; see Comments)
+**Status:** resolved (worker 2026-10-18 — SLOT-SWAP bound as the dominant cross-pot cause; FOREST second; see Comments) — written into E1 (2026-12-31)
 
 **Starting position:** the audit table says WHERE (per-piece float-med/coverage/teleports, bundle paths: fresh /data/gpfs/projects/punim2657/pota39_repro/prep/pota39_bundle_{B,C,D,E,F,G,I,J}/SfS_pp/Breaklines/, ORIG sfs_main/original_samples/SfS_pp/Breaklines/, teleports in artifacts/pota46/p46_fingerprints.csv). Find WHY at the walk level: what picks the wrong loop — boundary-estimator output (69 showed offset upstream of walk)? face assignment (T21 RegionGrowing fused walls)? loop-count-vs-placement (70)? sampling? — one variable each, whole-pot D/E/I shifts first (systematic = one cause), then mixed-pot piece families. Read-only diagnosis on the login node first (no Slurm until a cause names a fix); ORIG evidence-only (distances, never points into fixes).
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 08-pristine-axle-repro.
 
-**Status:** results-in — KILL VERDICT. Lead review 2026-10-15: repair table + diffs + job IDs all present; jobs 33067510/33067737/33069665/33069931/33070192 COMPLETED 0:0 per sacct (execution confirmed); held-out protocol honoured (calibrated 01–04, tested 05–08 frozen); scorer validated (P03 passes, shipped self-scores 0/0 — failures are finder failures). The author's path is fixable by repair: NO — 1/8. Redesign is the lead's call; ticket 10 waits on it.
+**Status:** resolved — KILL VERDICT. Lead review 2026-10-15: repair table + diffs + job IDs all present; jobs 33067510/33067737/33069665/33069931/33070192 COMPLETED 0:0 per sacct (execution confirmed); held-out protocol honoured (calibrated 01–04, tested 05–08 frozen); scorer validated (P03 passes, shipped self-scores 0/0 — failures are finder failures). The author's path is fixable by repair: NO — 1/8. Redesign is the lead's call; ticket 10 waits on it. — written into E1 (2026-12-31)
 
 **Pristine-only rule (binding):** work in a pristine-tree copy. Fork files stay unread; a repair idea that needs a fork line re-derive it from the paper + pristine code or drop it.
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** none. **Blocks:** 08, 09.
 
-**Status:** results-in — lead review 2026-10-15: all four acceptance items present (per-step map with file:lines, I/O chain, constants table, Comments appended). Headline: `refine_axis` (called run_potsac.m:34,66) is MISSING from pin d5ee6865 — the paper's refinement stage has no implementation in the released tree; `load_root_dir.m` also missing and coded `Plt_*`/`D:/` paths cannot address shipped `Pot_A_*`. Routes to 08 (repro) then 09 (repair-or-kill).
+**Status:** resolved — lead review 2026-10-15: all four acceptance items present (per-step map with file:lines, I/O chain, constants table, Comments appended). Headline: `refine_axis` (called run_potsac.m:34,66) is MISSING from pin d5ee6865 — the paper's refinement stage has no implementation in the released tree; `load_root_dir.m` also missing and coded `Plt_*`/`D:/` paths cannot address shipped `Pot_A_*`. Routes to 08 (repro) then 09 (repair-or-kill). — written into E1 (2026-12-31)
 
 **Pristine-only rule (binding):** paper text + pristine checkout (`sfs_main/archive_2025_sfs_modified_src @ 9195c01`, upstream `DominicoRyu/SfSpp_preprocessing @ d5ee6865`) only. Do NOT open any `SfSpp_preprocessing` fork code, `sfs_axes/`, `notes/task3-axes-plan.md`, or issues/05. A ticket citing them fails review.
 

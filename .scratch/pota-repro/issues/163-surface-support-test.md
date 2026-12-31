@@ -6,7 +6,7 @@ GOAL: TEST EACH DOT AGAINST ITS SOURCE SURFACE, NOT AGAINST OTHER DOTS.
 
 **Blocked by:** 162 (dot-vs-dot emptiness fails backwards -- wrong substrate) + user correction 2026-10-19 + 155 (extraction code sites).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User's correction (verbatim):** the dot comes from a surface; that surface's true edge one side is empty, but the false edge has point cloud or vertices on all sides. So put it back to the surface to test -- not whether a DOT is next to another DOT. (Open: how the surface is represented in the code -- mesh, point cloud, grid -- the worker establishes this first.)
 

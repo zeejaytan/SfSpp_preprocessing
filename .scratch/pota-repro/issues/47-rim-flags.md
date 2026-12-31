@@ -6,7 +6,7 @@
 
 **Blocked by:** 46-input-output-fingerprinting (H2: 76 ORIG files carry isrim=1; feature_matching.cpp LCS/LCSGraphBuilding mask flagged ranges out of fracture matching; profile code derives H_rim veto; ALL 294 fresh rims write topflag=0/all-zero segflags).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** fresh forest bloat vs ORIG (B 1442 vs 114) is the cross-pot drowning mechanism; unmasked mouth/base arcs are the prime suspect. Ticket-46 evidence: artifacts/pota46/p46_fingerprints.csv + probes; ORIG flag layout per file in the CSV (header segs/flags columns).
 

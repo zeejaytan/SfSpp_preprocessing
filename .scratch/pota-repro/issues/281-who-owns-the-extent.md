@@ -1,7 +1,7 @@
 # 281 — Who owns the extent: region growth, or a cluster we never kept?
 
 Answers: E1
-Status: results-in (H02 Bl1 = growth owns it; H10 Bl1 = the merge never kept its cluster)
+Status: resolved (H02 Bl1 = growth owns it; H10 Bl1 = the merge never kept its cluster) — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Background

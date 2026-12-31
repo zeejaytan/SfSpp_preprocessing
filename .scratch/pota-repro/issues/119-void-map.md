@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 118 (presplit shatters the cleaned bag too: 35 islands; bag lacks chainable structure at honest stepping) + 110 (same on filtered bag) + 112 (REFUSAL at bridges) + 111 (lip not globally under-sampled, but gap tail max 12.43mm) + 103 (cleaned bag, gate 4.68)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** map every structural break. Take 118's 35 presplit components on the 103 cleaned bag: seat each component's end dots on ORIG Bl_0, list the ORIG index ranges with ZERO bag coverage (true voids — no dots at honest stepping range), and for each void read the mesh context: segmentation label (Surface_0/1?), boundary-test distance, fold/constriction proximity (99's (38,191)/(39,401)?), scan-border proximity, local mesh edge fineness. Then name an OWNER per void: which input step failed to produce dots there (segmentation cut it away? boundary test blind? ROR deleted? snap dragged off? mesh too coarse?). Distinguish VOID (no dots where the true arc passes) from EATEN-BRIDGE (dots present but consumed — 112's pattern) per break. Success bar: every one of the 35 breaks classified (void vs eaten, void extents in ORIG indices, owner named with file+line) AND at least one void-owning step with a stated one-variable fix direction. If all breaks turn out eaten-bridges with zero true voids, say so — that kills the structural story and re-points at the walker.
 

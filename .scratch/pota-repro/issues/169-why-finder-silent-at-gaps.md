@@ -6,7 +6,7 @@ GOAL: NAME THE MECHANISM THAT SUPPRESSES EMISSION AT EACH COVERAGE GAP.
 
 **Blocked by:** 168 (all 13 gaps owned UPSTREAM ADMISSION: bag holds no dot <2mm at gap stations; walk complete vs bag), 163 (substrate = PCL BoundaryEstimation on PointNormal sheet from cleanSamples), 160/149 (labels, thin-line bag, gate scripts).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User direction (2026-10-20):** look at BoundaryEstimation -- why did it skip those spots.
 

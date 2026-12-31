@@ -8,7 +8,7 @@ GOAL: C01 WALKS THE CURATED TRUE EDGE WITH NO VETO IN THE PATH.
 169 (estimator exonerated; post-snap seats 90/211; veto kills all 61 rim-seaters in VAR),
 156 (veto misfires on C01 flaring-break normals), 145 (E2E recipe + bar 2/3+1/3).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User ruling (verbatim, 2026-10-20):** cancel the veto -- the mesh itself is at fault (not watertight), so the veto's premise is void. For this piece the solution is to manually delete the second false edge before the walker, instead of veto.
 

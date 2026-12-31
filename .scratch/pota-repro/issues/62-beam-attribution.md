@@ -6,7 +6,7 @@
 
 **Blocked by:** 61 (D BELOW −2/−2 consistent; I BELOW −3/−2 consistent; J ABOVE +2/+1 stable; seated∩flagged≈∅ on all five; outcomes move via beam dynamics; 20 jobs COMPLETED) + 51 (attribution pattern: identities, condition matrix, ceiling proof) + 43 (beam scoring = tanh(cols/100)×Σinlier; SortRoot mechanics).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING, screening-only — no new jobs)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING, screening-only — no new jobs) — written into E1 (2026-12-31)
 
 **Starting position:** the flags don't seat pieces themselves — they reshape the forest (masking via LCS fracture flags + H_rim veto) and the beam then picks differently. Questions: on D/I, which true edges lost beam slots to which false edges after flagging (compare flagged vs unflagged forests edge-by-edge: LCS scores, veto kills, SortRoot ranks)? On J, which two pieces seated and through which rerouted beam path? Bundle reference: Spartan pota61_repro/ + sfs_main/pota61_run_<P>_<jobid>/ ×15 (read-only); 39's unflagged bundles as the comparison arm. Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

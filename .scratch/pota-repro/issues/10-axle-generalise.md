@@ -6,7 +6,7 @@
 
 **Blocked by:** 16-sealed-revalidation (frozen finder + Pot A score below). Pot A held-out leg is already spent (05/07/08 scored in 16) — this ticket is cross-pot only.
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Frozen finder:** `.scratch/pota-repro/p15-stage/axle_finder/` (committed; GM-refine (a)-variant — NOT the rejected (b)-variant in p16-stage). Run it exactly as frozen: no tuning, no per-pot adjustments. If a pot needs a tweak, record the miss and move on — adaptation decisions belong to the successor, not this ticket.
 

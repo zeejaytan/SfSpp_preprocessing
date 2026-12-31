@@ -6,7 +6,7 @@
 
 **Blocked by:** 30-translation-floor (position below).
 
-**Status:** results-in — all three handles exhausted, no 15/15 (best strict 11/15 ORIG K-arm + 11/15 fresh L-arm); translation floor survives (a) and (c), (b) killed by provenance
+**Status:** resolved — all three handles exhausted, no 15/15 (best strict 11/15 ORIG K-arm + 11/15 fresh L-arm); translation floor survives (a) and (c), (b) killed by provenance — written into E1 (2026-12-31)
 
 **Starting position (ticket 30, jobs 33156112–33164457):** the ~7–9mm floor is not correspondence thinning (C9 sites 1+3 inert, site 2 weakly wrong-way), not a dead floor (C8), not solver tolerance or the converge gate (C10 moves the minimum, not the floor). Every surviving failing edge involves pieces 5/6/8 (±2) at 10–29mm with rotations ≤4.1° — a systematic translation bias in the pairwise/refinement stage. Candidate handles, one at a time: (a) the `RejectOutlier(20, 0.7)` tightening (adopted in Row-3, never ablated against the floor) — first establish whether its values are upstream or fork-new (provenance before ablation); (b) `MINIMUM_NUMBER/2` vs `>3` at the fourth correspondence site; (c) refinement weighting. Stop at the first arm that reaches strict 15/15 with a valid ORIG.
 

@@ -691,6 +691,29 @@ test cannot fail is a breakline nobody can assemble from.
 
 ## Where it stands
 
+**Yes, on the pots we have.** With surfaces, edge lines and axes all made by our own code, SfS++ now finds joins
+on all ten of the authors' pots and reaches the target set for each, in 20 of 20 runs (2026-12-06). Pot J, the
+last to miss, seats 9 of 11 sherds and 17 of 21 joins in both runs. The authors' own inputs give 8 and 16.
+The Juglet comes together as one closed vessel in 4 of 4 runs, all nine sherds, on scans enlarged three times.
+
+What had blocked it was our preparation, not the assembly program. The main faults were inner and outer lines
+filed the wrong way round, edge lines that traced both sides of a lip, axes pulled off by a spout or by small
+sherds, and a base sherd whose axis pointed the wrong way up. Each is fixed and in use.
+
+One rim was never fully solved. Forty tickets and more on Pot C piece 01 showed that its scan has open holes and
+that our surface stopped 2 to 6 mm short of the edge. That is a fault of the scan, and most of the fixes
+tried on the line itself failed.
+
+The settings were worked out on these eleven vessels, so this does not yet show the same for worn Rabati sherds.
+
+What each of the 196 reproduction tickets found is listed one line each in
+[pota-repro-results.md](../docs/notes/pota-repro-results.md). Two have no clear result (78 and 165).
+
+Weight: ten pots with two runs each and the Juglet with four, all used while the settings were being chosen.
+Next: a vessel none of this was tuned on. The "Done when" boxes below were written in September and wait for your review.
+
+## Results by date
+
 Pot A reproduction tickets 223–231 record the threshold and stopping-rule sequence. Use those records to trace which inputs, lane scores and scoring exclusions belong to each comparison under `.scratch/pota-repro/issues/`.
 
 Pot A ticket 297 preserves the conservator’s witnessed reading beside the later measurement check.

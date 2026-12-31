@@ -6,7 +6,7 @@
 
 **Blocked by:** 78 (E2E 33300251/52/53 COMPLETED; E_G binary EMPTY — Hierarchy-Batch-P78 segfault ~0.4s at launch on E_G bundle while E_fresh/E_orig/A arms run in same RUNDIRs; E_G Bl_0 rims down to 15 pts vs 78-pt min in working E_BASE; two-loop check B–J stands) + 75 (SEL recipe that emitted the short fragments).
 
-**Status:** results-in (worker 2026-10-18, lead write-back; renders eye-checked)
+**Status:** resolved (worker 2026-10-18, lead write-back; renders eye-checked) — written into E1 (2026-12-31)
 
 ## Comments (lead write-back, 2026-10-18)
 

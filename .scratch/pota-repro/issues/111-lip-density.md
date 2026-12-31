@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 110 (filter removed 5mm-connectivity — no honest walker spans the rim) + 109 (curvature admission 40->5) + 103 (cleaned bag 4.68) + 99 (71/343 never visited)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the standing note across six tickets says the next variable is upstream (mesh/sample density at the lip). MEASURE FIRST, then test: (a) compare sampling density along the true lip arc (author-seated regions of the 103 cleaned bag) vs the row region — dot spacing + underlying mesh edge lengths in both regions, numbers stated before any fix; (b) if the lip is under-sampled, densify ONLY the lip sampling (one variable — e.g. finer boundary-test output, midpoint fill on the cleaned bag, or mesh-side densification; state the rule before running) and walk + gate it with greedy+T13. Success bar: greedy >=197 pushes with T13 behaving (not suppressed), gate at/below 4.68mm, ROW40 admission reported (curvature filter may be applied as stated pre-registered step, not a second variable — declare it). If the lip is NOT under-sampled, refute fast with the density numbers — that kills the upstream hypothesis and forces a rethink.
 

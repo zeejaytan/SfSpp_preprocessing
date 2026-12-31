@@ -6,7 +6,7 @@
 
 **Blocked by:** 69 (walk-level guards only re-tile: GUARD 4 runs→2, stays ~4-6mm off, gate regresses 2-4:14 vs 16; SPLIT destructive n=18; RADIUS 2.0 degenerates 9175 pts coverage 0.03 / 4.0 worse than BASE; all arms deterministic 16/16 STABLE; BASE byte-identical to p39; jobs 33281127/33281711/33282098/33282622 COMPLETED; NO E2E per Rules) + 67 (enabler PCL BoundaryEstimation r=4mm admitting both lip faces).
 
-**Status:** results-in — no arm reaches the bar (M4 collapses the doubling but the surviving loop stays ~3.8mm off; radius selects loop count, not placement); no E2E per Rules
+**Status:** resolved — no arm reaches the bar (M4 collapses the doubling but the surviving loop stays ~3.8mm off; radius selects loop count, not placement); no E2E per Rules — written into E1 (2026-12-31)
 
 **Starting position:** the ~5-6mm offset is already in the boundary-estimator output. Next variables: radius multiplier/clamp around the estimator, or pre-walk cloud selection (which points get offered to detection). Fresh-only scratch prep copies; bundle references pota69/pota39 C bundles (read-only). C03 green control must stay seated. Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

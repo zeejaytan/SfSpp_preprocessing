@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 112 (REFUSAL: step 53 passes within 2.3mm of ORIG[27], leaves down-arc, returns into own footprints; stall 34/34 visited) + 103 (cleaned bag, gate 4.68) + 99 (T75 forward-cone exists) + 105 (face-guard died at 44 — this is HEADING not face, different variable)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** replay greedy on the 103 cleaned bag with a heading guard added — prefer dots continuing the current direction, refuse (or strongly de-prefer) steps that reverse heading ~180° / re-approach from the side the walk already covered (the step-53 bridge-eating move). State the exact rule before running (e.g. T75's forward-cone inside greedy rather than after presplit; angle + fallback stated). Success bar: greedy >=197 pushes AND walks THROUGH the 112 stall dot (not stopping there) AND gate at/below 4.68mm AND continuation dots survive (no 44.7mm teleport landing). If the guard strands elsewhere, report where + whether the stall moved on-arc (progress) or the walk still eats bridges (refutation with the new break point).
 

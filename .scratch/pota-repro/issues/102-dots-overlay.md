@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 99 (input cloud identified) + 100 (mesh overlay recipe) + 101 (hotspot map)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** C01 S0 boundary input (343-pt per edgeline_stage.log) + mesh + ORIG Bl_0. Login-node numpy/matplotlib only — no Slurm, no E2E, no gate. New scratch pota102_repro/; renders under laptop artifacts/pota102/.
 

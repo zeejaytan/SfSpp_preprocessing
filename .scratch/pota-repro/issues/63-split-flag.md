@@ -6,7 +6,7 @@
 
 **Blocked by:** 62 (index_=1 conflates veto-rim with do-not-match; channels code-verified: LCS zeroing + KD exclusion + H_rim veto boundary; per-edge veto kills NOT printed in BASE logs — VERBOSE arm needed first; blanket revert contra-indicated by J).
 
-**Status:** results-in (worker 2026-10-18, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-18, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** two phases: (a) VERBOSE arm — instrument or enable verbose logging of per-edge veto kills (H_rim veto at feature_matching.cpp:1228-1237, PC_ at ranking_system.cpp:1831-1837) on D/I/J flagged vs unflagged bundles; count which true edges the veto kills. Assembler-side scratch copies only (never repo source edits — stage patched copies per P22FIX precedent). (b) SPLIT — separate the matchable flag from the veto flag (match recalled true spans, veto only foot/base spans), E2E ×3 same-binary on D/I/J + controls green (per-pot ORIG + A 8/8+15/15) + gates green; cure-potA @ bffefb6 with LINK-SHIM-OK + DRIVER-SHIM-OK. Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

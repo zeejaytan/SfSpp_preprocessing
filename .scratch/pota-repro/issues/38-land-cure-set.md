@@ -6,7 +6,7 @@
 
 **Blocked by:** 36-cure-rebuild (bar ruling: paper's bar stands).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker-2 corroborating run, 2026-10-16)
 

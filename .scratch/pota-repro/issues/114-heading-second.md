@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 113 (guard walks through old stall at seq 166, stops 7 short at far-arc stall [25.13,66.52,424.99]; strides-over-then-strands-beyond) + 112 (REFUSAL pattern) + 103 (cleaned bag, gate 4.68)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** iterate the heading guard against the NEW break point. Diagnose the far-arc stall the same way 112 did (K-net freeze at the stop: visited fraction, nearest fresh + its angle, ORIG-seat of the stop) and state a revised rule before running — candidates: wider recovery fallback past 120° once the walk has passed mid-arc, bridge-reservation (dots seated on the onward arc marked reserved when first passed so the walk cannot eat them from the side), or re-entry permission (allow one ~180° turn if it lands on unvisited on-arc dots). One variable change from GUARD-113, stated before the run. Success bar (all must hold): greedy >=197 pushes AND walks through BOTH stall dots AND gate at/below 4.68mm AND no teleport landing >=40mm. If it strands at a third point, report where + whether total coverage grew (progress) or the same pattern repeated (refutation with the invariant).
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 32-refinement-residue (position below).
 
-**Status:** results-in — C3 spent (same site as P22FIX, no run burnt); C4 moves nothing (O strict 10/15 ORIG + 9/15 fresh, D-identical to 0.005mm); admission residue is neither veto
+**Status:** resolved — C3 spent (same site as P22FIX, no run burnt); C4 moves nothing (O strict 10/15 ORIG + 9/15 fresh, D-identical to 0.005mm); admission residue is neither veto — written into E1 (2026-12-31)
 
 **Starting position (tickets 29–32):** refinement singles are spent (C8/C9/C10/Cauchy/iters/RejectOutlier/weighting) — the floor is not in refinement. The ablation base is fork @ 11f4827 + P22FIX + P22FIX2 + abl2. Two admission-stage deltas may still be live: C3 (RegistrationPruning `overlap || has_intersection` veto, fork root ab85ea3 + 869e696) — FIRST verify whether P22FIX (feature_matching.cpp:1989, drop `|| overlap_`) already covers this site; read both sites and prove same-or-second before burning any run. C4 (MergeOverlapTest S 100→50, 3ff4f8d) is covered by neither hunk — ablate it back to S100. The `isSimilarTrans` chunk-merge threshold (C1) stays HELD for a combination ticket — no runs on it here.
 

@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 102 (bag + replay + mesh) + 103 (removal rule + verdict)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** /data/gpfs/projects/punim2657/pota102_repro/ + p103_repro/; staged surface clouds from the pipe intermediates. Login-node numpy/PCL-faithful only — no Slurm, no E2E. New scratch pota104_repro/; renders under laptop artifacts/pota104/.
 

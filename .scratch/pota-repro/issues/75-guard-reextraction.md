@@ -6,7 +6,7 @@
 
 **Blocked by:** 74 (C01 ceiling PROVEN — no walkable in-file branch: longest link<5mm chain 39pts vs 211 needed; in-file options EXHAUSTED; walk-level re-extraction scoped as successor; jobs 33288861/62/63 COMPLETED) + 67 (doubled-loop bound: walk chains two parallel lip loops via greedy K=50 no heading guard; conservator eyewitness corroborates face-hop) + 69 (offset upstream in boundary-estimator output; GUARD arm regressed — successor must do better with a principled cone, not a threshold tweak).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** re-walk C01's lip with a forward-cone (heading) guard in the stepper so the trace cannot step sideways onto the parallel loop at touch points — the eyewitness-confirmed face-hop cure. Prep-side scratch copies; per 67's repair direction: split-then-select BEFORE sequencing + forward-cone guard + inner-loop select (lip-face rule via Surface_0/1 standoff test, 44-asterisk-safe, no ORIG). Zero ORIG points in any fix; ORIG evidence-only.
 

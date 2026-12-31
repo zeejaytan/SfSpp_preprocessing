@@ -1,7 +1,7 @@
 # 276 — Does the cluster merge do the job Appendix A gives it?
 
 Answers: E1
-Status: results-in (Phase 0b reported and accepted; Phase 1 split control done — 2 PASS / 2 FAIL, see below; Phases 2 and 3 held pending the lead)
+Status: resolved (Phase 0b reported and accepted; Phase 1 split control done — 2 PASS / 2 FAIL, see below; Phases 2 and 3 held pending the lead) — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

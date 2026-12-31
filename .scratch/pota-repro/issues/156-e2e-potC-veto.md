@@ -6,7 +6,7 @@ GOAL: THE CURE SEATS SHERDS.
 
 **Blocked by:** 155 (vetoed binary proven: P02_0 97 vs 743, P05_0 97 vs 343; relay path in 155 Comments) + 145 (bar: 2/3+1/3 x3 with 314-bundle C01 UNSEATED -- the mark to beat) + 98 (E2E recipe, controls, seating-render style) + 89 (author-regime recipe).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-19 -- relayed by lead; worker's ticket write-back failed, report verified independently)
 

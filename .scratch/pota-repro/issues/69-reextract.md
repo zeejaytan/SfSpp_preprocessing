@@ -6,7 +6,7 @@
 
 **Blocked by:** 68 (split-select NULL both arms: no in-file loop on shipped contour; in-file options exhausted; jobs 33279876/33279902/33279903 COMPLETED) + 67 (guilty stage getPointsInSequence greedy K=50 no heading guard; enabler PCL BoundaryEstimation r=4mm admitting both lip faces; repair direction: split-then-select before sequencing + forward-cone guard + inner-loop select) + 21 (RegionGrowing split precedent).
 
-**Status:** results-in — walk-level guards only re-tile the offset (GUARD one loop hugging ORIG ~4mm off; SPLIT destructive n=18; RADIUS degenerates/explodes); offset lives UPSTREAM in boundary-estimator output; no E2E per Rules
+**Status:** resolved — walk-level guards only re-tile the offset (GUARD one loop hugging ORIG ~4mm off; SPLIT destructive n=18; RADIUS degenerates/explodes); offset lives UPSTREAM in boundary-estimator output; no E2E per Rules — written into E1 (2026-12-31)
 
 **Starting position:** the true lip was never traced, so no re-sorting recovers it. Re-extract at the walk level: forward-cone guard in getPointsInSequence (heading/component guard), one-loop-per-component emission, BoundaryEstimation radius that admits one lip face. Fresh-only scratch prep copies; bundle references pota68/pota67/pota39 C bundles (read-only). Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only. C02 axle still finder-side (orthogonal). C03 is the green control (rotation-only piece — must stay seated).
 

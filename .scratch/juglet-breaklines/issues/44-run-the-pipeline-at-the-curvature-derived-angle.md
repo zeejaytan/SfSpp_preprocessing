@@ -14,7 +14,7 @@ becomes geometry in, angle out.
 **Blocked by:** none (ticket 43 merged, f38ed3b..2e7082a; its committed prediction table
 is the input)
 
-**Status:** results-in
+**Status:** resolved — written into E1 and U19 (2026-12-31)
 2026-10-30T15:29:01+11:00 (lead chat, 2026-10-30)
 **Branch:** 44-run-the-pipeline-at-the-curvature-derived-angle, in /c/PR/worktrees/sfs/44
 

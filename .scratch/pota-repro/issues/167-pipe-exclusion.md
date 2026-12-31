@@ -6,7 +6,7 @@ GOAL: THE FINDER STOPS REPORTING PIPES AS FRACTURE EDGES.
 
 **Blocked by:** 166 (loop1 = 247e hole in MAIN sheet, flake hovering beside it; FAR rings it; user agrees it is a pipe -- surface goes down along it) + 155 (code sites).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User's rule (verbatim):** it is a hole in the sense of a pipe -- there is still surface going down along that hole. Exclude the pipe as edge.
 

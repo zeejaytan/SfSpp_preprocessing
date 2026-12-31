@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 134 (M134d finished walk 278/282) + 100 (mesh-overlay precedent: C01 mesh 11875 verts, ORIG Bl_0 + fresh walk on mesh) + 135 (three-walk comparison precedent)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** renders for the conservator's eye, no new analysis. Four panels from the frozen 282-bag data: (a) author's ORIG Bl_0 loop ALONE on the C01 mesh; (b) plain greedy-279 walk ALONE on the mesh; (c) finished M134d walk ALONE on the mesh; (d) all three overlaid on the mesh (author green, greedy orange, M134d purple) in two viewpoints (top-oblique + the fold-back constriction close-up). Same scale/orientation across a–c so the eye compares honestly; state the frame. Success bar: four renders with the three walks visually separable, mesh context visible (fold-back region identifiable), no invented geometry (walks plotted as-sequenced, teleports as straight chords).
 

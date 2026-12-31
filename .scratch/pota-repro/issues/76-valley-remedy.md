@@ -6,7 +6,7 @@
 
 **Blocked by:** 74 (floor BOUND: S24 residual 2.521°/17.37mm pure single-axis slide, bit-identical ×3 jobs ×2 arms; fresh seam overlap 24.3% at GT vs 45.2% at search seat vs ORIG-at-GT 42.7% — content-shifted overlap valley; frame exonerated; search sound on ORIG content 0.391°/2.81mm; flag/frame work EXCLUDED as remedy; remedy = valley-reshaping via refinement/overlap weighting; jobs 33288861/62/63 COMPLETED).
 
-**Status:** results-in (worker 2026-10-18, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-18, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** reshape the overlap valley so the search seat coincides with truth — refinement/overlap-weighting arms, one variable each. Search-side scratch copies of the assembly stage; prep content (S24 swaps) taken as given from 73/74 bundles (read-only). Zero ORIG points in any fix; ORIG evidence-only.
 

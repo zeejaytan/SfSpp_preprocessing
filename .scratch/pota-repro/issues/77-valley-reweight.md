@@ -6,7 +6,7 @@
 
 **Blocked by:** 76 (landed WHY-NOT-MEASURED, 9 jobs COMPLETED: W1 halved inlier gate / W2 halved angle gate / R1 refinement ablated — all null, seat bit-identical 2.52deg/17.37mm; gate-tightening = wrong family, refinement exonerated; E2E holds 2/3+1/3 x9) + 74 (valley bound: fresh overlap 24.3% at GT vs 45.2% at search seat vs ORIG-at-GT 42.7%; pure single-axis slide; C01-independent).
 
-**Status:** results-in (worker 2026-10-18, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-18, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** reweight the beam score so the valley peak coincides with truth — one variable each: (a) volume-boost removal, (b) MatchingScore exponent, (c) max_overlap_area_ penalty, (d) symmetry-breaking of your own design. Search-side scratch copies; prep content (S24 swaps) taken as given from 73/74 bundles (read-only). Zero ORIG points in any fix; ORIG evidence-only.
 

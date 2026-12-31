@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 132 (REFUTED as stated; calibration MEASURED: license dmid<=14/16/18 to O41 admits 2/3/4 dots all on-arc junk 0, wall only at 22; 332/333 snap to same U dot so max distinct 3; re-license is a next-ticket rule decision) + 127 (wall-exclusion lesson: widen only to calibrated junk-0 edge) + 128 (span-localized precedent)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the widened rule tested. Rule (ORIG-free, stated before running): ROR-6 rejects + span-licensed dmid<=18mm to O41 (calibrated junk-0 edge; wall enters at 22) + r1 empty-sector PASS (123 verbatim) + disp<=2.5 (124's junk-0 cap) + dedupe>=1mm (332/333 collide — count once) + ROW40-exclusion. Expected: up to 3 distinct dots (O33 via 332/333, O31 via 300, O50 via 183). Test: admit survivors, walk + gate (greedy AND guarded-with-fresh-re-anchor per 126 rule-form only if greedy lands). Success bar: uncovered below 15 AND junk 0 AND gate at/below 4.3107 AND walk >=206. If survivors strand unvisited or coverage delta is 0, refute with the sequencing — the spans stay chaining-class and the wide license is spent.
 

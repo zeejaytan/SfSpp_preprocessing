@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 91 (STOPPED-AT-DENSIFY: bundle/manifests/gate/renders ready at pota91_repro/ for direct reuse) + 84 (D LAND: E2E recipe) + 63 (I bar) + 39 (t39-pipe).
 
-**Status:** results-in (worker 2026-10-18 — LANDS; renders eye-checked; sacct-verified)
+**Status:** resolved (worker 2026-10-18 — LANDS; renders eye-checked; sacct-verified) — written into E1 (2026-12-31)
 
 **Starting position:** Reuse /data/gpfs/projects/punim2657/pota91_repro/prep/pota91_bundle_I_SXC/ directly — densify ONLY I27 Bl_0 in place (same loop, same face; Axes/Mesh/GT untouched; byte-proof I27 SXC-Bl_0 == resampled fresh-Bl_1 content). I28/I29 stay as-is (no GT in either bundle, E2E-excluded per D22 precedent — densifying unscored rims changes nothing). New scratch only if the bundle must be copied: pota94_repro/.
 

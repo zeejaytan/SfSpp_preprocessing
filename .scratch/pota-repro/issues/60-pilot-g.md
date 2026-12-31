@@ -6,7 +6,7 @@
 
 **Blocked by:** 59 (Arm C = F recipe: Rmean ≥ 0.9×Rmax gate under finder axis + second-chance recall; F 4/6+3/9 ×3; p59 scripts) + 58 (G carries foot-flag exposure: ORIG G base flags 02_0 −2, 05_0 −3).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call) — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-17 — G pilot lands AT the unflagged baseline, measured)
 

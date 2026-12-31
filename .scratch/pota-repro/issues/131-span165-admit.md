@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 130 (hit-list #1: (165,165) snap-drag owner; rule-sketch R165 = span-localized r1@r0/2 + SURF-C1 disp cap 2.0->3.5) + 123 (r1 un-blinds; snap-drag owns [164..165] per 122) + 128 (span-localized precedent: 1 dot, junk 0, greedy bar)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the R165 rule-sketch tested. Rule (ORIG-free, stated before running): span-localized to void mid (165,165) (dmid<=5mm) + r1 empty-sector PASS (123 code verbatim) + SURF-C1 disp cap 3.5 (up from 124's 2.5 — span-localized, so the geography does wall-exclusion per 127) + dedupe + ROW40-exclusion. Candidate pool: snap-dragged rejects near the span + ROR-6 rejects near the span — state pool first. Test: admit survivors, walk + gate (greedy AND GUARD-129-form... no: greedy first, guarded second with FRESH re-anchor per 126 rule-form only if greedy lands — state choice). Success bar (all must hold): uncovered below 15 AND junk 0 AND gate at/below 4.3107 AND walk >=206. If pool is empty or survivors strand unvisited, refute with the sequencing and (165,165) joins the chaining list.
 

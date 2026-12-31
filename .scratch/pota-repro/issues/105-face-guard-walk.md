@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 99 (walk checkpoints) + 103 (edited bag + verdict)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** /data/gpfs/projects/punim2657/pota103_repro/p103_walk_edited.npz + walk code section; run BOTH on the edited (row-deleted) bag and on the full 343-bag to separate the two fixes' contributions. Login-node numpy only — no Slurm, no E2E. New scratch pota105_repro/; renders under laptop artifacts/pota105/.
 

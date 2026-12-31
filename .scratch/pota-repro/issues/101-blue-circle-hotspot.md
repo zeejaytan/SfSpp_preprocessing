@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 97 + 99 (run map, step-across points) + 100 (overlay render)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-18 — COMMIT NOTHING; lead to commit)
 

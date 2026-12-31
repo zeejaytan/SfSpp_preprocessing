@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 122 (mesh fine everywhere; empty-sector boundary test goes FLAT on-arc at 4 void spans: [9..13], mid-[32..50], [160..161], [173]; ROR owns [25],[96..97]; snap-drag owns [164..165]) + 104 (numpy port of the boundary test exists) + 103 (cleaned bag, gate 4.68)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the boundary test is blind at 4 spans because its single radius (6.47mm) and 0.6pi sector rule see no empty sector where the fold crowds the neighbourhood. Re-run the test MULTI-SCALE but CONFINED to void-span neighbourhoods: port-exact first at the pipe radius (reproduce which mesh verts pass/fail there), then smaller radii (state the scale ladder before running, e.g. r, r/2, r/4) applied ONLY inside the 4 blind spans' neighbourhoods, admitting dots that pass at finer scale. Snap surface-constrained (keep 122's lesson: no off-face drag; state the constraint). Seeds come from the span-localized re-run, never from filter rejects (121 stands). Walk + gate the resulting bag (plain greedy K34+T13, pre-registered, same both arms). Success bar (all must hold): uncovered ORIG count below 119's 32 AND admitted junk ~0 (majority within 5mm of ORIG) AND gate at/below 4.68mm AND walk >=197 pushes. If finer scales admit the same flat response (blind at every scale), refute with the response-vs-scale curves — that says the neighbourhood itself carries no edge signal and the span must be bridged by chaining, not detected.
 

@@ -6,7 +6,7 @@ GOAL: SETTLE ON THE FILE WHAT THE RENDER LIED ABOUT.
 
 **Blocked by:** 165 CORRECTION (translucent render faked a hole; mesh solid+whole; blue-loop identity open) + 163 (substrate) + 155 (code sites).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** (a) On the actual C01 mesh FILE (not a render): is it watertight? Enumerate real boundary-edge loops (open edges) with counts; do the 4 blue loops from 165 exist on the file, and where are they (fracture rims? interior?). (b) Distance from each of the 91 FAR + 86 NEAR veto dots to the nearest real mesh boundary edge -- do FAR dots coincide with mesh boundaries (data-gap rims) or sit mid-surface? (c) Re-render the false-loop region OPAQUE (no translucency) with dots + ORIG + real boundary loops, eye-checked.
 

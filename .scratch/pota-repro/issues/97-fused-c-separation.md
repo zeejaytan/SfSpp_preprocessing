@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 89 (regime: slot-corrected fresh near-author everywhere except fused C) + 68 (split-select measured NULL — read why before repeating it) + 79 (C02/C04 territory) + 85/87/88 (crest NULL, FLIP-BOUND, GATE-NAMED: third-loop geometry ruled out, matcher-side vetoed — the fix must be preprocessing-side) + 63 (C bar/ORIG)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** Author C ORIG bundle + t39-pipe fresh C bundle (read-only first). Read tickets 68, 79, 85 Comments (what was tried, why NULL) before touching anything. New scratch pota97_repro/; renders under laptop artifacts/pota97/.
 

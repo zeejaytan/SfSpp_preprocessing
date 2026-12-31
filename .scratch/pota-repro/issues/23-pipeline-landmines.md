@@ -6,7 +6,7 @@
 
 **Blocked by:** 21-piece2-wall-recovery (found, not touched, per one-variable discipline).
 
-**Status:** results-in — BOTH FIXED + PROVED (gate 15/15 holds; E2E unmoved in SHORTFALL band, t21 search-poison out of scope; see Comments).
+**Status:** resolved — BOTH FIXED + PROVED (gate 15/15 holds; E2E unmoved in SHORTFALL band, t21 search-poison out of scope; see Comments). — written into E1 (2026-12-31)
 
 **Starting position (ticket 21 Comments):**
 - (a) Multi-iteration pieces silently lose ALL surfaces: `tmp_path` basename bug at `mesh_processing_headless.cpp:1915-1926`, dormant at baseline. Construct the triggering case (a piece needing >1 iteration), show the loss, fix, show the surfaces survive.

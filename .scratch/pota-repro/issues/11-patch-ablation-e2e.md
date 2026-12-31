@@ -6,7 +6,7 @@
 
 **Blocked by:** 06-gate-e2e-rerun (evidence above).
 
-**Status:** results-in — lead review 2026-10-15: all four acceptance items present; job 33061722 COMPLETED 0:0 per sacct (execution confirmed); scored numbers rest on worker reads (logs + render worker-local, unseen by lead). Verdict: patches NOT the killer — load-bearing for gate, poison for search. Next: genuine p2 rim fix.
+**Status:** resolved — lead review 2026-10-15: all four acceptance items present; job 33061722 COMPLETED 0:0 per sacct (execution confirmed); scored numbers rest on worker reads (logs + render worker-local, unseen by lead). Verdict: patches NOT the killer — load-bearing for gate, poison for search. Next: genuine p2 rim fix. — written into E1 (2026-12-31)
 
 **Background (from 06, jobs 33051437/33054720/33055873):** gate 15/15 on fresh _0 rims; E2E fresh 4/8 + 3/15 vs ORIG 8/8 + 15/15 same binary; correct core {1,6,7}; 4,5,8 flung; 2,3 unplaced. Patch-augmented rims on p02–p05 are byte-different vs the Sept-28 bundle that assembled 8/8+15/15; p01,p06–p08 identical. Spartan leftovers to reuse: `pota06_fresh/`, `pota06_bundle/SfS_pp/`, `sfs_main/pota06_verify_33054720/`.
 

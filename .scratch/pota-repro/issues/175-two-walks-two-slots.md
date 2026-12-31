@@ -6,7 +6,7 @@ GOAL: EACH FACE GETS ITS OWN WALK, FILED IN ITS OWN SLOT -- NO WEAVE, NO CHOICE 
 
 **Blocked by:** 150 (face-side select TAP-closable at cloud level: centroid-radial drops 180/182 outer, keeps 88/88 inner), 173 (densified 753-dot bag, both faces present, walk-ready), 68 (split-select NULL -- read why before repeating it), 121 (filter-level overlap refutation -- separation must not rely on cnt_self/d_arc), 171 (assembler opens slot 0 only -- slot-choice question).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User direction (2026-10-20):** split the dots and let the walk do two walks, one for outer, one for inner.
 

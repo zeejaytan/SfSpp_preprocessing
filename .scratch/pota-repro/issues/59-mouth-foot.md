@@ -6,7 +6,7 @@
 
 **Blocked by:** 58 (pilot-negative: F fresh 0/6+0/9 ×3 vs unflagged 4/6+3/9; 3 recall losses on E2E pieces + 5 fresh-only flags on ORIG-base/zero edges; LCS masking 136→67 + H_rim veto; B's clean set doesn't replicate) + 46 (ORIG top-sign already encodes rim-vs-base; paper §IV-B1 test ignores it).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call) — written into E1 (2026-12-31)
 
 **Starting position:** two gaps: (a) DISAMBIGUATION — ORIG's top-sign column already says mouth vs foot; the paper recipe test ignores it, so foot arcs that pass the geometric test get flagged and poison via masking + veto. Use the sign (honestly computed on OUR outlines, never copied) to spare foot arcs. (b) RECALL — 3 true mouth arcs on E2E pieces too rough fresh to pass; chopped-fragment-tolerant recall (shorter arcs? roughness-tolerant thresholds?) without re-admitting feet. Bundle reference: Spartan pota58_repro/ + pota39 F bundle (read-only); flagger copies p58_flagger.py (copy, never edit p47/p49 originals). Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

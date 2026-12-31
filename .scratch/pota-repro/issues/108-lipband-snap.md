@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 106 (duel numbers: cap 1.38502mm, ROW40 29 S0/11 S1, typical snap 2.19mm) + 103 (row-deleted bag, gate 4.68mm) + 99 (walk checkpoints)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Success bar (all must hold):** ROW40 admission ~0/40 AND walk gate at/below 4.68mm med AND no new stall/death (greedy >=93, final pushes >=197, T13 jumps reported). If the bar is not met, refute with numbers — no recipe then.
 

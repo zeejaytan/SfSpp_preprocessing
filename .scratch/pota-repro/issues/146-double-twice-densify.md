@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 143 (314 bag via ladder 10->0/0->21->1; user steer: saturated rung alone never refutes) + 144 (M144 recovery: uncovered 0 but walk still weaves — eye verdict, user 2026-10-19: still zigzag) + 142 (flips 32/selfint 33 baseline on 282 — the zigzag metric to beat)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** TWO doublings of true dots, each rung walked and measured. Rung A: ~630 dots (2x of 314) via further upstream sampling (finer grids than X4, and/or Aperture widening per 132's calibration — dmid<=18 admitted 4 junk-0; wider honest apertures may bank more). Rung B: ~1260 dots (2x again). Each new dot sub-mm on-arc or declared junk (junk count stated per rung; a rung that buys dots with junk is not a doubling). Per rung: greedy walk + gate + uncovered + 142's topology counts (flips, self-intersections) + render. Success bar per rung: flips+selfint strictly down vs the previous rung AND gate at/below 3.9736 AND junk 0. If a rung saturates (no new on-arc dots at any aperture/scale), report the saturation curve per the standing rule — saturation at every setting is the refutation, one setting is not. Stop rule: two doublings attempted; bank whichever rung is best by (gate, topology) even if the second doubling fails.
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 46-fingerprinting (R4: we write curvature ~0.05 where ORIG writes 1.0; one optimizer path reads the slot as thickness; H4 column-7 open) + 49 (R3 resample rejected — matcher keys off raw sampling/curvature columns; R1 done via T42) + 50 (sequence exhausted — gap is STRENGTH).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** the honest 2-1 match exists (size9/inlier16) but scores 2-5× below the beam frontier; ORIG brings five edges at sizes 8-19/inliers 30-78. Open content questions: (a) curvature-slot semantics — what does ORIG's ~1.0 vs our ~0.05 do inside the LCS/matcher? (b) column-7: thickness or curvature — which reader, what effect? (c) per-point weight the matcher actually keys off (49 proved raw sampling matters). ORIG evidence-only (44-asterisk rule); zero ORIG points in any fix.
 

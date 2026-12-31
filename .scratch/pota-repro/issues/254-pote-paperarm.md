@@ -1,7 +1,7 @@
 # Ticket 254 — Pot E paper-arm-ON preprocessing + author score
 
 Answers: E1
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 
 ## Goal
 First paper-arm-ON look at Pot E: standard preprocessing pipe (surface split

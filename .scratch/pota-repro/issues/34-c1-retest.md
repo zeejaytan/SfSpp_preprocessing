@@ -6,7 +6,7 @@
 
 **Blocked by:** 33-admission-residue (position below).
 
-**Status:** results-in — all three handles exhausted, no 15/15 (P strict 10/15 + 9/15 D-identical, Q strict 10/15 + 9/15 D-identical, R strict 9/15 + 9/15); C1 soundly exonerated on a working base, C5 + Reg6 move nothing
+**Status:** resolved — all three handles exhausted, no 15/15 (P strict 10/15 + 9/15 D-identical, Q strict 10/15 + 9/15 D-identical, R strict 9/15 + 9/15); C1 soundly exonerated on a working base, C5 + Reg6 move nothing — written into E1 (2026-12-31)
 
 **Starting position — a lead catch on the C1 exoneration (ticket 29 §3 reread):** the ablation-1 arms that "exonerated" the chunk-merge threshold ran on the port-state base whose pairwise gate was still the collapsed fork 0.610 (A arms scored ORIG 0/8 — the collapse signature; the abl2 restore came later in job 33153903). On a base where the pairwise stage vetoes everything, chunk-merge cannot show an effect either way — the exoneration is UNSOUND. C1 (RS:327 `isSimilarTrans` 0.2→0.436) has never been tested on a working base. That retest is handle #1.
 

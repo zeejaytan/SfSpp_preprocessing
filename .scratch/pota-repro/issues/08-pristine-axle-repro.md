@@ -6,7 +6,7 @@
 
 **Blocked by:** 07-pristine-potsac-map.
 
-**Status:** results-in — lead review 2026-10-15: exact-blocker branch of acceptance, all four items present; jobs 33063495/33063707 COMPLETED 0:0 per sacct (driver completed; MATLAB errors are the result). Verdict: NO — 0/8 pieces yield an axle. Two stacked defects: missing `load_root_dir` (0 definitions) kills the loader; past that, `compute_cao_error.m:21` dimension crash kills the vote on iteration 1; missing `refine_axis` never reached. Correction to 07 accepted: `cao_update_func.m:18` parens balanced, smoke-tested, not a defect. Routes to 09 (repair-or-kill).
+**Status:** resolved — lead review 2026-10-15: exact-blocker branch of acceptance, all four items present; jobs 33063495/33063707 COMPLETED 0:0 per sacct (driver completed; MATLAB errors are the result). Verdict: NO — 0/8 pieces yield an axle. Two stacked defects: missing `load_root_dir` (0 definitions) kills the loader; past that, `compute_cao_error.m:21` dimension crash kills the vote on iteration 1; missing `refine_axis` never reached. Correction to 07 accepted: `cao_update_func.m:18` parens balanced, smoke-tested, not a defect. Routes to 09 (repair-or-kill). — written into E1 (2026-12-31)
 
 **Pristine-only rule (binding):** same as 07. If the released chain cannot run as-is (missing loader, bad paths, crashes), that IS the result — record the exact error + file:line and stop that arm; do not borrow fork helpers to get it moving.
 

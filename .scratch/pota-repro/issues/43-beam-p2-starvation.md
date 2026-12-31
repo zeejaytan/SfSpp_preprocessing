@@ -6,7 +6,7 @@
 
 **Blocked by:** 42-potb-rim-fix (rims fit; blocker is beam-side).
 
-**Status:** results-in — mechanism delivered, p2 NOT seated by any arm
+**Status:** resolved — mechanism delivered, p2 NOT seated by any arm — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-17, 09:50 AEDT) — final: LENNORM does not replicate; noise source hunt stopped
 

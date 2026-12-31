@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 129 (279-ABSOLUTE: all distinct groups sequenced, leftovers twins, stall refusal identical; honest road = greedy 206) + 119 (7-void taxonomy + per-void owners on the 270 bag) + 127/128 (chaining list [173]/[96..97]; [25] banked)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the 119 analysis re-run on the 279 walk. Classify each of the 15 uncovered ORIG spans: VOID (no near-bag dots) vs EATEN (dots exist, walk consumed/ignored) vs BRIDGED (walk jumps over); name the owner per span from the known taxonomy (ROR deletion / boundary-blind / snap-drag / chaining-class / walk-refusal); state which spans the 128 admission + 129 freeze moved vs 119's map. Then PRIORITIZE: rank the spans by cheapest-next-yield (single-dot admission like 128 > span-localized detection like 123 > chaining like [173]) with a one-line rule-sketch per span. No new dots admitted, no walks beyond the 279 greedy/guard already on file — this is a reading ticket that ends with an ordered hit-list. Success bar: every one of the 15 uncovered spans classified with an owner AND an ordered hit-list with rule-sketches, OR an explicit statement that a span's owner is unknown (which itself becomes the next ticket).
 

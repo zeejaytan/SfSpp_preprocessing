@@ -6,7 +6,7 @@
 
 **Blocked by:** 54 (wall sits ON ORIG sheets NN 0.34mm — innocent; OUR rim runs mid-wall ~1.1mm off ORIG rim at GT seating, bad-thickness flags idx 1-186; smooth/swap/flip/trim measured-dead) + 50 (length settled; position still wrong) + 48 (T48b direction-mirror pipeline).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** the walk must move LATERALLY (across the wall to its edge), not along length. Candidates: seed the walk at the sheet edge (edge-aware initialization from surface geometry), edge-seeking walk cost (prefer rim points at sheet boundary), post-walk lateral snap (project rim rows onto the sheet edge, honestly — same material, corrected position). Constraint from 50: do NOT resample rim spacing (matcher keys off raw sampling). Render reference: artifacts/t54_anatomy.png (ORIG rides edge, ours cuts mid-sheet + top loop). Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

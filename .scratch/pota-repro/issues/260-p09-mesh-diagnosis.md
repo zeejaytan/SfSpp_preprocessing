@@ -6,7 +6,7 @@
 
 **Blocked by:** 259 (Pot J paper-arm-ON pipe + scores), 199 + 200 (rim-on-mesh render method, reused here).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 - [x] Renders of the P09 mesh with fresh dots + author lanes drawn on it from >=2 viewpoints
 - [x] Verdict UPSTREAM or WALKER with sector-level locations

@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 104 (snap as admission point, ROW40 measures) + 99 (walk checkpoints)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Prediction (registered before running):** at least one arm drops ROW40 admission to ~zero AND gates at/below 103's row-deleted 4.68mm with no new stall; the winner is the arm whose failure mode is narrower (cap may strand legit dots on coarse regions; face-rule may fail where faces share verts). If both admit the row or both stall the walk, report which with numbers — no recipe then.
 

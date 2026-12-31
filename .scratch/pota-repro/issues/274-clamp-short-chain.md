@@ -1,7 +1,7 @@
 # 274 — Short chains crash the splitter: clamp the k=20 neighbour loop
 
 Answers: E1
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

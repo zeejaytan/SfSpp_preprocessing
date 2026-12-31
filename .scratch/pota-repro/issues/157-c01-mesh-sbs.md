@@ -6,7 +6,7 @@ GOAL: THE CONSERVATOR SEES THE CURE ON THE MESH.
 
 **Blocked by:** 140 (separated trace views) + 149 (thin-line walk) + 155 (binary veto proven).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** side-by-side figure: panel 1 = author's C01 trace overlaid on the Pot C mesh; panel 2 = OUR veto-cured C01 trace on the same mesh (same view, same scale). Use the veto-filtered trace (149 thin-line / M144 314 walk from pota144_repro -- state which in Comments; the binary-fresh Pot C extraction is still running in 156, this is the same veto laptop-applied). Pot C mesh from temp_download/Mesh/Pot_C. 2D projections at the established views (140 frame) + one rotatable visual-qa staging if the helper is available, else PNGs.
 

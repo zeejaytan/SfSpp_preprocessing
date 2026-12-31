@@ -6,7 +6,7 @@ GOAL: FIND WHY THE POT C ASSEMBLY DOES NOT SEAT WITH A CORRECT RIM, AND FIX IT.
 
 **Blocked by:** 176 (rim fix proven per-piece, E2E x3 honest negative: C_176 2/3+1/3, controls A_orig 8/8+15/15 + C_orig 4/4+5/5), 145 (cured-314 bundle also 2/3+1/3), 174 (edge side closed as not-the-blocker).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Standing evidence (do not re-derive):** (a) 176 C01 rim gated 0.95 vs author, installed in bundle (build log p176_build.txt, Spartan stage). (b) C_176 T estimates byte-identical to 145's to 0.01 -- a corrected rim did not perturb the search at all. (c) ORIG control (author rims) seats 4/4+5/5 in the same vehicle: the assembler CAN seat this pot. (d) Ferried inputs in .scratch/pota177_repro/inputs/ (T_1to_1/T_3to_3 + Acc for 176 C_176/C_orig run 33449864 and 145 C_FIN run 33398092). Staged Spartan logs: pota176_run_33449864/*_binary.log + slurm-33449864.out (hypothesis counts, scores, timing).
 

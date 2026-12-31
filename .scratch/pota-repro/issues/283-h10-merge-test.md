@@ -1,7 +1,7 @@
 # 283 — Name the test that refuses Pot H 10's ribbon
 
 Answers: E1
-Status: results-in (rejected on rho_n: 21.33 deg at the seam against 18.19 deg; every other test passes, so H10 closes as class K and no merge change is proposed)
+Status: resolved (rejected on rho_n: 21.33 deg at the seam against 18.19 deg; every other test passes, so H10 closes as class K and no merge change is proposed) — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## What ticket 281 established

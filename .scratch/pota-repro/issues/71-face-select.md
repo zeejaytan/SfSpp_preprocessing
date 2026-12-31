@@ -6,7 +6,7 @@
 
 **Blocked by:** 70 (M4 collapses 4 runs→1 loop, survivor still ~3.8mm off; M8/CLAMP5/NOIMPROVE null; radius selects loop COUNT not PLACEMENT; unclustered snap exonerated; jobs 33283715/33283716/33283920 COMPLETED; 40/40 STABLE; no E2E per Rules) + 67 (two parallel lip loops ~5mm apart; inner via Surface standoff probe) + 68 (S-INNER radius-inner pointed at run2).
 
-**Status:** results-in — face selection measured NULL (F-NORM arm: jumps 3→1 not 0, gate strictly worse, C01 median 5.61→14.91; ceilings show no face holds a full on-contour loop); no E2E per Rules
+**Status:** resolved — face selection measured NULL (F-NORM arm: jumps 3→1 not 0, gate strictly worse, C01 median 5.61→14.91; ceilings show no face holds a full on-contour loop); no E2E per Rules — written into E1 (2026-12-31)
 
 **Starting position:** the detector sees both lip faces; radius picks how many loops survive, not which. Steer survival to the inner face: face-aware selection (normal orientation / Surface standoff side / detection-input density per face). Fresh-only scratch prep copies; bundle references pota70/pota39 C bundles (read-only). C03 green control must stay seated. Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

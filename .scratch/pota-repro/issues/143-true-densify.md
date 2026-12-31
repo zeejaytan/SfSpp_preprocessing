@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 111 (interpolation-densify +19 midpoints: greedy 93->112, gate 4.22, stall dot IDENTICAL — midpoints add no true edge info; upstream hypothesis named) + 121 (filter level exhausted) + 137 (floor proof: 8 is the floor under point-gate on this bag) + 139 (O37 open, upstream re-extraction named as the forward)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** denser TRUE dots, sampled from the mesh — not interpolated between existing dots. Problem: every densify so far interpolated the existing bag (midpoints inherit the bag's errors and add zero new edge information). True density means going back upstream: re-run the extraction stages (boundary re-run at finer scale per 123's r1 finding + snap with the 2.5 leash per 124) with finer lip-gap sampling so new dots land on mesh the current bag never sampled, esp. spans C36/C46/C96/C173 + O37. Measure: new-bag size, new dots' distance-to-ORIG (must be sub-mm on-arc or they are junk, junk count stated), then greedy walk + gate vs 4.3107 and uncovered vs 15. Success bar: uncovered strictly below 8 (break the floor — proof of new information) with junk 0 and gate at/below 4.3107. Escalation rule (user, 2026-10-19): if one finer rung saturates, double down — test at least two finer rungs (2x, 4x) and report the saturation curve before concluding. Only saturation at EVERY rung refutes. If finer sampling yields no new on-arc dots at any rung (extraction already saturated), refute with the saturation evidence — owner moves to mesh resolution itself.
 

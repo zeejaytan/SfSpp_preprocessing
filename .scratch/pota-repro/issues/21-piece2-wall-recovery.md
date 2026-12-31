@@ -6,7 +6,7 @@
 
 **Blocked by:** 20-piece2-endgame (diagnosis below).
 
-**Status:** results-in — SHORTFALL (wall recovered, gate met, E2E strict not met; see Comments).
+**Status:** resolved — SHORTFALL (wall recovered, gate met, E2E strict not met; see Comments). — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-16)
 

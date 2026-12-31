@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 89 (R-SWAP CONFIRMED; regime table) + 84 (D LAND: full recipe — census, byte-proofs, manifests, densify check, why-not) + 83 (census-correction precedent) + 63 (B fresh bar — read from the ticket-63 table before running).
 
-**Status:** results-in (worker 2026-10-19 — LANDS; renders eye-checked; sacct-verified)
+**Status:** resolved (worker 2026-10-19 — LANDS; renders eye-checked; sacct-verified) — written into E1 (2026-12-31)
 
 **Starting position:** Read 84 Comments (recipe) then the ticket-63 table for B's bar + ORIG denominators. Work from the t39-pipe fresh B bundle + ORIG; new scratch /data/gpfs/projects/punim2657/pota9X_repro/prep/ (X = your ticket's last digit — see Boundary); renders under laptop artifacts/pota9X/.
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 34-c1-retest (position below).
 
-**Status:** results-in — both handles exhausted, no 15/15 (S strict 10/15 + 9/15 D-identical, T strict 8/15 + 9/15); CheckGraph-50 and joint-refinement move nothing
+**Status:** resolved — both handles exhausted, no 15/15 (S strict 10/15 + 9/15 D-identical, T strict 8/15 + 9/15); CheckGraph-50 and joint-refinement move nothing — written into E1 (2026-12-31)
 
 **Starting position (tickets 29–34):** every fork-delta single is spent except one: the CheckGraph-plausibility site, currently at the validated relaxation 150, whose TRUE upstream is 50 (ticket-34 correction — fork-root blame-verified; do NOT test →100, that was never upstream anywhere). Handle #1 is that single: 150→50.
 

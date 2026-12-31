@@ -6,7 +6,7 @@
 
 **Blocked by:** 44-p2-wall-lip (v2 proves the beam seats p2 GIVEN the lip; v1 proves the S0 face-walk is the wrong search).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 
 **Starting position:** v2's winning lip was traced from shipped ORIG Bl0 (gap-clean ≤1.8mm) — reference geometry, not discovery. Our chain's own p2 Bl0 (149 pts, T42) lacks the lower lip entirely: asc-bottom rows 0–21 + desc-bottom rows 122–149 exist in ORIG but not in fresh. v1 showed S0 (= wall face after T21 split) cannot be walked into a lip. Open hypotheses: (a) walk terminates early at the T21 split boundary — the lip points may sit in S1 or in the discarded fused region; (b) the ordering walk never descends to the lip rows (termination condition); (c) the points are genuinely absent from our surfaces (extraction-stage loss — check S0/S1 clouds at the lip location against ORIG surface points).

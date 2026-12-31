@@ -6,7 +6,7 @@ GOAL: THE TAP CLOSED IN PRODUCTION, NOT IN PROTOTYPE.
 
 **Blocked by:** 150 (production patch named not applied: face gate at edgeline_extraction_headless.cpp:949 angle gate + un-kill :1032 ROR reload-over; GridX secondary: SURF-C1 veto at p143_step2.py:124 / p143_step5.py:106)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** (1) apply the patch to the prep sources in a working tree (face-discrimination gate at the :949 boundary admission + remove the :1032 raw-cloud reload-over so cloud_Filtered survives; GridX SURF-C1 veto); (2) rebuild whatever the patch touches — if the build needs Spartan or otherwise exceeds login-node/login-laptop means, STOP after staging the exact diff + build instructions and say so (do NOT submit jobs); (3) if built: re-run the C-base extraction and prove the outer loop blocked at source (outer share vs 150's 182/195 baseline, inner kept count) with the 148/150 counters. Production-illegal shortcuts forbidden: no ORIG-derived constants anywhere in the patch; the gate must be mesh-observable only.
 

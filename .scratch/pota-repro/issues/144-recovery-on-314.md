@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 143 (314 bag: 292 + X2/X4 admits incl O37; greedy-314 strands @140, gate 3.9851 best on record; forced-314 probe 241/3.9732/uncovered-0 NOT banked — 58mm jump stays probe-class, confirmed) + 134 (M134d rule-form: per-bag latch, state trigger; verbatim latch goes stale per 125) + 133 (greedy strands via T13-suppression — the mechanism to beat)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the M134d-form walk on the 314 bag: re-derive (do NOT transplant) the per-bag latch anchor + state-function trigger on 314 per 134's rule-form, then walk. Bar: greedy-314's marks beaten honestly — pushes above 140-strand equivalent, gate at/below 3.9851, uncovered strictly below 15 (143's greedy strand count is control, not bar), zero UNLICENSED jumps >=40mm; forced-chain probes stay probe-class (any banked step >25mm must be licensed per 137/138 segment-credit or it does not bank). If the latch will not arm or the trigger will not fire honestly on 314, refute with the arming/firing record — do not retune constants to force it.
 

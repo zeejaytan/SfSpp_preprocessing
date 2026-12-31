@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 97 (Stage 1: C02/C04 swap table, C01 fused both slots, branch points; touch-split NEGATIVE) + 84 (SXC recipe) + 73/74 (S24 routes C02/C04 at 2/3+1/3 with 17mm floor — the bar to beat) + 63 (C bar/ORIG: ORIG 4/4+5/5, fresh 0/3+0/3)
 
-**Status:** results-in (worker 2026-10-18 — COMMIT NOTHING; lead to commit)
+**Status:** resolved (worker 2026-10-18 — COMMIT NOTHING; lead to commit) — written into E1 (2026-12-31)
 
 **Starting position:** Work from the t39-pipe fresh C bundle + ORIG; new scratch /data/gpfs/projects/punim2657/pota98_repro/prep/; renders under laptop artifacts/pota98/. Own census first (verify 97's swap table: C02/C04 swapped, C03 clean, C01 fused-neither).
 

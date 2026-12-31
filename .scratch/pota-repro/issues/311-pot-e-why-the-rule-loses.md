@@ -2,7 +2,7 @@
 
 Answers: E1
 Blocked by: none (310 landed; the rule is reachable with `--union` + `SFS_AXES_CONVERGE_BEFORE_RANK=1`)
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Branch: 311-pot-e-why-the-rule-loses, in /c/PR/worktrees/sfs/311
 Worker: sfs311
 Budget: large 8

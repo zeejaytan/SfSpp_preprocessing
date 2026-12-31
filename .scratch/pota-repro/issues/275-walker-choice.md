@@ -1,7 +1,7 @@
 # 275 — Pick the walker from the shape of the largest component
 
 Answers: E1
-Status: results-in
+Status: resolved — choosing the walk line by line works; held by the conservator's decision; written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

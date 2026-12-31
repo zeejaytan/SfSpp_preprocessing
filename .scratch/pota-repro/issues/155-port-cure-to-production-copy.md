@@ -6,7 +6,7 @@ GOAL: THE VETO IN THE BINARY THAT MAKES THE DOTS.
 
 **Blocked by:** 154 lead-review finding 2026-10-19 (shipped cure patched the ROOT edgeline_extraction_headless.cpp; every production run script binds + builds original_nurbs_preprocessing/ — the SUB-copy — whose flow differs: same 0.6pi gate :909, unclustered K=1 snap, LIVE Ticket-05 filterBoundaryNoise, sequencer in edge_line_ordering.cpp, NO dead reload-over). Root-copy cure commit 1c6a8f9 stands harmless but non-production.
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** (1) sub-copy admission audit at cloud level — does its 0.6pi gate + unclustered-snap admit both faces (veto-field probe, same bars as 153: outer kept<=10%, inner>=95%)? does the LIVE Ticket-05 filter keep dense outer-face clusters (min_neighbors=6, cf. 120)? name the exact push_back line(s) where outer dots enter; (2) ported patch as staged diff (face veto at the sub-copy admission loop + sequencer guard assessment for edge_line_ordering.cpp — port, adapt, or rule-out with numbers); ORIG-free rules throughout (mesh-observable gates only, no ORIG constants); (3) build+run STAGED for lead relay in the sfs_cure_1c6a8f9 Spartan worktree (exact apptainer/cmake/run commands, piece-01 C-base, [FACE VETO] watches, score vs 182/195).
 

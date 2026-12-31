@@ -6,7 +6,7 @@
 
 **Blocked by:** 24, 27 (staged fixes below); 22 (relaxations); 23 (determinism, already committed).
 
-**Status:** results-in — VOID (ORIG control 2/8+1/15 with repo-built binary; pipeline half reproduced, fork search deltas named for lead)
+**Status:** resolved — VOID (ORIG control 2/8+1/15 with repo-built binary; pipeline half reproduced, fork search deltas named for lead) — written into E1 (2026-12-31)
 
 **Starting position:** the cure is proven but lives in Spartan worktrees, not the repo. Port each hunk into the laptop tree with its SFS-T tag and ticket reference, rebuild from the repo state, and reproduce ticket 27's numbers with a repo-built binary:
 1. SFS-T24: skip `ticket14_append_patch_rims` for Pot_A_Piece_02 (ticket 24; Spartan worktree `sfs_preprocessing_pota24`, tracked diff = only T24)

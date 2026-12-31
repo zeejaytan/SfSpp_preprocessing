@@ -6,7 +6,7 @@
 
 **Blocked by:** 60 (Arm C transfers to G: 4/7+3/10 ×3, ORIG-valid green, ceiling declared) + 59 (Arm C = F recipe) + 39 (per-pot ORIG baselines as validity bars) + 51 (ceiling doctrine).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING; lead owns checkboxes + roll-out call) — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-17 — Arm C rolled to C/D/E/I/J; H honestly not run)
 

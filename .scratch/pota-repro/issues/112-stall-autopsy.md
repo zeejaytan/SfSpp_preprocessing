@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 111 (stall dot identical in control/row-deleted/densified at [-27.26,1.05,388.81]) + 103 (driver = gap at stall dot, now disproven as density) + 99 (walk checkpoints)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** a full autopsy of the stall event, MEASURE FIRST: replay the greedy walk on the 103 cleaned bag and freeze the moment it stops. Report (a) the stall dot's K=34 net — how many unvisited, at what distances, and why none is taken (all visited? none within reach? cone/heading rule?); (b) the dot's normals + curvature vs its neighbours (does the surface direction flip here?); (c) the mesh context — fold constriction, face/segmentation label, scan border?; (d) where the TRUE arc (ORIG-seated) goes from here — does the walk stop where the author's line continues, i.e. is the next true dot simply missing from the bag (void), or present-but-refused (rule)? The verdict must name one: VOID (next true dot absent → bag-building failure at this spot) or REFUSAL (next true dot present → walk-rule failure at this spot). If REFUSAL with a one-variable resume rule, test it (walk + gate vs 4.68). If VOID, map the void's extent and say what input step owns it.
 

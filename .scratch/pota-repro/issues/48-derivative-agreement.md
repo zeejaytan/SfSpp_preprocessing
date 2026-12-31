@@ -6,7 +6,7 @@
 
 **Blocked by:** 45-honest-lip-discovery (SFS-T45 geometry recovered, zero ORIG; E2E negative 3/3: best honest inlier 22 vs frontier 45-65; lerp-smoothing hypothesis killed by texture probe).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 
 **Starting position:** the matcher compares quantized Lanczos/Gaussian derivative runs, not raw shapes. SFS-T45's lip is geometrically right (gate 1-2: 17/18, render eye-checked) but its derivative signature scores half the frontier. Untested options scoped in 45: (a) decimation-variant (resample the honest lip at ORIG-like 1.8mm uniform step — 46 H1 — so derivative quantization matches); (b) S1 re-walk (re-walk the S1 lip region with the ordering walk so the point sequence, not just the set, mirrors ORIG structure). Texture/smoothing is NOT the cause (probe-killed).

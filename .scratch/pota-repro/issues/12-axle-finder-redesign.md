@@ -6,7 +6,7 @@
 
 **Blocked by:** 09-pristine-axle-repair (kill verdict above).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-15)
 

@@ -6,7 +6,7 @@ GOAL: NO FALSE FACE IN THE FIRST PLACE -- THE VETO HAS NOTHING TO TRIAGE.
 
 **Blocked by:** 150 (admission = edgeline_extraction_headless.cpp:949 angle gate + :1032 dead reload-over; TAP closable at cloud level; select-FIRST-then-walk named, patch not applied) + 155 (sub-copy :920 entry, live Ticket-05 filter keeps outer, veto+sequencer diffs staged) + 156/158 (downstream veto can only triage; fixed rule misfires, off is worse).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** (a) ANALYSIS: on Pot A + Pot C P01 clouds, where the outer-face dots enter (angle gate? reload-over? Ticket-05 filter?) with per-site counts. (b) FIX: an admission-side change in the SUB-COPY (original_nurbs_preprocessing/) that rejects the outer face BEFORE the walk -- e.g. face-side select at cloud level per 150, or TAP closure -- such that Pot A keeps its 155 cure pair counts (P02_0 ~97 etc.) AND C01's output contains no outer-face loop (gate at-or-better-than fresh 5.61/22.9 with the false loop gone). (c) PROOF: worktree build + both pots run + 98-gate both + renders.
 

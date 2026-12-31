@@ -6,7 +6,7 @@ GOAL: NO HONEST SPAN LEFT UNEXAMINED.
 
 **Blocked by:** 151 (LIP-STRIP closed (102,120); remaining honest spans [(169,171),(179,181)]; mesh NOT starved there by assumption — never tested)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** (1) diagnosis per span — same starvation test as 151 (edge-face count per station, nearest-edge-face distance): is mesh material present but unadmitted (same letting-in disease) or is the mesh itself thin/hole here (true starvation)? (2) if material exists: LIP-STRIP-verbatim extraction (face-gated at source, mesh-sampled, dedup >=1.5mm) extended to these spans, dot audit (count/spacing/on-arc share); (3) re-walk with M144 machinery verbatim: uncovered/gate/topology vs 151's marks (6 / 1.27 / 17-18). If starved: numbers + fallback named (narrower license? chaining-class verdict like 137?).
 

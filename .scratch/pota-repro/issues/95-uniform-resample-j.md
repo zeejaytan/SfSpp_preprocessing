@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 89 (R-RESAMPLE CONFIRMED with prediction-check; regime = closed 1.8mm resample) + 92 (J LANDS: bundle/manifests/gate/renders at pota92_repro/ for direct reuse) + 84 (E2E recipe) + 63 (J bar/ORIG)
 
-**Status:** results-in (worker 2026-10-19 — HOLDS 7/10+13/18 x3 exact; renders eye-checked; sacct-verified)
+**Status:** resolved (worker 2026-10-19 — HOLDS 7/10+13/18 x3 exact; renders eye-checked; sacct-verified) — written into E1 (2026-12-31)
 
 **Starting position:** Reuse /data/gpfs/projects/punim2657/pota92/prep/pota92_bundle_J_SXC/ directly — resample ONLY the Bl_0 loops in place (same loops, same faces; arc-length uniform 1.8mm, closed; Axes/Mesh/Surfaces/GT untouched; byte-proof each new-Bl_0 == resample output). New scratch only if the bundle must be copied: pota95_repro/.
 

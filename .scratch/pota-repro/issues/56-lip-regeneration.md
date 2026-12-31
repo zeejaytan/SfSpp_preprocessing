@@ -6,7 +6,7 @@
 
 **Blocked by:** 55 (CHEAT upper bound: true ORIG positions + old normals → 107 valid med 0.85; +surface-fit normals → 119 med 1.68; standoff 0.73 vs 2.87 — lip SHAPE binds, all walk/rewalk/snap arms upper-bounded dead; scratch surgery exhausted) + 54 (sheets match at 0.34mm away from lip; smooth/swap/flip/trim dead) + 21 (T21 split precedent — RegionGrowing-level regeneration).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** the lip REGION of S1 must be regenerated, not adjusted: the wall away from the lip is fine (0.34mm), the lip shape defeats the thickness gauge at any rim position. Candidates: RegionGrowing parameter/seed behaviour at the lip (cf. T21 cluster split — the lip may be a fused/seamed cluster), mesh-region refit of the lip from the scan mesh, lip excision + honest re-walk constrained to regenerated material. Constraint from 50: do NOT resample rim spacing in any fix that reaches E2E. Render references: artifacts/t55_xsec.png (walls around failing gauge), artifacts/t54_anatomy.png. Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

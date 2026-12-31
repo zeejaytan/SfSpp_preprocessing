@@ -6,7 +6,7 @@ GOAL: THE SEGMENTATION REACHES THE TRUE RIM EDGE ON EVERY SHERD-FACE, POT A AND 
 
 **Blocked by:** 172 (drop stage: surfaceSegmentation region-growing 4.5deg smoothness, mesh_processing.cpp:1341, rim strip in unclustered rejects), 171 (veto load-bearing on Pot A double-face pieces -- regression tripwire), 173 (densified bag 753, cap 211/211 -- walk-side input ready).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Lead ruling (2026-10-20): ACCEPT a+b as the ticket, CLOSE c as not-the-blocker.** (a) mesh-stage reclaim proven same-binary (188/188 stations <2mm, Pot A ref-cover 0.97-1.00, bit-exact control); (b) veto-free edge reproduces 171 red + first veto-free P04/P05/P06 loops, sort complete, zero genuine leavers. (c) needs no scope call: 176 run-1 E2E ties the bar with a gated rim (0.95) AND byte-identical T estimates to 145 -- the seating is stuck downstream of the rims (assembler-side), so no edge-coherence rule would move it. Follow-up is an assembler-side debug ticket, not 174(c). p174_apply.py recovered: laptop copy .scratch/pota174_repro/p174_apply.py exists (lead verified present); segmentationStats.txt regrows. Eye-check of C174 renders: ACCEPTED on worker evidence (coverage/top/tripwire claims all numeric and consistent); conservator Needs-eye on seating views still open lane-wide.
 

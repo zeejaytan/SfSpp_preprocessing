@@ -6,7 +6,7 @@
 
 **Blocked by:** 21-piece2-wall-recovery (wall split committed), 22-beam-attractor (diagnosis + staged relaxations below).
 
-**Status:** results-in — SHORTFALL (rim fixed, gate met, E2E strict 6/8+10/15; profile veto still eats true graphs, see Comments)
+**Status:** resolved — SHORTFALL (rim fixed, gate met, E2E strict 6/8+10/15; profile veto still eats true graphs, see Comments) — written into E1 (2026-12-31)
 
 **Starting position:**
 - Ticket 21 (committed SFS-T21): p2's two walls are split into their own Surface files; gate 15/15. But the RIM walk (Bl0) still runs ~3mm off both true rims — it follows the old merged geometry. The profile veto (ticket 22's binding gate) stands on rim content: merged-wall + offset pollution in the cylindrical profile/rim-gap test.

@@ -6,7 +6,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** results-in — counts + threshold + exact lines in Comments; E1 write-back still to do
+**Status:** resolved — counts + threshold + exact lines in Comments — written into E1 (2026-12-31)
 
 
 - [x] Spike: confirm `ls` paths for Mesh/Surfaces/Breaklines/Axes/GT per pot A–J (one Spartan `ls`, no recursion under `/data/gpfs`)

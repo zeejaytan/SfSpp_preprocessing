@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 133 (3 dots junk 0 visited on-road, but greedy ratio 116/282=0.4113 trips T13's absolute 0.40 gate and suppresses recovery; forced-T13 probe 209/gate 4.3001/uncovered 8 NOT banked; key-space refusal at far-arc dot, 208 unique keys of 282 slots) + 126 rule-form (derive from the bag, never port; a per-bag constant is a port — the gate must be a FUNCTION of bag/walk state)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** a recovery rule that fires on the 282 bag. Constraint (ORIG-free, stated before running): the trigger must be a function of walk/bag state, not a re-tuned constant — name the feature that distinguishes honest-density ratio (dots sequencing on-road, coverage falling) from stuck ratio (no visits, coverage flat) and gate recovery on THAT. Candidates: visits-per-N-steps, coverage-delta-per-N-steps, unique-key exhaustion rate — worker's choice, stated first with the honest-vs-stuck evidence from the 133 freeze. Test on 282: walk + gate vs both marks (verbatim 116-strand AND forced probe 209/4.3001/8 — match-or-beat the probe honestly; beating it banks the recipe, matching it confirms the mechanism). Success bar: walk >=206 AND gate at/below 4.3107 AND uncovered below 15 AND 0 jumps >=40mm AND the trigger feature stated with its honest/stuck separation. If no state-function separates them, refute with the distributions — that says recovery-gating is bag-specific and the 282 walk stays probe-class.
 

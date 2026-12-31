@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 89 (R-SWAP CONFIRMED with prediction→check; E-10 forest exemplar; regime: slot-corrected fresh near-author except fused C) + 84 (D LAND: pure SXC recipe, own-census-first rule, 3 byte-identical controls pattern) + 83 (G SHORTFALL: census-correction precedent — ticket listing corrected by measurement) + 82 (E v2 crash-cure stands; swap roll-out cures E — this ticket IS the guarded E re-run with the fixed bundle) + 63 (E fresh bar — read the bar from the ticket-63 table before running).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position:** Read 84 Comments (full recipe: census method, byte-proofs, md5 manifests, densify gate, why-not identities) and 89 Comments (E forest behavior, regime table) before acting. E bar and E ORIG denominators come from the ticket-63 table (same-vehicle ORIG control in same runs settles any wobble). Bundles: work from the t39-pipe fresh E bundle + ORIG; new scratch /data/gpfs/projects/punim2657/pota90_repro/prep/; renders under laptop artifacts/pota90/. FOREST pieces (if E's census shows Bl_0 forest like E-10): hand uncurables to 78's record per the 84 precedent (document, don't force).
 

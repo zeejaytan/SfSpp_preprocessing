@@ -6,7 +6,7 @@
 
 **Blocked by:** 04-surface-interior-first (fresh-surface axes reported separately; proof order ORIG-surfaces first).
 
-**Status:** results-in — port≡MATLAB proven, anchor-parity refuted; production uses NURBS axes; E1 write-back still to do
+**Status:** resolved — port≡MATLAB proven, anchor-parity refuted; production uses NURBS axes — written into E1 (2026-12-31)
 
 - [ ] Spike: confirm per-file gaps G1–G8 from task-3 plan against root `AxisExtraction/` pins (extract_axis cc4fa5af, read_surfaces 443e6355, run_potsac 7822954e); stale vendored copies out of scope
 - [ ] Package `sfs_axes/` (io_surfaces, plucker, pottmann, cao, robust, potsac, refine, io_axes, cli) + regression test; output `Pot_A_Piece_0i_Axis.xyz` position-first, byte-compatible with `data_path.h:1391-1426`

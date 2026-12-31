@@ -6,7 +6,7 @@
 
 **Blocked by:** 02-swap-test (surfaces must be attributed before edges are re-emitted; avoids re-running on shifted input twice).
 
-**Status:** results-in — fix in fork, sim 8/8, Spartan fresh-run rides ticket 06
+**Status:** resolved — fix in fork, sim 8/8, Spartan fresh-run rides ticket 06 — written into E1 (2026-12-31)
 
 - [x] Spike: confirm writer defect at pristine pin (`edgeline_extraction_backup.cpp:2783` plain save vs fork `edgeline_extraction.cpp:1042-1111,2992`) and reader contract (`data_structure.cpp:189-319`, pristine :178 region)
 - [x] Fix in fork only; pristine pin `d5ee6865` kept for control binaries on both sides

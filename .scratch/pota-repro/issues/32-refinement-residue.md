@@ -6,7 +6,7 @@
 
 **Blocked by:** 31-translation-bias (position below).
 
-**Status:** results-in — both handles exhausted, no 15/15 (M strict 10/15 + 9/15, N strict 10/15 + 9/15, all four edge-identical to D); refinement residue is neither Cauchy scale nor iteration count
+**Status:** resolved — both handles exhausted, no 15/15 (M strict 10/15 + 9/15, N strict 10/15 + 9/15, all four edge-identical to D); refinement residue is neither Cauchy scale nor iteration count — written into E1 (2026-12-31)
 
 **Starting position (ticket 31, jobs 33165329/33165822):** RejectOutlier is upstream (K: +1 edge, noise-adjacent, floor stands); the fourth site has no delta; the IcpIncGraphAxis weighting is fork-new and load-bearing (L: restoring upstream craters ORIG to 6/15 yet lifts fresh to 11/15 — best fresh yet). So the floor lives in the refinement stage, and neither weighting is the answer. Remaining refinement deltas, one at a time: (a) Cauchy scales at the Icp/Registration5 sites, fork-tightened 4.0/1.8 vs upstream 5.0/2.0 (ticket-07 lane — validated on the old binary, never re-ablated post-gate-fix); (b) `max_iteration` 150/200 vs upstream 50/100. The `isSimilarTrans` chunk-merge threshold (C1, exonerated as sole cause) is HELD for a combination ticket — do not burn runs on it here.
 

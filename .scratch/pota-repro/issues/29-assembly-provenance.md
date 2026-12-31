@@ -6,7 +6,7 @@
 
 **Blocked by:** 28-port-and-land (void diagnosis below).
 
-**Status:** results-in — VOID (best ORIG binary 8/8+14/15, strict 10/15; pairwise-gate drift C2 proven causal, residual translation floor open)
+**Status:** resolved — VOID (best ORIG binary 8/8+14/15, strict 10/15; pairwise-gate drift C2 proven causal, residual translation floor open) — written into E1 (2026-12-31)
 
 **Starting position (ticket 28, jobs 33143346/33145079):** all hunks verified byte-identical; the repo-built PIPELINE reproduces fully (T21×1, 4 skips, Bl0 exact, gate 15/15, zero teleports). But the repo-built ASSEMBLY run is VOID: ORIG scores 2/8+1/15 (must be 8/8+15/15), so nothing about the fresh arm counts. Named suspect: the assembly fork tree is not upstream+hunks — live `isSimilarTrans` 0.436→0.2 chunk-merge threshold (commit 869e696), `CheckOpposingNormals` commented out (dead), GGCE/combined_score leftovers. Yet ticket 27's cure binary (from staged `sfs_main/sfs_p22fix_src/`) held ORIG 8/8+15/15. So: diff the proven base against the repo checkout (`sfspreproc-docker` @ 11f4827) and find what the cure actually depended on.
 

@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 128 (LAND greedy: 279/206/gate 4.3107/uncovered 15; GUARD-126 with stale S126 FAILS on 279: 203, gate 4.3122, 0 takes, armed-late — 125 family) + 126 (rule-FORM: freeze the directed walk on the new bag, derive anchor from its own route, never port)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** the 126 rule-form applied to the 279 bag. Freeze GUARD-113-on-279 (or GUARD-126 minus stale latch — state choice first), derive the bag-relative anchor from the freeze's own approach run, arm a staged latch, walk. Success bar (all must hold): pushes >=206 AND gate at/below 4.3107 AND 0 jumps >=40mm AND leftover below 73 AND latch provably live (arms + >=1 genuine take). If the freeze strands with the same absolute signature (all distinct groups sequenced, leftovers twins) and no latch candidacy, say so with the autopsy — that result stands as the 279 absolute and the lane moves to the remaining spans (32,37)/(46,50)/(96,97)/(165,165)/(173,173).
 

@@ -6,7 +6,7 @@ GOAL: GIVE THE WALKER DOTS THAT ARE DENSE, EVEN, AND ONE LOOP.
 
 **Blocked by:** 172 (SEQUENCE AFTER it lands -- the densify method depends on the verdict: re-sample where MESH-HAS-IT, honest silence where MESH-MISSING).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User direction (2026-10-20):** run the test, and densify the dot.
 

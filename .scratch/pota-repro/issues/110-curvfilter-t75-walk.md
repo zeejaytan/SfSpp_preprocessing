@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 109 (curvature admission 40->5, but greedy strands: 144/258, T13 suppressed) + T75 (presplit+select lands loops on sparse bags) + 103 (cleaned bag gate 4.68)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** take 109's curvature-filtered bag (drop curv < 0.04521, pipe's own curvature values) and walk it NOT with greedy+T13 but with the standing T75 presplit+select recipe that lands loops on sparse inputs. Rationale: 109 proved the filter cleans admission (5/40) while the walker starves on the thinner bag; T75 is the walker built for exactly that. Success bar: a landed loop on the filtered bag gating at/below the cleaned-bag 4.68mm with the row absent — the combination of everything the lane has learned (103's deletion + 109's curvature + T75's chaining). If it strands anyway, refute with where the chain breaks — that names the next variable.
 

@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 89 (R-FLAG OPEN: author files carry segment flags, ours lack them; R-SWAP/R-RESAMPLE/R-FOREST closed) + 95 (J RES bundle HOLDS: the test vehicle) + 45/46 (input/output fingerprinting)
 
-**Status:** results-in (worker 2026-10-19 -- INERT with cites, no E2E; COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-19 -- INERT with cites, no E2E; COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** Author ORIG bundle + t39-pipe fresh bundle + landed J RES bundle (92/95). Read the segment-block consumers first: does sfs_main (data_structure.cpp BuildTree and up) branch on segment flags/info at all (95 found info=0 inert — verify the flag path, not just info)? Compare one author rim's segment table against ours field by field.
 

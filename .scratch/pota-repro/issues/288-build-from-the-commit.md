@@ -1,6 +1,6 @@
 # 288 — the shipped binary must be the committed source
 
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Answers: E1
 
 ## Why

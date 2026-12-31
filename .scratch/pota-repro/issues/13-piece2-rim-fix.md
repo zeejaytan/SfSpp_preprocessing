@@ -6,7 +6,7 @@
 
 **Blocked by:** 11-patch-ablation-e2e (evidence below). Runs alongside ticket 12 (different files, different machines).
 
-**Status:** results-in — worker run 2026-10-15: silent-drop fixed (p2 loads), gate 15/15 on patched arm / 12/15 ablated, E2E short of 8/8 (best 7/8 + 11/15, two arms). No commits; source fix lives as an uncommitted laptop edit for lead review.
+**Status:** resolved — worker run 2026-10-15: silent-drop fixed (p2 loads), gate 15/15 on patched arm / 12/15 ablated, E2E short of 8/8 (best 7/8 + 11/15, two arms). No commits; source fix lives as an uncommitted laptop edit for lead review. — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-15)
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 250 (Pot A paper-arm-ON 16/16 at bar), 251 (Pot C no-drift, 249 diagnosis stands), 252 (Pot D 51/58 at bar, P03 single-lane miss).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 - [x] All 9 Pot B pieces (P01-P09) both lanes extracted with default-ON binary
 - [x] Scored vs author (med/cov<2mm, jumps>10mm, lengths, reverse coverage)

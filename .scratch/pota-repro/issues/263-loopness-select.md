@@ -6,7 +6,7 @@
 
 **Blocked by:** Tickets 247 (vote arm SPLIT) + 248 (KDF filter) + 261 (gated K-D filter) + 262 (2-opt honest negative; strand-selection nailed as blocker).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 - [ ] Loop-ness comp selection ported in edge stage ONLY (env-gated, greedy intact, default OFF; REPAIR=0 on the NEW lane)
 - [ ] P03-Bl1 exam at bar via vote+loopness lane with REPAIR=0 (med<2, cov>=90, zero jumps>10mm, walk order verified one loop) OR honest negative nailing why loop-ness can't separate the strand

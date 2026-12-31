@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 146 (doubling refuted; denser TRUE bags strand earlier) + 89 (author = uniform 1.8mm closed resample) + user eye verdict 2026-10-19 (author dots look MUCH denser in-render; density is why their walk never jumps)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** a direct test of the user's observation, in two halves. HALF 1 — measure, don't assume: inter-dot spacing distribution of author ORIG Bl_0 (211) vs OUR on-arc dots only (bag dots within 2mm of ORIG, not the whole scattered bag — the bag totals lie because wall dots inflate them). Report medians + tails: is the author actually denser on-arc, by how much, and where (void spans vs everywhere)? HALF 2 — parity test: build a density-matched input from OUR side only (interpolate OUR on-arc dots along the walk to the author's measured spacing — no ORIG point may enter the bag; ORIG is ruler-only). Walk it with the 144-form recovery. Bar: jumps/zigzag vs M144 — flips + selfint strictly down with coverage held (uncovered 0, gate at/below 3.9736). If the parity walk smooths out, density is confirmed as the mechanism and the follow-up is true dense extraction at author spacing. If it still zigzags at author spacing, density alone is refuted as the cause and the verdict must say what the parity walk proves instead (e.g. ordering, face-side).
 

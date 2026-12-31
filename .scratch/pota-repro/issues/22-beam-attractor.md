@@ -6,7 +6,7 @@
 
 **Blocked by:** 21-piece2-wall-recovery (controlled comparison below).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Starting position (ticket 21, job 33119652, ORIG control valid):** with stub, patched, AND full true-wall p2 rims, the beam seats p2 at the same ~102°/232mm false pose and drags pieces 1,6,7,8 with it as a rigid ~74° block (relative-vs-ORIG pieces 0/8, edges 2/15). Yet ticket 20's swap (ORIG p2 rim in the fresh bundle) seated p2 4/4 strict. Two confounds to control before touching the search: (1) the beam is nondeterministic run-to-run (pruned 70/72/74/75, false pose 10° vs 103° on identical inputs); (2) the mesh stage is nondeterministic run-to-run (ticket 21 landmine), so bundle-to-bundle rim comparisons are noisy.
 

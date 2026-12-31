@@ -6,7 +6,7 @@ GOAL: A PICTURE THAT MEANS SOMETHING -- BOTH WALKS SEEN AGAINST THE SHERD.
 
 **Blocked by:** 160 (BASE n=402 vs VAR n=226 walks gated, renders are mesh-less 3D scatter) + 157 (mesh-overlay render pattern p157_render.py, C01 mesh handling).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Revisit note (user, 2026-10-19)
 

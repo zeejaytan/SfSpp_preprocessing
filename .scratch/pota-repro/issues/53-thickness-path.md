@@ -6,7 +6,7 @@
 
 **Blocked by:** 52 (column-7 DEAD — never loads, R4 killed, H4 closed; normals live but destructive-only; honest ≤ size11/inlier26 vs 45-65 frontier 6/6) + 46 (live thickness slot `feature_[6]` from `GetThickness()` — surface + normals — gating LCS via Cond4).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** the only live content gate left is `GetThickness()`: computed per rim point from surface geometry + normals, read by the matcher through Cond4. Open questions: what does it return on OUR rims vs ORIG rims? Does OUR thickness disagree (surfaces differ — recall ticket 21's fused walls, T21 split)? Can an honest prep-side change (better normals? surface-side fix?) move it toward ORIG behaviour? ORIG evidence-only (44-asterisk rule); zero ORIG points in any fix.
 

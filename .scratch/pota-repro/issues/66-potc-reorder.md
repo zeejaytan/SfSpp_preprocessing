@@ -6,7 +6,7 @@
 
 **Blocked by:** 65 (Arm-S header-regroup PROVEN no-op: same points+order, teleports 3/3/1/2 intact, E2E 0/3+0/3 ×3 bit-identical; headers invisible to binary via `is_seg_rim_` false path; jobs 33276193/33276355/33276356 COMPLETED) + 64 (teleports ≤113mm on all 4 C pieces; C02 axle 59° miss secondary) + 27 (T24-pattern: the Pot A cure re-walked/skipped at the walk level).
 
-**Status:** results-in — TRUE reorder does NOT repair (jumps→0 achieved, gate no recovery, E2E 0/3+0/3 ×3 bit-identical; CONTENT binds, not order — category 1 stands, mechanism refined)
+**Status:** resolved — TRUE reorder does NOT repair (jumps→0 achieved, gate no recovery, E2E 0/3+0/3 ×3 bit-identical; CONTENT binds, not order — category 1 stands, mechanism refined) — written into E1 (2026-12-31)
 
 **Starting position:** the leaps live in POINT ORDER, not labels. True repair re-walks each C Bl_0 the way the ticket-27 cure did for A: nearest-neighbour continuation along the walk, splitting decorative appends (T14-family) from the true loop, emitting reordered points + fresh contiguity headers. Bundle reference: pota65 repaired bundle + pota39 C bundle (read-only); C02 axle-mode still open (measure walk-caused vs finder-caused). Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only.
 

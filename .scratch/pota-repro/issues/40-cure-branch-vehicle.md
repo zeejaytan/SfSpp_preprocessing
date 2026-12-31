@@ -6,7 +6,7 @@
 
 **Blocked by:** 38-land-cure-set (vehicle ruling: cure-tree recipe).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-16)
 

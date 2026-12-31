@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 116 (recovery works post-trigger but group-B orphans' last chance t=94 is pre-arm — unrecoverable by construction; next = staged triggers) + 114 (candidate (a) is the live direction) + 113 (GUARD-113: 190/270, gate 4.31) + 103 (cleaned bag, gate 4.68)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** stage the recovery trigger so it covers the bottom arc. 116's latch arms only once the walk is within 5mm of the old stall (t=166); group B's last chance passes at t=94, pre-arm. Design a staged/earlier trigger — e.g. arm once the seqpos-28 bridge is seated (the on-arc choice made, road-ahead known) rather than once the old stall is reached — and re-run. State the trigger + recovery rule before running. The rule must keep 114's lesson (no blanket exemption that re-eats the bridge) and 115's lesson (no reservation that bars the through-line). Success bar (all must hold): greedy >=197 pushes AND walks through BOTH stall dots AND gate at/below 4.68mm AND no teleport landing >=40mm AND group-B orphans recovered (leftover count below 116's 75, B-group accounted). If the earlier trigger re-eats the bridge, report where — that closes the greedy-step family per 114, and the ticket should name the walk-architecture question explicitly.
 

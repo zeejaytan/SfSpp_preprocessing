@@ -6,7 +6,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** results-in — swap confirmed 2–8, p1 control; E1 write-back still to do
+**Status:** resolved — swap confirmed 2–8, p1 control — written into E1 (2026-12-31)
 
 
 - [x] Spike: read `mesh_processing_headless.cpp:1680,1704,1755-1769,2073-2087` assignment path and state the swap mechanism in ticket

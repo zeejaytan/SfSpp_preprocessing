@@ -6,7 +6,7 @@
 
 **Blocked by:** 56 (lip-curl NURBS-fit error in ~3mm band, 8× excess hugging material; JOINT bound 66→7 — wall behind outside ray corridor; cut dead; ONLY a refit that moves material qualifies) + 54 (sheets fine off-lip at 0.34mm — refit must preserve the bulk).
 
-**Status:** results-in (worker 2026-10-17, COMMIT NOTHING)
+**Status:** resolved (worker 2026-10-17, COMMIT NOTHING) — written into E1 (2026-12-31)
 
 **Starting position:** the refit must (a) exclude the curled lip-band cluster points, (b) refit the lip region from honest neighbouring material (mesh + wall points), (c) preserve the innocent bulk (0.34mm agreement — gate on bulk drift), (d) keep rim spacing untouched (50: matcher keys off raw sampling). This reaches into the surface-fitting stage (RegionGrowing/NURBS pipeline) — work in scratch copies of the fitting chain, not the repo source. Zero ORIG points in any fix (44-asterisk rule); ORIG evidence-only. Render references: artifacts/t56_lip.png, artifacts/t56_depth.png.
 

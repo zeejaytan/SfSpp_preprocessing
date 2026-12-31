@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 114 (invariant: seqpos-28 branch decides fate; re-entry ruled out; next = bridge-reservation) + 112 (step 53 passes within 2.3mm of ORIG[27] then bites off-arc) + 113 (GUARD-113: 190/270, gate 4.31) + 103 (cleaned bag, gate 4.68)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** implement bridge-reservation on the 103 cleaned bag under GUARD-113 heading: when the walk first passes within a stated distance of onward-arc dots (e.g. seated-on-true-arc candidates ahead), mark those dots RESERVED — excluded from candidacy until the walk approaches them along-arc (stated re-admit rule, e.g. heading-aligned approach within the cone). Rationale (114): the bridge dies when the walk eats continuation dots from the side; reservation keeps them uneaten until the walk arrives properly. State the exact reserve/re-admit rule before running. Success bar (all must hold): greedy >=197 pushes AND walks through BOTH stall dots AND gate at/below 4.68mm AND no teleport landing >=40mm AND reserved dots re-admitted (none stranded by the rule itself — count reservations never revisited). If it strands at a third point, report where + coverage delta vs GUARD-113 (progress or same-pattern refutation).
 

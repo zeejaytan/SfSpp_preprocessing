@@ -6,7 +6,7 @@
 
 **Blocked by:** 26-rp-starvation (teleport evidence below).
 
-**Status:** results-in — CURE (strict relative-edge 15/15 + gate 15/15; pieces-global 0/8 is pure 91.4° gauge, residuals <0.7mm — lead judges landing)
+**Status:** resolved — CURE (strict relative-edge 15/15 + gate 15/15; pieces-global 0/8 is pure 91.4° gauge, residuals <0.7mm — lead judges landing) — written into E1 (2026-12-31)
 
 **Starting position (ticket 26, jobs 33135333/33136703, ORIG controls valid):** RP is exonerated — true edges survive it. The killer is `SingleOverlapTest` (thr 100) deleting 323 fresh vs 5 ORIG, and the faithful port proves why: at GT seating, fresh-vs-ORIG overlap areas are 4-8: 673/14, 1-3: 429/4, 3-5: 2563/10 (2-8 clean 16/22). Rim points agree <1mm — the defect is segment ORDER: fresh Bl_0 mid-run teleports (p3: 12 jumps ≤93mm; p4: 15 ≤29mm; p5: 7 ≤48mm; ORIG ≤5mm everywhere), eye-confirmed in `artifacts/pota26/pota26_p3_teleports.png`. No search-side threshold separates GT-true areas (to 2563) from false — this must be fixed in the rim walk, T24-pattern (minimal, piece-scoped, one variable).
 

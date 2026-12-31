@@ -1,6 +1,6 @@
 # 287 — Start the walk in the largest lump, not nearest the middle
 
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Answers: E1
 Needs-eye: no
 

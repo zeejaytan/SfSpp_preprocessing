@@ -6,7 +6,7 @@ GOAL: A VETO FEATURE THAT SEES POSITION, NOT ANGLE.
 
 **Blocked by:** 160 (angle features exhausted: align modes straddle true/false on C01) + 158 (veto load-bearing) + user insight 2026-10-19.
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User's idea (verbatim):** test the edge -- on the edge there would be no dot for miles. I.e. for each veto-candidate dot, examine its local neighbourhood: a dot on the true rim has empty half-space beside it (air beyond the edge), while a dot on the false face sits amid mesh/dots all around. Asymmetry of neighbours (e.g. fraction of an annulus/ball occupied, or largest empty angular sector) should separate rim from face where the normal-angle rule cannot.
 

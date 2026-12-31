@@ -8,7 +8,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 102 (replay script + bag with seq positions) + 99 (walk checkpoints)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **Prediction (registered before running):** with the inboard row gone, the walker keeps to the lip row through the circled region: no second-chance jump bounding that region, greedy coverage rises above 93/343, gate median drops below 5.6mm. If instead the walk still jumps there, the cause is the gap (missing lip dots), not the inboard row — report which with numbers.
 

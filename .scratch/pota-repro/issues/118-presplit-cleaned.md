@@ -6,7 +6,7 @@ GOAL: MATCH AUTHOR'S INPUT.
 
 **Blocked by:** 117 (greedy-step family closed: exemptions eat bridges, reservation bars roads, early trigger derails; architecture question = plan-then-sequence per 75) + 116 (detour worked only with no branch downstream) + 110 (presplit shattered the curvature-filtered bag — connectivity was removed; the cleaned 270-bag HAS connectivity) + 103 (cleaned bag, gate 4.68) + 75 (presplit+select lands loops on sparse inputs)
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **What to deliver:** replay the T75 presplit+select recipe on the 103 CLEANED bag (270 dots, row deleted — connectivity intact, unlike 110's filtered bag). Rationale: the family verdict says no one-step rule threads this rim because every bridge is also a branch; splitting the bag into components first (plan) and chaining/selecting second (sequence) never faces both at once. State the presplit radius + select/chain rule before running (start from the 75 recipe verbatim, one variable if it must change). Success bar (all must hold): landed loop covering >=197 pushes-equivalent AND gate at/below 4.68mm AND no teleport landing >=40mm AND the loop walks through BOTH stall dots. If presplit shatters the cleaned bag too, report component stats vs 110's 38 — that says the bag itself lacks chainable structure and the ticket should name what input step owns that.
 

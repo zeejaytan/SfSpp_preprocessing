@@ -1,7 +1,7 @@
 # 273 — The shipped defaults crash and stub: name the crash, then decide retire-or-guard
 
 Answers: E1
-Status: results-in
+Status: resolved — written into E1 (2026-12-31)
 Needs-eye: no
 
 ## Why

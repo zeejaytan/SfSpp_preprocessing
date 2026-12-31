@@ -6,7 +6,7 @@
 
 **Blocked by:** 03-header-writer-fix, 04-surface-interior-first, 05-sfs-axes-port.
 
-**Status:** results-in — SHORTFALL. Gate met, E2E bar not met; follow-up ticket 11 cut. Lead verification 2026-10-15: jobs 33051437/33054720/33055873 all COMPLETED 0:0 per sacct (execution confirmed); scored numbers rest on worker log reads (lead has not re-read logs); render PNG not in this checkout (worker-local artifacts/, unseen by lead).
+**Status:** resolved — SHORTFALL. Gate met, E2E bar not met; follow-up ticket 11 cut. Lead verification 2026-10-15: jobs 33051437/33054720/33055873 all COMPLETED 0:0 per sacct (execution confirmed); scored numbers rest on worker log reads (lead has not re-read logs); render PNG not in this checkout (worker-local artifacts/, unseen by lead). — written into E1 (2026-12-31)
 
 ## Comments (worker one-shot 558c2362, 2026-10-15; pasted by lead — worker's checkout lacked pota-repro/)
 

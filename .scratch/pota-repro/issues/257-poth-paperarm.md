@@ -10,7 +10,7 @@ Follow the 250/251/252 recipe.
 
 **Blocked by:** 250 (Pot A paper-arm-ON), 251 (Pot C paper-arm-ON), 252 (Pot D paper-arm-ON).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 - [x] All 11 Pot H pieces (H01–H11) both lanes extracted with default-ON binary
 - [x] Scored vs author (med/cov<2mm, jumps>10mm, lengths, reverse coverage)

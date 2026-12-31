@@ -6,7 +6,7 @@ GOAL: THE EDGE-FINDER STOPS FIRING WHERE THE SHERD BENDS.
 
 **Blocked by:** 163 (substrate = PCL BoundaryEstimation on cleanSamples sheets; C01 false loop = sheet edge past the loop) + user diagnosis 2026-10-19 + 155 (code sites).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 **User's diagnosis (verbatim):** the only reason BoundaryEstimation marks that as edge is the mesh takes a sharp turn at that junction; the code assumes a sherd is relatively flat without much bend, but this piece has bend. Fix: BoundaryEstimation must not mark anything that has points in 360-degree space -- only mark the true edge.
 

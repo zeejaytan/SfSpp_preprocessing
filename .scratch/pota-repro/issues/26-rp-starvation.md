@@ -6,7 +6,7 @@
 
 **Blocked by:** 25-remaining-vetoes (starvation evidence below).
 
-**Status:** results-in — DIAGNOSED (exact gate proven: SingleOverlapTest kills all true p8/p3 edges; cause is bundle-side disordered Bl_0 runs, no search-side fix exists; strict still 6/8+10/15, nothing lands)
+**Status:** resolved — DIAGNOSED (exact gate proven: SingleOverlapTest kills all true p8/p3 edges; cause is bundle-side disordered Bl_0 runs, no search-side fix exists; strict still 6/8+10/15, nothing lands) — written into E1 (2026-12-31)
 
 **Starting position (ticket 25, job 33133724, ORIG control valid):** p8 and p3 are STARVED, not vetoed — zero true graphs reach PLAUS (nearest 128mm+ / 60mm+ off). Upstream location: pair 2-8 PP support matches ORIG (14–35 inliers at axis 0.11–0.39) but no true candidate survives RP (axis≈0 ones show inlier=0; supported ones at axis 0.44–1.5 die on the 0.436 axis gate/score). Pair 3-2 is a non-edge (p3 joins via printless 1-3/3-5/3-6). Do NOT relax PC_ or CheckGraph-150 on current evidence. Staged sources: Spartan `sfs_main/sfs_p22fix_src/` (verify diff first); P25DIAG print line reusable.
 

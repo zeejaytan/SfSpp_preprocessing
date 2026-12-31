@@ -6,7 +6,7 @@
 
 **Blocked by:** 40-cure-branch-vehicle (vehicle = cure-potA @ bffefb6, proven 8/8+15/15 ×2 on Pot A).
 
-**Status:** results-in
+**Status:** resolved — written into E1 (2026-12-31)
 
 ## Comments (worker, 2026-10-17)
 
